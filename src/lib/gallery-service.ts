@@ -279,7 +279,7 @@ export function getCuratedTop10Showcase(limit = 10): ACProduct[] {
 /**
  * Returns Top 10 AC details for every single AC category
  */
-export function getAllCategoriesTop10(limit = 10): {
+export function getAllCategoriesTop10(limit?: number): {
   category: ACCategory;
   meta: GalleryCategoryMeta;
   products: ACProduct[];
@@ -290,7 +290,7 @@ export function getAllCategoriesTop10(limit = 10): {
   return categoriesToInclude.map((cat) => {
     const meta = GALLERY_CATEGORIES.find((c) => c.id === cat)!;
     const allProducts = getPopularACsByCategory(cat, "all");
-    const products = allProducts.slice(0, limit);
+    const products = typeof limit === "number" ? allProducts.slice(0, limit) : allProducts;
     return {
       category: cat,
       meta,

@@ -55,6 +55,8 @@ const BrandPage = () => {
       ? "Mitsubishi Heavy"
       : rawBrand === "mitsubishi-electric"
       ? "Mitsubishi Electric"
+      : rawBrand === "mitsubishi-akabishi"
+      ? "Mitsubishi Electric Akabishi"
       : rawBrand === "blue-star"
       ? "Blue Star"
       : rawBrand.charAt(0).toUpperCase() + rawBrand.slice(1);

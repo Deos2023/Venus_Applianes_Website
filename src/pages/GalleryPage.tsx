@@ -184,7 +184,7 @@ const GalleryPage = () => {
   // Grouped categories data for 'all' mode
   const allCategoriesData = useMemo(() => {
     if (activeBrand === 'all' && activeCategory === 'all') {
-      return getAllCategoriesTop10(50); // Get full list per category
+      return getAllCategoriesTop10(); // Get full list per category
     }
     return [];
   }, [activeBrand, activeCategory]);
