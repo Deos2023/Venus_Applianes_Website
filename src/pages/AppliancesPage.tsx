@@ -93,7 +93,7 @@ const COMMERCIAL_PRODUCTS: ApplianceItem[] = [
     ],
     temperature: "-18°C to -24°C",
     energyRating: "BEE Energy Efficient",
-    image: "/lovable-uploads/bluestar/37000/2.jpg",
+    image: "/lovable-uploads/bluestar/37000/2.webp",
     priceNote: "Best Wholesale Rate in Kolkata",
   },
   {
@@ -131,7 +131,7 @@ const COMMERCIAL_PRODUCTS: ApplianceItem[] = [
       "Centralized wired / wireless remote control",
     ],
     energyRating: "Inverter High ISEER",
-    image: "/lovable-uploads/cassete/cassete.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
     priceNote: "Turnkey Installation in Kolkata",
   },
   {
@@ -148,7 +148,7 @@ const COMMERCIAL_PRODUCTS: ApplianceItem[] = [
       "Quick cool turbo feature for high footfall spaces",
     ],
     energyRating: "Commercial Inverter",
-    image: "/lovable-uploads/tower/1.png",
+    image: "/lovable-uploads/tower/carrier-3-0t-inv/1.jpg",
     priceNote: "Direct Wholesale Pricing",
   },
 ];
@@ -160,6 +160,21 @@ const AppliancesPage = () => {
   const [geyserBrand, setGeyserBrand] = useState<string>("All");
   const [geyserCapacity, setGeyserCapacity] = useState<string>("All");
   const [geyserOrientation, setGeyserOrientation] = useState<string>("all");
+  const [visibleGeyserCount, setVisibleGeyserCount] = useState<number>(10);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+
+  // Reset pagination when any filter changes
+  useEffect(() => {
+    setVisibleGeyserCount(10);
+  }, [geyserBrand, geyserCapacity, geyserOrientation]);
+
+  const handleLoadMoreGeysers = () => {
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setVisibleGeyserCount((prev) => prev + 10);
+      setIsLoadingMore(false);
+    }, 250);
+  };
 
   const setCategory = (cat: string) => {
     if (cat === "all") {
@@ -182,12 +197,15 @@ const AppliancesPage = () => {
     return matchBrand && matchCapacity && matchOrientation;
   });
 
+  const displayedGeysers = filteredGeysers.slice(0, visibleGeyserCount);
+  const hasMoreGeysers = visibleGeyserCount < filteredGeysers.length;
+
   const appliancesSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "AO Smith & Venus Geysers, Commercial Visi Coolers & Deep Freezers Dealer in Kolkata",
+    name: "AO Smith, Venus & Crompton Geysers, Commercial Visi Coolers & Deep Freezers Dealer in Kolkata",
     description:
-      "Authorized wholesale and retail dealer in Kolkata for AO Smith & Venus Water Geysers, Commercial Visi Coolers, and Deep Freezers located at Chandni Chowk.",
+      "Authorized wholesale and retail dealer in Kolkata for AO Smith, Venus & Crompton Water Geysers, Commercial Visi Coolers, and Deep Freezers located at Chandni Chowk.",
     url: "https://www.venusappliances.com/appliances",
     publisher: {
       "@type": "LocalBusiness",
@@ -207,9 +225,9 @@ const AppliancesPage = () => {
   return (
     <Layout>
       <SEO
-        title="AO Smith & Venus Geyser, Visi Cooler & Deep Freezer Dealer Kolkata | Venus Appliances"
-        description="Venus Appliances is Kolkata's top authorized dealer for AO Smith & Venus Water Geysers (3L to 35L), Commercial Visi Coolers, Deep Freezers & Cassette ACs in Chandni Chowk. Best wholesale prices with free installation & brand warranty."
-        keywords="ao smith geyser kolkata, venus geyser dealer kolkata, ao smith water heater chandni chowk, 5 star geyser kolkata, instant geyser 3l kolkata, storage geyser 10l 15l 25l, visi cooler dealer in kolkata, deep freezer dealer in kolkata"
+        title="AO Smith, Venus & Crompton Geyser, Visi Cooler & Deep Freezer Dealer Kolkata | Venus Appliances"
+        description="Venus Appliances is Kolkata's top authorized dealer for AO Smith, Venus & Crompton Water Geysers (3L to 35L), Commercial Visi Coolers, Deep Freezers & Cassette ACs in Chandni Chowk. Best wholesale prices with free installation & brand warranty."
+        keywords="ao smith geyser kolkata, venus geyser dealer kolkata, crompton geyser kolkata, crompton water heater dealer chandni chowk, 5 star geyser kolkata, instant geyser 3l 5l kolkata, storage geyser 10l 15l 25l, visi cooler dealer in kolkata, deep freezer dealer in kolkata"
         canonical="/appliances"
         schema={appliancesSchema}
       />
@@ -310,19 +328,19 @@ const AppliancesPage = () => {
             </button>
           </div>
 
-          {/* DEDICATED AO SMITH & VENUS GEYSER SHOWCASE SECTION (When 'geyser' or 'all') */}
+          {/* DEDICATED AO SMITH, VENUS & CROMPTON GEYSER SHOWCASE SECTION (When 'geyser' or 'all') */}
           {(activeTab === "geyser" || activeTab === "all") && (
             <div className="mb-14">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-gray-200">
                 <div>
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2">
-                    <Flame className="h-3.5 w-3.5" /> AO Smith &amp; Venus Authorized Geyser Showroom
+                    <Flame className="h-3.5 w-3.5" /> AO Smith, Venus &amp; Crompton Authorized Geyser Showroom
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-                    AO Smith &amp; Venus Water Heaters &amp; Geysers Collection
+                    AO Smith, Venus &amp; Crompton Water Heaters &amp; Geysers Collection
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl">
-                    Instant 3L Kitchen Geysers, 6L/10L/15L/25L 5-Star BEE Bathroom Storage Geysers, and 35L Heavy Storage Systems with Stainless Steel &amp; Glasslined Tanks.
+                    Instant 3L &amp; 5L Kitchen Geysers, 6L/10L/15L/25L 5-Star BEE Bathroom Storage Geysers, and 35L Heavy Storage Systems with Stainless Steel, Pure Copper &amp; Porcelain Glasslined Tanks.
                   </p>
                 </div>
                 <div className="mt-3 md:mt-0 flex items-center gap-2">
@@ -348,6 +366,10 @@ const AppliancesPage = () => {
                         id: "Venus",
                         label: `Venus (${GEYSERS_DATA.filter((g) => g.brand === "Venus").length})`,
                       },
+                      {
+                        id: "Crompton",
+                        label: `Crompton (${GEYSERS_DATA.filter((g) => g.brand === "Crompton").length})`,
+                      },
                     ].map((item) => (
                       <button
                         key={item.id}
@@ -368,7 +390,7 @@ const AppliancesPage = () => {
                 <div>
                   <span className="font-bold text-gray-700 mr-2">Filter by Capacity:</span>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    {["All", "3 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"].map((cap) => (
+                    {["All", "3 LTR", "5 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"].map((cap) => (
                       <button
                         key={cap}
                         onClick={() => setGeyserCapacity(cap)}
@@ -378,7 +400,7 @@ const AppliancesPage = () => {
                             : "bg-gray-100 text-gray-700 hover:bg-orange-50 hover:text-orange-700"
                         }`}
                       >
-                        {cap} {cap === "3 LTR" && "(Instant)"} {cap === "35 LTR" && "(Heavy Storage)"}
+                        {cap} {cap === "3 LTR" && "(Instant)"} {cap === "5 LTR" && "(Instant)"} {cap === "35 LTR" && "(Heavy Storage)"}
                       </button>
                     ))}
                   </div>
@@ -411,8 +433,8 @@ const AppliancesPage = () => {
               </div>
 
               {/* Geyser Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                {filteredGeysers.map((product) => {
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                {displayedGeysers.map((product) => {
                   const savings = product.mrp - product.offerPrice;
                   const discountPct = Math.round((savings / product.mrp) * 100);
                   const isCopper = product.tankType.toLowerCase().includes("copper");
@@ -433,6 +455,8 @@ const AppliancesPage = () => {
                               className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${
                                 product.brand === "AO Smith"
                                   ? "bg-blue-950 text-white"
+                                  : product.brand === "Crompton"
+                                  ? "bg-slate-900 text-white border border-slate-700"
                                   : "bg-orange-600 text-white"
                               }`}
                             >
@@ -599,6 +623,52 @@ const AppliancesPage = () => {
                   );
                 })}
               </div>
+
+              {/* Load More (+10) Pagination & Progress Indicator */}
+              {hasMoreGeysers && (
+                <div className="flex flex-col items-center justify-center gap-3 mt-4 mb-12 bg-white/60 p-6 rounded-2xl border border-gray-200/80 shadow-sm backdrop-blur-sm max-w-xl mx-auto">
+                  <div className="flex items-center justify-between w-full text-xs font-semibold text-gray-600">
+                    <span>Showing <strong className="text-gray-900">{displayedGeysers.length}</strong> of <strong className="text-gray-900">{filteredGeysers.length}</strong> models</span>
+                    <span className="text-orange-600 font-bold">{Math.round((displayedGeysers.length / filteredGeysers.length) * 100)}% Loaded</span>
+                  </div>
+                  <div className="w-full bg-gray-200/80 rounded-full h-2 overflow-hidden shadow-inner">
+                    <div
+                      className="bg-gradient-to-r from-orange-500 to-amber-500 h-2 rounded-full transition-all duration-300"
+                      style={{
+                        width: `${(displayedGeysers.length / filteredGeysers.length) * 100}%`,
+                      }}
+                    />
+                  </div>
+                  <Button
+                    onClick={handleLoadMoreGeysers}
+                    disabled={isLoadingMore}
+                    className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2 mt-1"
+                  >
+                    {isLoadingMore ? (
+                      <>
+                        <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        Loading Next 10 Models...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="h-4 w-4" />
+                        Load More Models (+10)
+                        <span className="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold">
+                          {filteredGeysers.length - displayedGeysers.length} Remaining
+                        </span>
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
+
+              {/* All models loaded indicator */}
+              {!hasMoreGeysers && filteredGeysers.length > 10 && (
+                <div className="text-center py-4 mb-10 text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-xl border border-emerald-200 max-w-md mx-auto flex items-center justify-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  Showing all {filteredGeysers.length} available geyser models
+                </div>
+              )}
 
               {/* Empty state if filtered results are 0 */}
               {filteredGeysers.length === 0 && (

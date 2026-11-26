@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,20 @@ const ACSelectionGuide = () => {
   const [selectedBrand, setSelectedBrand] = useState<string>("All");
   const [selectedCapacity, setSelectedCapacity] = useState<string>("All");
   const [selectedOrientation, setSelectedOrientation] = useState<string>("all");
+  const [visibleGeyserCount, setVisibleGeyserCount] = useState<number>(9);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+
+  useEffect(() => {
+    setVisibleGeyserCount(9);
+  }, [selectedBrand, selectedCapacity, selectedOrientation]);
+
+  const handleLoadMoreGeysers = () => {
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setVisibleGeyserCount((prev) => prev + 9);
+      setIsLoadingMore(false);
+    }, 250);
+  };
 
   const filteredGeysers = GEYSERS_DATA.filter((g) => {
     const matchBrand =
@@ -35,6 +49,9 @@ const ACSelectionGuide = () => {
       selectedOrientation === "all" || g.orientation === selectedOrientation;
     return matchBrand && matchCapacity && matchOrientation;
   });
+
+  const displayedGeysers = filteredGeysers.slice(0, visibleGeyserCount);
+  const hasMoreGeysers = visibleGeyserCount < filteredGeysers.length;
 
   return (
     <section className="relative flex items-center py-16 md:py-20 overflow-hidden">
@@ -261,7 +278,7 @@ const ACSelectionGuide = () => {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-gray-100">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
-                      <Flame className="h-5 w-5 text-orange-500" /> AO Smith &amp; Venus Water Geysers
+                      <Flame className="h-5 w-5 text-orange-500" /> AO Smith, Venus &amp; Crompton Water Geysers
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600">
                       Authorized Wholesale &amp; Retail Pricing directly from our Chandni Chowk showroom
@@ -288,6 +305,10 @@ const ACSelectionGuide = () => {
                           id: "Venus",
                           label: `Venus (${GEYSERS_DATA.filter((g) => g.brand === "Venus").length})`,
                         },
+                        {
+                          id: "Crompton",
+                          label: `Crompton (${GEYSERS_DATA.filter((g) => g.brand === "Crompton").length})`,
+                        },
                       ].map((item) => (
                         <button
                           key={item.id}
@@ -308,7 +329,7 @@ const ACSelectionGuide = () => {
                   <div>
                     <span className="font-bold text-gray-700 mr-2">Filter by Capacity:</span>
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
-                      {["All", "3 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"].map((cap) => (
+                      {["All", "3 LTR", "5 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"].map((cap) => (
                         <button
                           key={cap}
                           onClick={() => setSelectedCapacity(cap)}
@@ -318,7 +339,7 @@ const ACSelectionGuide = () => {
                               : "bg-gray-100 text-gray-700 hover:bg-orange-50 hover:text-orange-700"
                           }`}
                         >
-                          {cap} {cap === "3 LTR" && "(Instant)"} {cap === "35 LTR" && "(Heavy)"}
+                          {cap} {cap === "3 LTR" && "(Instant)"} {cap === "5 LTR" && "(Instant)"} {cap === "35 LTR" && "(Heavy)"}
                         </button>
                       ))}
                     </div>
@@ -353,7 +374,7 @@ const ACSelectionGuide = () => {
 
               {/* Geysers Product Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-                {filteredGeysers.map((product) => {
+                {displayedGeysers.map((product) => {
                   const savings = product.mrp - product.offerPrice;
                   const discountPct = Math.round((savings / product.mrp) * 100);
                   const isCopper = product.tankType.toLowerCase().includes("copper");
@@ -374,6 +395,8 @@ const ACSelectionGuide = () => {
                               className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${
                                 product.brand === "AO Smith"
                                   ? "bg-blue-950 text-white"
+                                  : product.brand === "Crompton"
+                                  ? "bg-slate-900 text-white border border-slate-700"
                                   : "bg-orange-600 text-white"
                               }`}
                             >
@@ -537,6 +560,35 @@ const ACSelectionGuide = () => {
                   );
                 })}
               </div>
+
+              {/* Load More (+9) for Home Page Selection Guide */}
+              {hasMoreGeysers && (
+                <div className="flex flex-col items-center justify-center gap-3 mb-10">
+                  <div className="text-xs font-semibold text-gray-700 bg-white/70 px-4 py-1.5 rounded-full border border-gray-200 backdrop-blur-sm shadow-sm">
+                    Showing <strong className="text-gray-900">{displayedGeysers.length}</strong> of <strong className="text-gray-900">{filteredGeysers.length}</strong> models
+                  </div>
+                  <Button
+                    onClick={handleLoadMoreGeysers}
+                    disabled={isLoadingMore}
+                    className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold px-8 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2"
+                  >
+                    {isLoadingMore ? (
+                      <>
+                        <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        Loading Models...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="h-4 w-4" />
+                        Load More Geysers (+9)
+                        <span className="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold">
+                          {filteredGeysers.length - displayedGeysers.length} More
+                        </span>
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
 
               {/* Empty state if filtered results are 0 */}
               {filteredGeysers.length === 0 && (

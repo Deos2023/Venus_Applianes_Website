@@ -21,7 +21,7 @@ const showcaseItems = [
     id: 3,
     title: "Energy Efficient",
     description: "Reduce your electricity bills with our energy-efficient air conditioning solutions.",
-    imageSrc: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ18VF/3.png",
+    imageSrc: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/3.png",
     bgColor: "from-green-500/10 to-emerald-500/10"
   }
 ];
@@ -80,7 +80,11 @@ const PremiumShowcase = () => {
                             alt={item.title}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
+                            onError={(e) => {
+                              const target = e.currentTarget as HTMLImageElement;
+                              target.src = "/lovable-uploads/bpl/V243PBYG/2.jpg";
+                            }}
                           />
                         </div>
                       </div>

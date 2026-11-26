@@ -7,6 +7,7 @@ import { Suspense, lazy } from "react";
 import HomePage from "./pages/HomePage";
 import GlobalContactButtons from "./components/GlobalContactButtons";
 import ScrolltoTop from "./components/ScrolltoTop";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const TypeSelectionPage = lazy(() => import("./pages/TypeSelectionPage"));
 const BrandSelectionPage = lazy(() => import("./pages/BrandSelectionPage"));
@@ -45,27 +46,29 @@ const App = () => (
       >
         <ScrolltoTop />
         <GlobalContactButtons />
-        <Suspense fallback={<LoadingSpinner />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/select-type" element={<TypeSelectionPage />} />
-            <Route path="/select-brand/:type" element={<BrandSelectionPage />} />
-            <Route path="/select-inverter/:type/:brand" element={<InverterSelectionPage />} />
-            <Route path="/select-tonnage/:type/:brand/:inverter" element={<TonnageSelectionPage />} />
-            <Route path="/select-star/:type/:brand/:inverter/:tonnage" element={<StarSelectionPage />} />
-            <Route path="/products/:type/:brand/:inverter/:tonnage/:star?" element={<ProductResultsPage />} />
-            <Route path="/brand/:brandName" element={<BrandPage />} />
-            <Route path="/brand/:brandName/ton/:tonValue/star/:starRating" element={<ACDetailsPage />} />
-            <Route path="/product/:id" element={<ProductDetailsPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/appliances" element={<AppliancesPage />} />
-            <Route path="/appliances/:category" element={<AppliancesPage />} />
-            <Route path="/geysers" element={<AppliancesPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary componentName="AppRoot">
+          <Suspense fallback={<LoadingSpinner />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/select-type" element={<TypeSelectionPage />} />
+              <Route path="/select-brand/:type" element={<BrandSelectionPage />} />
+              <Route path="/select-inverter/:type/:brand" element={<InverterSelectionPage />} />
+              <Route path="/select-tonnage/:type/:brand/:inverter" element={<TonnageSelectionPage />} />
+              <Route path="/select-star/:type/:brand/:inverter/:tonnage" element={<StarSelectionPage />} />
+              <Route path="/products/:type/:brand/:inverter/:tonnage/:star?" element={<ProductResultsPage />} />
+              <Route path="/brand/:brandName" element={<BrandPage />} />
+              <Route path="/brand/:brandName/ton/:tonValue/star/:starRating" element={<ACDetailsPage />} />
+              <Route path="/product/:id" element={<ProductDetailsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/appliances" element={<AppliancesPage />} />
+              <Route path="/appliances/:category" element={<AppliancesPage />} />
+              <Route path="/geysers" element={<AppliancesPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

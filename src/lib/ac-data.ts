@@ -277,7 +277,7 @@ export const acModels: ACModel[] = [
     modelNumber: "GTKC50UV16/FTKC50UV16",
     price: 37500,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/daikin/GTKC50UV16/1.png",
+    image: "/lovable-uploads/daikin/GTKC35UV16/1.jpg",
     description: "DAIKIN 1.5T INV 3★ GTKC50UV16/FTKC50UV16 Split AC",
   }
 ];

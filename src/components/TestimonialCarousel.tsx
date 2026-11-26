@@ -18,7 +18,7 @@ const testimonials = [
     role: "Office Manager",
     content: "We equipped our entire office with LG Dual Inverter ACs and the improvement in comfort has boosted productivity. The quiet operation means no distractions during meetings.",
     rating: 5,
-    imageSrc: "/lovable-uploads/Daikin/FTL35UV16/5.jpg"
+    imageSrc: "/lovable-uploads/daikin/FTL35UV16/5.jpg"
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const testimonials = [
     role: "Interior Designer",
     content: "As an interior designer, I recommend Daikin ACs to my clients for their sleek design and powerful cooling. They blend seamlessly with any interior style and the air purification feature is a bonus.",
     rating: 4,
-    imageSrc: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ18VF/4.png"
+    imageSrc: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/4.png"
   }
 ];
 

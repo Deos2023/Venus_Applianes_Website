@@ -2,8 +2,8 @@ export interface GeyserProduct {
   id: string;
   name: string;
   modelCode: string;
-  brand: "AO Smith" | "Venus";
-  capacity: "3 LTR" | "6 LTR" | "10 LTR" | "15 LTR" | "25 LTR" | "35 LTR";
+  brand: "AO Smith" | "Venus" | "Crompton";
+  capacity: "3 LTR" | "5 LTR" | "6 LTR" | "10 LTR" | "15 LTR" | "25 LTR" | "35 LTR";
   capacityLiters: number;
   orientation: "vertical" | "horizontal" | "instant";
   starRating: "5★" | "4★" | "3★" | "Instant";
@@ -24,7 +24,7 @@ export interface GeyserProduct {
   features: string[];
 }
 
-export const GEYSER_BRANDS = ["All", "AO Smith", "Venus"] as const;
+export const GEYSER_BRANDS = ["All", "AO Smith", "Venus", "Crompton"] as const;
 export type GeyserBrand = (typeof GEYSER_BRANDS)[number];
 
 export const GEYSERS_DATA: GeyserProduct[] = [
@@ -1289,10 +1289,440 @@ export const GEYSERS_DATA: GeyserProduct[] = [
       "Heavy Metal Outer Shell",
       "Complimentary Connection Hose"
     ]
+  },
+
+  // ==========================================
+  // CROMPTON GEYSERS & WATER HEATERS (13 MODELS)
+  // ==========================================
+
+  // --- 3L & 5L CROMPTON INSTANT GEYSERS ---
+  {
+    id: "crompton-solarium-neo-3l",
+    name: "CROMPTON SOLARIUM NEO 3L INSTANT",
+    modelCode: "SOLARIUM-NEO-3L",
+    brand: "Crompton",
+    capacity: "3 LTR",
+    capacityLiters: 3,
+    orientation: "instant",
+    starRating: "Instant",
+    mrp: 4600,
+    offerPrice: 3000,
+    bodyMaterial: "ABS body",
+    colors: ["Ivory"],
+    tankWarranty: "5 Yrs Warranty on Copper Tank",
+    elementWarranty: "2 Yrs Warranty on 3000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-15.2" × W-7.5" × D-7.5"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "3000W High Performance Copper Heating Element",
+    tankType: "100% Pure Copper Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-3l.png",
+    officialUrl: "https://www.crompton.co.in/products/crompton-solarium-neo-3-l-3000w-instant-water-heater-geyser-with-advanced-4-level-safety-and-rust-free-bodyivory",
+    description: "Crompton 3L instant geyser with 100% pure copper tank, 3000W heating element, rust-free ABS body, and 4-level advanced safety system in elegant Ivory finish.",
+    features: [
+      "5 Yrs Warranty on Pure Copper Tank",
+      "2 Yrs Warranty on 3000W Heating Element",
+      "2 Yrs Comprehensive Warranty on Product",
+      "Rust-Free & Shock-Proof ABS Outer Body",
+      "Compact Size (H-15.2\" × W-7.5\" × D-7.5\")",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-solarium-neo-5l",
+    name: "CROMPTON SOLARIUM NEO 5L INSTANT",
+    modelCode: "SOLARIUM-NEO-5L",
+    brand: "Crompton",
+    capacity: "5 LTR",
+    capacityLiters: 5,
+    orientation: "instant",
+    starRating: "Instant",
+    mrp: 7299,
+    offerPrice: 4000,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "5 Yrs Warranty on Copper Tank",
+    elementWarranty: "2 Yrs Warranty on 3000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-17" × W-8.3" × D-8.3"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "3000W Rapid Heating Element",
+    tankType: "100% Pure Copper Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-5l.png",
+    officialUrl: "https://www.crompton.co.in/products/crompton-solarium-neo-5-litre-3000w-instant-water-heater",
+    description: "5L high-capacity instant geyser with heavy copper inner tank, 3000W rapid heating element, twin LED indicator lights, and high pressure capability for high-rise buildings.",
+    features: [
+      "5 Yrs Warranty on Pure Copper Tank",
+      "2 Yrs Warranty on 3000W Heating Element",
+      "2 Yrs Comprehensive Product Warranty",
+      "Rust-Proof Shock-Proof ABS Body (White)",
+      "Generous 5 Litre Instant Capacity (H-17\" × W-8.3\" × D-8.3\")",
+      "Installation & Hose Chargeable"
+    ]
+  },
+
+  // --- 6 LITRE CROMPTON VERTICAL STORAGE GEYSERS ---
+  {
+    id: "crompton-classic-neo-6l",
+    name: "CROMPTON CLASSIC NEO 6L VERTICAL",
+    modelCode: "CLASSIC-NEO-6L",
+    brand: "Crompton",
+    capacity: "6 LTR",
+    capacityLiters: 6,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 8500,
+    offerPrice: 5300,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-15" × W-12.5" × D-12.5"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Copper Heating Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Energy efficient 5-Star 6L storage water heater with food-grade SS304 stainless steel tank, 2000W long-life heating element, and durable rust-free ABS outer body.",
+    features: [
+      "5-Star BEE Energy Efficiency Rating",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Comprehensive Product Warranty",
+      "Rust-Resistant ABS White Exterior",
+      "Installation & Hose Chargeable"
+    ]
+  },
+
+  // --- 10 LITRE CROMPTON STORAGE GEYSERS ---
+  {
+    id: "crompton-classic-neo-10l",
+    name: "CROMPTON CLASSIC NEO 10L VERTICAL",
+    modelCode: "CLASSIC-NEO-10L",
+    brand: "Crompton",
+    capacity: "10 LTR",
+    capacityLiters: 10,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 9500,
+    offerPrice: 6000,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-16" × W-13" × D-13"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heavy Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "BEE 5-Star rated 10L vertical water heater featuring durable stainless steel inner tank, high precision thermostat, 7-year tank warranty, and rust-proof body.",
+    features: [
+      "5-Star BEE Energy Efficiency",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Complete Product Warranty",
+      "High-Density PUF Insulation for Heat Retention",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-versa-dlx-10l",
+    name: "CROMPTON VERSA DLX 10L VERTICAL",
+    modelCode: "VERSA-DLX-10L",
+    brand: "Crompton",
+    capacity: "10 LTR",
+    capacityLiters: 10,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 11500,
+    offerPrice: 6800,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "8 Yrs Warranty on SS Tank",
+    elementWarranty: "4 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-15" × W-13.2" × D-14.2"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heavy Duty Element",
+    tankType: "Superior Stainless Steel Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Premium 10L 5-Star vertical geyser with 8-year extended tank warranty, 4-year element warranty, modern cylindrical profile, and superior grade stainless steel tank.",
+    features: [
+      "5-Star BEE High Efficiency",
+      "8 Yrs Extended Warranty on SS Tank",
+      "4 Yrs Warranty on 2000W Heating Element",
+      "2 Yrs Comprehensive Product Warranty",
+      "Dimensions: H-15\" × W-13.2\" × D-14.2\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-solarium-clx-10l",
+    name: "CROMPTON SOLARIUM CLX 10L VERTICAL",
+    modelCode: "SOLARIUM-CLX-10L",
+    brand: "Crompton",
+    capacity: "10 LTR",
+    capacityLiters: 10,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 11700,
+    offerPrice: 7200,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "8 Yrs Warranty on SS Tank",
+    elementWarranty: "4 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-17" × W-15.4" × D-13"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heating Element",
+    tankType: "Superior Stainless Steel Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Sleek 10L 5-Star Solarium CLX with distinct purple accent fascia, 8-year tank warranty, high thermal insulation, and advanced multi-level protection.",
+    features: [
+      "5-Star BEE Power Saver",
+      "8 Yrs Warranty on SS Tank",
+      "4 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "Dimensions: H-17\" × W-15.4\" × D-13\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-regera-horizontal-10l",
+    name: "CROMPTON REGERA 10L HORIZONTAL",
+    modelCode: "REGERA-HOR-10L",
+    brand: "Crompton",
+    capacity: "10 LTR",
+    capacityLiters: 10,
+    orientation: "horizontal",
+    starRating: "3★",
+    mrp: 10700,
+    offerPrice: 7300,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-12.6" × W-14.6" × D-13.4"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Horizontal Mount Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Space saving 10L horizontal storage water heater ideal for low ceiling heights and false ceilings, equipped with SS304 tank and RHS plumbing connections.",
+    features: [
+      "Horizontal Space-Saving Mounting Form",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Comprehensive Warranty",
+      "Dimensions: H-12.6\" × W-14.6\" × D-13.4\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+
+  // --- 15 LITRE CROMPTON STORAGE GEYSERS ---
+  {
+    id: "crompton-classic-vertical-15l",
+    name: "CROMPTON CLASSIC 15L VERTICAL",
+    modelCode: "CLASSIC-15L",
+    brand: "Crompton",
+    capacity: "15 LTR",
+    capacityLiters: 15,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 10500,
+    offerPrice: 6700,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-18" × W-14" × D-14"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heating Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "5-Star 15L vertical storage geyser with high pressure handling up to 8 bar, stainless steel tank with 7-year warranty, and temperature control knob.",
+    features: [
+      "5-Star BEE Energy Rating",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "8 Bar High-Rise Building Compatible",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-versa-dlx-15l",
+    name: "CROMPTON VERSA DLX 15L VERTICAL",
+    modelCode: "VERSA-DLX-15L",
+    brand: "Crompton",
+    capacity: "15 LTR",
+    capacityLiters: 15,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 12500,
+    offerPrice: 7600,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "8 Yrs Warranty on SS Tank",
+    elementWarranty: "4 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-19.5" × W-13.2" × D-14.2"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heavy Duty Element",
+    tankType: "Superior Stainless Steel Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "High performance 15L 5-Star storage geyser featuring sleek tall cylindrical chassis, 8-year warranty on stainless steel tank, and 4-year warranty on heating element.",
+    features: [
+      "5-Star BEE Efficiency",
+      "8 Yrs Warranty on SS Tank",
+      "4 Yrs Warranty on 2000W Element",
+      "2 Yrs Complete Product Warranty",
+      "Dimensions: H-19.5\" × W-13.2\" × D-14.2\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-solarium-clx-15l",
+    name: "CROMPTON SOLARIUM CLX 15L VERTICAL",
+    modelCode: "SOLARIUM-CLX-15L",
+    brand: "Crompton",
+    capacity: "15 LTR",
+    capacityLiters: 15,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 12900,
+    offerPrice: 7200,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "8 Yrs Warranty on SS Tank",
+    elementWarranty: "4 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-17" × W-15.4" × D-13"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heating Element",
+    tankType: "Superior Stainless Steel Tank",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Crompton 15L 5-Star Solarium CLX water heater with premium purple metallic fascia, 8-year tank warranty, smart temperature indicators, and rust-proof body.",
+    features: [
+      "5-Star BEE Energy Efficiency",
+      "8 Yrs Warranty on SS Tank",
+      "4 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "Dimensions: H-17\" × W-15.4\" × D-13\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-regera-horizontal-15l",
+    name: "CROMPTON REGERA 15L HORIZONTAL",
+    modelCode: "REGERA-HOR-15L",
+    brand: "Crompton",
+    capacity: "15 LTR",
+    capacityLiters: 15,
+    orientation: "horizontal",
+    starRating: "3★",
+    mrp: 11700,
+    offerPrice: 8200,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-12.6" × W-18.5" × D-13.4"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Horizontal Mount Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Medium capacity 15L horizontal water heater engineered for ceiling concealed installations with RHS inlet/outlet, heavy stainless steel tank, and 7-year tank warranty.",
+    features: [
+      "Horizontal False Ceiling Fitment",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "Dimensions: H-12.6\" × W-18.5\" × D-13.4\"",
+      "Installation & Hose Chargeable"
+    ]
+  },
+
+  // --- 25 LITRE CROMPTON STORAGE GEYSERS ---
+  {
+    id: "crompton-classic-vertical-25l",
+    name: "CROMPTON CLASSIC 25L VERTICAL",
+    modelCode: "CLASSIC-25L",
+    brand: "Crompton",
+    capacity: "25 LTR",
+    capacityLiters: 25,
+    orientation: "vertical",
+    starRating: "5★",
+    mrp: 9999,
+    offerPrice: 7700,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-20.5" × W-15.5" × D-15.5"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Heating Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Family-size 25L 5-Star vertical geyser with high-grade stainless steel tank, 7-year tank warranty, 2000W heating element, and heavy PUF insulation.",
+    features: [
+      "5-Star BEE High Energy Efficiency",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "25L Heavy Bath Storage Capacity",
+      "Installation & Hose Chargeable"
+    ]
+  },
+  {
+    id: "crompton-regera-horizontal-25l",
+    name: "CROMPTON REGERA 25L HORIZONTAL",
+    modelCode: "REGERA-HOR-25L",
+    brand: "Crompton",
+    capacity: "25 LTR",
+    capacityLiters: 25,
+    orientation: "horizontal",
+    starRating: "3★",
+    mrp: 13700,
+    offerPrice: 9000,
+    bodyMaterial: "ABS body",
+    colors: ["White"],
+    tankWarranty: "7 Yrs Warranty on SS Tank",
+    elementWarranty: "3 Yrs Warranty on 2000W Element",
+    productWarranty: "2 Yrs on Product",
+    dimensions: 'H-12.6" × W-26" × D-13.4"',
+    installationTerms: "INSTALLATION & HOSE CHARGEABLE",
+    heatingElement: "2000W Horizontal Mount Element",
+    tankType: "Stainless Steel Tank (SS304)",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
+    description: "Heavy-duty 25L horizontal storage geyser with elongated 26-inch profile for horizontal ceiling or beam mounting, 7-year SS tank warranty, and 8-bar pressure support.",
+    features: [
+      "Wide 25L Horizontal Design (H-12.6\" × W-26\" × D-13.4\")",
+      "7 Yrs Warranty on SS Tank",
+      "3 Yrs Warranty on 2000W Element",
+      "2 Yrs Product Warranty",
+      "Ideal for Low-Ceiling Bathrooms & Multi-Bathroom Piping",
+      "Installation & Hose Chargeable"
+    ]
   }
 ];
 
-export const GEYSER_CAPACITIES = ["All", "3 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"] as const;
+export const GEYSER_CAPACITIES = ["All", "3 LTR", "5 LTR", "6 LTR", "10 LTR", "15 LTR", "25 LTR", "35 LTR"] as const;
 export const GEYSER_ORIENTATIONS = [
   { id: "all", label: "All Types" },
   { id: "instant", label: "Instant (Kitchen / Compact)" },

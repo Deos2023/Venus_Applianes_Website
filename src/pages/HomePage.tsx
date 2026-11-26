@@ -176,9 +176,9 @@ const COMMERCIAL_APPLIANCES_CARDS = [
   {
     title: "Water Heaters & Geysers",
     subtitle: "Storage & Instant Water Heaters",
-    desc: "5-star BEE energy efficient geysers with glass-lined tanks built for Kolkata's high-rise building pressure and hard water.",
-    capacity: "3L, 10L, 15L, 25L, 50L",
-    brands: "Venus, Racold, Bajaj, AO Smith, Havells",
+    desc: "5-star BEE energy efficient geysers with copper & stainless steel tanks built for Kolkata's high-rise building pressure and hard water.",
+    capacity: "3L, 5L, 6L, 10L, 15L, 25L, 35L",
+    brands: "AO Smith, Venus, Crompton, Racold, Bajaj",
     link: "/appliances?category=geyser",
     icon: Flame,
     color: "from-amber-600 to-orange-700",
@@ -214,7 +214,7 @@ const FAQS_DATA = [
   },
   {
     q: "Do you supply water heaters and geysers in Kolkata?",
-    a: "Yes, we stock a wide variety of 5-star energy efficient storage geysers (10L, 15L, 25L, 35L, 50L) and instant electric water heaters from top brands like Venus, Racold, Bajaj, AO Smith, and Havells, built with corrosion-resistant glass-lined tanks suitable for high-rise buildings in Kolkata.",
+    a: "Yes, we stock a wide variety of 5-star energy efficient storage geysers (6L, 10L, 15L, 25L, 35L) and instant electric water heaters (3L, 5L) from authorized brands like AO Smith, Venus, and Crompton, built with pure copper and stainless steel tanks suitable for high-rise buildings in Kolkata.",
   },
   {
     q: "Where is Venus Appliances located in Kolkata?",
@@ -462,7 +462,11 @@ const HomePage = () => {
                               <div className="min-w-0 flex-1">
                                 <div className="font-bold text-gray-900 text-xs truncate flex items-center gap-1.5">
                                   <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded text-white ${
-                                    geyser.brand === "AO Smith" ? "bg-blue-950" : "bg-orange-600"
+                                    geyser.brand === "AO Smith"
+                                      ? "bg-blue-950"
+                                      : geyser.brand === "Crompton"
+                                      ? "bg-slate-900"
+                                      : "bg-orange-600"
                                   }`}>
                                     {geyser.brand}
                                   </span>

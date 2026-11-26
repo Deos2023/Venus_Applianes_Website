@@ -4277,9 +4277,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Hi Wall Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.jpg"
     ],
     description: "LG 1.0T MULTI I HI WALL INDOOR S3NZ12JM3FA"
   },
@@ -4296,9 +4296,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Hi Wall Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.jpg"
     ],
     description: "LG 1.5T MULTI I HI WALL INDOOR S3NZ18KM3FA"
   },
@@ -4315,9 +4315,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Hi Wall Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/S3NZ24KM3FA/1.webp",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/S3NZ24KM3FA/1.webp"
     ],
     description: "LG 2.0T MULTI I HI WALL INDOOR S3NZ24KM3FA"
   },
@@ -4334,9 +4334,9 @@ export const acProducts: ACProduct[] = [
       "Multi I 1 Way Cassette Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/ZMNQ12GTUA0/1.webp",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/ZMNQ12GTUA0/1.webp"
     ],
     description: "LG 1.0T MULTI I 1 WAY CASSETTE INDOOR ZMNQ12GTUA0"
   },
@@ -4353,9 +4353,9 @@ export const acProducts: ACProduct[] = [
       "Multi I 1 Way Cassette Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.jpg"
     ],
     description: "LG 1.5T MULTI I 1 WAY CASSETTE INDOOR ZMNQ18GTTA0"
   },
@@ -4372,9 +4372,9 @@ export const acProducts: ACProduct[] = [
       "Multi I 1 Way Cassette Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.jpg"
     ],
     description: "LG 2.0T MULTI I 1 WAY CASSETTE INDOOR ZMNQ24GTTA0"
   },
@@ -4391,9 +4391,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Outdoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.jpg"
     ],
     description: "LG 2.0T MULTI I OUTDOOR Z2UQ27GFA0"
   },
@@ -4410,9 +4410,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Outdoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.jpg",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.jpg"
     ],
     description: "LG 3.0T MULTI I OUTDOOR Z2UQ37GFA0"
   },
@@ -4429,9 +4429,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Outdoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/S3NZ12JM3FA/1.png",
+    image: "/lovable-uploads/lg/multi-split/Z2UQ71GFA0/1.webp",
     images: [
-      "/lovable-uploads/lg/S3NZ12JM3FA/1.png"
+      "/lovable-uploads/lg/multi-split/Z2UQ71GFA0/1.webp"
     ],
     description: "LG 4.0T MULTI I OUTDOOR Z2UQ71GFA0"
   },

@@ -62,7 +62,7 @@ const products = [
   {
     id: "mitsubishi-heavy-1.1t-noninv-2star-srk13crs",
     name: "Mitsubishi 2 Ton 4 Star Inverter Split AC",
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ18VF/1.webp",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/1.jpg",
     originalPrice: 47440,
     discountedPrice: 47440,
     discountPercent: 23,

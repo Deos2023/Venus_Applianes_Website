@@ -206,7 +206,7 @@ const AboutPage = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                    <span>Storage &amp; Instant Water Geysers (Venus, Racold, Bajaj, AO Smith)</span>
+                    <span>Storage &amp; Instant Water Geysers (AO Smith, Venus, Crompton, Racold, Bajaj)</span>
                   </div>
                 </div>
               </div>
