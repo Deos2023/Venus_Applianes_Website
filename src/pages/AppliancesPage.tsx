@@ -303,6 +303,17 @@ const AppliancesPage = () => {
                   <span>Chandni Chowk Wholesale Stock</span>
                 </div>
               </div>
+
+              <div className="mt-6">
+                <Button
+                  asChild
+                  className="bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full shadow-lg"
+                >
+                  <Link to="/geysers">
+                    <Flame className="h-4 w-4 mr-2" /> Step-by-Step Water Geyser Finder
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
 

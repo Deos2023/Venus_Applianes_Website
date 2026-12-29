@@ -8,13 +8,12 @@ import {
   Flame,
   Snowflake,
   Sparkles,
-  Star,
 } from "lucide-react";
 import { acTypes } from "@/lib/ac-metadata";
 import {
   GEYSER_BRANDS_META,
-  GEYSER_TYPES_META,
   TOTAL_GEYSER_MODELS,
+  brandToSlug,
 } from "@/lib/geyser-metadata";
 
 const ACSelectionGuide = () => {
@@ -212,7 +211,7 @@ const ACSelectionGuide = () => {
           </div>
         ) : (
           <div id="geysers-catalog" className="animate-fade-in">
-            {/* Steps Indicator for Water Geysers (Exact mirror of AC flow) */}
+            {/* Steps Indicator for Water Geysers: Brand -> Type -> Star & Capacity -> Products */}
             <div className="max-w-4xl mx-auto mb-10">
               <div className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-4 items-center">
                 <div className="flex flex-col items-center">
@@ -220,7 +219,7 @@ const ACSelectionGuide = () => {
                     1
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-center text-orange-950">
-                    Geyser Type
+                    Brand Logo
                   </p>
                 </div>
                 <div className="hidden md:flex items-center justify-center">
@@ -231,7 +230,7 @@ const ACSelectionGuide = () => {
                     2
                   </div>
                   <p className="text-xs sm:text-sm font-semibold text-center text-gray-700">
-                    Brand &amp; Star
+                    Type &amp; Star
                   </p>
                 </div>
                 <div className="hidden md:flex items-center justify-center">
@@ -248,79 +247,45 @@ const ACSelectionGuide = () => {
               </div>
             </div>
 
-            {/* Step 1: Select Geyser Type */}
+            {/* Step 1: Select Company Brand Logo */}
             <div className="mb-10">
               <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center text-orange-950 drop-shadow-sm">
-                1. Select Water Geyser Type
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
-                {GEYSER_TYPES_META.map((type) => (
-                  <Link
-                    key={type.id}
-                    to={`/geysers?type=${encodeURIComponent(type.id)}`}
-                    className="h-full block"
-                  >
-                    <Card className="bg-white/95 border border-orange-200/80 hover:border-orange-500 hover:shadow-2xl hover:-translate-y-1.5 p-5 h-full flex flex-col items-center justify-between rounded-2xl transition-all duration-300 group">
-                      <div className="h-28 mb-3 flex items-center justify-center w-full">
-                        <img
-                          src={type.image}
-                          alt={`${type.name} dealer in Kolkata`}
-                          loading="lazy"
-                          decoding="async"
-                          width="112"
-                          height="112"
-                          className="max-h-24 w-auto object-contain drop-shadow-md group-hover:scale-110 transition-transform"
-                        />
-                      </div>
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 mb-1.5">
-                        {type.badge}
-                      </span>
-                      <h4 className="text-center font-bold text-sm text-gray-900 group-hover:text-orange-700 transition-colors">
-                        {type.name}
-                      </h4>
-                      <p className="text-[11px] text-gray-600 mt-1 text-center font-medium">
-                        {type.capacityRange}
-                      </p>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 2: Select Authorized Brand (With Company Logos) */}
-            <div className="mb-8">
-              <h3 className="text-lg sm:text-xl font-bold mb-5 text-center text-orange-950">
-                2. Shop by Authorized Geyser Brand
+                1. Select Water Geyser Brand
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
                 {GEYSER_BRANDS_META.map((brand) => (
                   <Link
                     key={brand.id}
-                    to={`/geysers?brand=${encodeURIComponent(brand.id)}`}
+                    to={`/geysers/${brandToSlug(brand.id)}`}
                     className="block h-full"
                   >
                     <Card
-                      className={`bg-white/95 border ${brand.accentClass} hover:shadow-xl hover:-translate-y-1 p-5 h-full flex flex-col items-center text-center rounded-2xl transition-all duration-300 group`}
+                      className={`bg-white/95 border-2 ${brand.accentClass} hover:shadow-2xl hover:-translate-y-1.5 p-6 h-full flex flex-col items-center text-center rounded-2xl transition-all duration-300 group`}
                     >
-                      <div className="bg-white rounded-xl border border-gray-100 p-3 h-16 w-full flex items-center justify-center mb-3 shadow-xs">
+                      <div className="bg-gray-50/80 rounded-xl border border-gray-100 p-4 h-24 w-full flex items-center justify-center mb-4">
                         <img
                           src={brand.logo}
                           alt={`${brand.name} Water Geyser Kolkata`}
                           loading="lazy"
                           decoding="async"
-                          width="150"
-                          height="44"
-                          className="max-h-11 w-auto object-contain group-hover:scale-105 transition-transform"
+                          width="170"
+                          height="52"
+                          className="max-h-14 w-auto object-contain group-hover:scale-105 transition-transform"
                         />
                       </div>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1.5 ${brand.badgeClass}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-2 ${brand.badgeClass}`}
+                      >
                         {brand.modelCount} Models • {brand.capacityRange}
                       </span>
-                      <p className="text-xs text-gray-600 leading-snug mb-2">
+                      <h4 className="font-bold text-base text-gray-900 mb-1">
+                        {brand.name}
+                      </h4>
+                      <p className="text-xs text-gray-600 leading-snug mb-3">
                         {brand.tagline}
                       </p>
-                      <span className="mt-auto text-xs font-bold text-orange-700 group-hover:underline inline-flex items-center gap-1">
-                        Explore {brand.name} <ArrowRight className="w-3.5 h-3.5" />
+                      <span className="mt-auto text-xs font-bold text-orange-700 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                        Select Type &amp; Star <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </Card>
                   </Link>
@@ -328,35 +293,26 @@ const ACSelectionGuide = () => {
               </div>
             </div>
 
-            {/* Step 3: Quick Star & Capacity Shortcuts */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-3xl mx-auto">
-              <Link
-                to="/geysers?star=5%E2%98%85"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-50 text-xs font-bold shadow-xs transition"
-              >
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" /> 5★ Energy Saver
-              </Link>
-              {["10 LTR", "15 LTR", "25 LTR", "3 LTR"].map((cap) => (
-                <Link
-                  key={cap}
-                  to={`/geysers?capacity=${encodeURIComponent(cap)}`}
-                  className="px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-gray-800 hover:border-orange-400 hover:text-orange-700 text-xs font-bold shadow-xs transition"
-                >
-                  {cap} Geysers
-                </Link>
-              ))}
-            </div>
-
-            {/* CTA Button */}
-            <div className="text-center">
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <Button
                 asChild
                 size="lg"
                 className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white shadow-xl rounded-full px-8 py-5 text-sm sm:text-base font-bold"
               >
                 <Link to="/geysers" className="flex items-center gap-2">
-                  Explore All {TOTAL_GEYSER_MODELS} Water Geysers &amp; Filters
+                  Start Full Water Geyser Selection
                   <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="bg-white/90 border-orange-300 text-orange-800 hover:bg-orange-50 rounded-full px-7 py-5 text-sm font-bold"
+              >
+                <Link to="/appliances?category=geyser">
+                  Browse All {TOTAL_GEYSER_MODELS} Models
                 </Link>
               </Button>
             </div>

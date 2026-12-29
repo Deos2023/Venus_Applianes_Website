@@ -28,7 +28,7 @@ const TypeSelectionPage = () => {
             key={type.id}
             image={type.image}
             title={type.name}
-            to={type.id === "geyser" ? "/appliances?category=geyser" : `/select-brand/${type.id}`}
+            to={type.id === "geyser" ? "/geysers" : `/select-brand/${type.id}`}
           />
         ))}
       </div>

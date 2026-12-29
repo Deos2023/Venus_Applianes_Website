@@ -121,3 +121,50 @@ export const TOTAL_GEYSER_MODELS = GEYSER_BRANDS_META.reduce(
 
 export const getGeyserBrandMeta = (brand: GeyserBrandName) =>
   GEYSER_BRANDS_META.find((b) => b.id === brand);
+
+export const getGeyserTypeMeta = (type: GeyserOrientation) =>
+  GEYSER_TYPES_META.find((t) => t.id === type);
+
+export function brandToSlug(brand: GeyserBrandName): string {
+  return brand.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function slugToBrand(slug?: string): GeyserBrandName | null {
+  const norm = decodeURIComponent(slug || "").trim().toLowerCase();
+  if (norm === "ao-smith" || norm === "ao smith" || norm === "aosmith") return "AO Smith";
+  if (norm === "venus") return "Venus";
+  if (norm === "crompton") return "Crompton";
+  return null;
+}
+
+export function slugToGeyserType(slug?: string): GeyserOrientation | null {
+  const norm = decodeURIComponent(slug || "").trim().toLowerCase();
+  if (norm === "instant" || norm === "vertical" || norm === "horizontal") return norm;
+  return null;
+}
+
+export function starToSlug(star: string): string {
+  const norm = star.trim().toLowerCase();
+  if (norm === "instant") return "instant";
+  const match = norm.match(/\d+/);
+  return match ? `${match[0]}-star` : norm;
+}
+
+export function slugToStar(slug?: string): "5★" | "4★" | "3★" | "Instant" | null {
+  const norm = decodeURIComponent(slug || "").trim().toLowerCase();
+  if (norm === "instant") return "Instant";
+  if (norm === "5-star" || norm === "5★" || norm === "5") return "5★";
+  if (norm === "4-star" || norm === "4★" || norm === "4") return "4★";
+  if (norm === "3-star" || norm === "3★" || norm === "3") return "3★";
+  return null;
+}
+
+export function capacityToSlug(capacity: string): string {
+  return capacity.trim().toLowerCase().replace(/\s+/g, "-");
+}
+
+export function slugToCapacity(slug?: string): string | null {
+  const norm = decodeURIComponent(slug || "").trim().toUpperCase().replace(/-/g, " ");
+  const found = GEYSER_CAPACITIES.find((c) => c !== "All" && c === norm);
+  return found ?? null;
+}

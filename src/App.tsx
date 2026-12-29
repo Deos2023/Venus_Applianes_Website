@@ -22,6 +22,11 @@ const AppliancesPage = lazy(() => import("./pages/AppliancesPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ProductDetailsPage = lazy(() => import("./pages/ProductDetailsPage"));
+const GeyserBrandSelectionPage = lazy(() => import("./pages/geysers/GeyserBrandSelectionPage"));
+const GeyserTypeSelectionPage = lazy(() => import("./pages/geysers/GeyserTypeSelectionPage"));
+const GeyserStarSelectionPage = lazy(() => import("./pages/geysers/GeyserStarSelectionPage"));
+const GeyserCapacitySelectionPage = lazy(() => import("./pages/geysers/GeyserCapacitySelectionPage"));
+const GeyserResultsPage = lazy(() => import("./pages/geysers/GeyserResultsPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const LoadingSpinner = () => (
@@ -58,7 +63,11 @@ const App = () => (
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/appliances" element={<AppliancesPage />} />
           <Route path="/appliances/:category" element={<AppliancesPage />} />
-          <Route path="/geysers" element={<AppliancesPage />} />
+          <Route path="/geysers" element={<GeyserBrandSelectionPage />} />
+          <Route path="/geysers/:brand" element={<GeyserTypeSelectionPage />} />
+          <Route path="/geysers/:brand/:type" element={<GeyserStarSelectionPage />} />
+          <Route path="/geysers/:brand/:type/:star" element={<GeyserCapacitySelectionPage />} />
+          <Route path="/geysers/:brand/:type/:star/:capacity" element={<GeyserResultsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFound />} />

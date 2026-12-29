@@ -12,7 +12,7 @@ const BrandSelectionPage = () => {
   
   useEffect(() => {
     if (acType === "geyser") {
-      navigate("/appliances?category=geyser", { replace: true });
+      navigate("/geysers", { replace: true });
     }
   }, [acType, navigate]);
 

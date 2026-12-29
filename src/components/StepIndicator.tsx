@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import { CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +57,8 @@ const StepIndicator = ({ steps, currentStep, stepUrls = [] }: StepIndicatorProps
             <div key={step} className="flex-1">
               <div className="flex flex-col items-center">
                 {isClickable ? (
-                  <a
-                    href={url}
+                  <Link
+                    to={url}
                     title={`Go back to ${step}`}
                     className="flex flex-col items-center cursor-pointer group focus:outline-none"
                   >
@@ -70,7 +71,7 @@ const StepIndicator = ({ steps, currentStep, stepUrls = [] }: StepIndicatorProps
                     )}>
                       {step}
                     </div>
-                  </a>
+                  </Link>
                 ) : (
                   <>
                     {circle}
