@@ -54,7 +54,7 @@ export const GALLERY_CATEGORIES: GalleryCategoryMeta[] = [
 export const fixGalleryImage = (img?: string): string => {
   if (!img || img.trim() === "") {
     // Official branded fallback asset
-    return "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+    return "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
   }
   // Strip leading public/ if present
   let clean = img.startsWith("public/") ? img.replace(/^public\//, "/") : img;

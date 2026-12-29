@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { ChevronRight, ArrowRight } from "lucide-react";
-import { ACProduct, brands, acTypes } from "@/lib/ac-selection-data";
+import { ACProduct, brands, acTypes } from "@/lib/ac-metadata";
 import { formatCoolingCapacity } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -16,7 +16,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const acType = acTypes.find(t => t.id === product.type)?.name || product.type || "AC";
 
   // Defensive: fallback for image
-  const imageSrc = product.image || "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+  const imageSrc = product.image || "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
 
   // Defensive: fallback for model number
   const modelNumber = product.modelNumber || "N/A";
@@ -65,7 +65,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           height="192"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
-            target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+            target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
           }}
         />
       </div>

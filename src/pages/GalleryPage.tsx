@@ -4,7 +4,7 @@ import Layout from '@/components/Layout';
 import SEO from '@/components/SEO';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { ACProduct } from '@/lib/ac-selection-data';
+import { ACProduct } from '@/lib/ac-metadata';
 import {
   ACCategory,
   GALLERY_CATEGORIES,
@@ -657,7 +657,7 @@ const ProductGalleryCard = ({ product, rankIndex, onSelect }: CardProps) => {
             onError={(e) => {
               setImageError(true);
               const target = e.target as HTMLImageElement;
-              target.src = '/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png';
+              target.src = '/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp';
             }}
           />
         </div>
@@ -922,11 +922,11 @@ const ProductModalContent = ({
           >
             <MessageCircle className="w-4 h-4" /> WhatsApp Best Deal
           </a>
-          <Link to={`/product/${product.id}`} onClick={onClose}>
-            <Button className="bg-blue-600 hover:bg-blue-700 rounded-xl px-4 py-2 text-xs font-bold cursor-pointer">
+          <Button asChild className="bg-blue-600 hover:bg-blue-700 rounded-xl px-4 py-2 text-xs font-bold cursor-pointer">
+            <Link to={`/product/${product.id}`} onClick={onClose}>
               Full Page
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

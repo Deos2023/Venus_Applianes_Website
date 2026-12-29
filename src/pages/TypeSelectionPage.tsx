@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import SelectionLayout from "@/components/SelectionLayout";
 import SelectionCard from "@/components/SelectionCard";
-import { acTypes } from "@/lib/ac-selection-data";
+import { acTypes } from "@/lib/ac-metadata";
 import SEO from "@/components/SEO";
 
 const TypeSelectionPage = () => {

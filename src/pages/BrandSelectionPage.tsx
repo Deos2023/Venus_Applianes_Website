@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SelectionLayout from "@/components/SelectionLayout";
 import SelectionCard from "@/components/SelectionCard";
-import { brands, acTypes, ACType } from "@/lib/ac-selection-data";
-import { getAvailableBrands } from "@/lib/utils";
+import { brands, acTypes, ACType } from "@/lib/ac-metadata";
+import { getAvailableBrands } from "@/lib/ac-filters";
 
 const BrandSelectionPage = () => {
   const { type } = useParams<{ type: string }>();

@@ -35,7 +35,7 @@ const SelectionCard = ({ image, title, to, selected = false, className }: Select
                 height="128"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
-                  target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+                  target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
                 }}
               />
             </div>

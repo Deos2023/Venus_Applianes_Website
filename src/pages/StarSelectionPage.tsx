@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SelectionLayout from "@/components/SelectionLayout";
 import SelectionCard from "@/components/SelectionCard";
-import { starRatings, acTypes, brands, inverterTypes, ACType, Brand, InverterType, acProducts } from "@/lib/ac-selection-data";
-import { getAvailableStarRatings, hasStarRatings } from "@/lib/utils";
+import { starRatings, acTypes, brands, inverterTypes, ACType, Brand, InverterType } from "@/lib/ac-metadata";
+import { acProducts } from "@/lib/ac-selection-data";
+import { getAvailableStarRatings, hasStarRatings } from "@/lib/ac-filters";
 
 const StarSelectionPage = () => {
   const { type, brand, inverter, tonnage } = useParams<{ type: string; brand: string; inverter: string; tonnage: string }>();

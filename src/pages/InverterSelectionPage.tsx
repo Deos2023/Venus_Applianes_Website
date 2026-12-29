@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import SelectionLayout from "@/components/SelectionLayout";
 import SelectionCard from "@/components/SelectionCard";
-import { inverterTypes, brands, acTypes, ACType, Brand } from "@/lib/ac-selection-data";
-import { getAvailableInverterTypes } from "@/lib/utils";
+import { inverterTypes, brands, acTypes, ACType, Brand } from "@/lib/ac-metadata";
+import { getAvailableInverterTypes } from "@/lib/ac-filters";
 
 const InverterSelectionPage = () => {
   const { type, brand } = useParams<{ type: string; brand: string }>();

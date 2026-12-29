@@ -5,8 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Clock, MessageSquare, ExternalLink, Navigation, ShieldCheck } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, MapPin, Phone, Clock, MessageSquare, ExternalLink, Navigation } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -155,12 +154,7 @@ const ContactPage = () => {
         <div className="container mx-auto px-4 py-10 sm:py-16 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Store Information */}
-            <motion.div
-              initial={{ x: -30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
+            <div className="space-y-6 animate-fade-in">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
                   Get in Touch with Our Kolkata Team
@@ -277,14 +271,10 @@ const ContactPage = () => {
               <div className="p-4 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900">
                 <span className="font-bold">Prompt Delivery &amp; Certified Installation Across:</span> Chandni Chowk, Bowbazar, Central Avenue, Esplanade, Park Street, Salt Lake, New Town Rajarhat, Howrah, Hooghly, Ballygunge, Behala, Dum Dum, Barasat, and all West Bengal locations.
               </div>
-            </motion.div>
+            </div>
 
             {/* Contact / WhatsApp Inquiry Form */}
-            <motion.div
-              initial={{ x: 30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="animate-fade-in">
               <Card className="border border-gray-200 shadow-lg rounded-2xl bg-white overflow-hidden">
                 <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4 text-white">
                   <h3 className="text-lg sm:text-xl font-bold">Request an Instant Quote</h3>
@@ -384,7 +374,7 @@ const ContactPage = () => {
                   </form>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
 
           {/* Interactive Google Map Section */}

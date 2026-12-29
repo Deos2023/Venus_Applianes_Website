@@ -27,7 +27,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.E512PCDIB/RAC.512WCDIE",
     price: 37600,
     features: ["Toushi Plus 5400SXL", "4-Way Swing", "Ice Clean FrostWash"],
-    image: "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.png",
+    image: "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.webp",
     description: "HITACHI 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - TOUSHI PLUS 5400SXL (RAK.E512PCDIB/RAC.512WCDIE)",
   },
   {
@@ -40,7 +40,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.V512PCDIST/RAC.512WCDIE",
     price: 38100,
     features: ["Yoshi 5500STXL", "4-Way Swing & Display", "FrostWash"],
-    image: "/lovable-uploads/hitachi/E512PCAIB/1.jpg",
+    image: "/lovable-uploads/hitachi/E512PCAIB/1.webp",
     description: "HITACHI 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - YOSHI 5500STXL (RAK.V512PCDIST/RAC.512WCDIE)",
   },
   {
@@ -53,7 +53,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.E312PCDIB/RAC.312WCDIE",
     price: 32100,
     features: ["Toushi Plus 3400SXL", "4-Way Swing", "100% Copper"],
-    image: "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.jpg",
+    image: "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.webp",
     description: "HITACHI 1.0T INVERTER 3 STAR SPLIT AC R32 GAS - TOUSHI PLUS 3400SXL (RAK.E312PCDIB/RAC.312WCDIE)",
   },
   {
@@ -66,7 +66,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.B312PCAIBA1/RAC.312WCAID",
     price: 33500,
     features: ["Senpai 3200FL", "4-Way Swing", "Tropical Rotary"],
-    image: "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.jpg",
+    image: "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.webp",
     description: "HITACHI 1.0T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SENPAI 3200FL (RAK.B312PCAIBA1/RAC.312WCAID)",
   },
   {
@@ -79,7 +79,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.V522PCDIOT",
     price: 61200,
     features: ["Yoshi 5500STXL", "4-Way Swing & Display", "FrostWash"],
-    image: "/lovable-uploads/hitachi/E522PCBIB/1.jpg",
+    image: "/lovable-uploads/hitachi/E522PCBIB/1.webp",
     description: "HITACHI 1.8T INVERTER 5 STAR SPLIT AC R32 GAS - YOSHI 5500STXL (RAK.V522PCDIOT)",
   },
   {
@@ -92,7 +92,7 @@ export const acModels: ACModel[] = [
     modelNumber: "RAK.E322PCDIB/RAC.322WCDIE",
     price: 47500,
     features: ["Toushi Plus 3400SXL", "4-Way Swing", "100% Copper"],
-    image: "/lovable-uploads/hitachi/E312PCAIBS/1.png",
+    image: "/lovable-uploads/hitachi/E312PCAIBS/1.webp",
     description: "HITACHI 1.8T INVERTER 3 STAR SPLIT AC R32 GAS - TOUSHI PLUS 3400SXL (RAK.E322PCDIB/RAC.322WCDIE)",
   },
   {
@@ -119,7 +119,7 @@ export const acModels: ACModel[] = [
     modelNumber: "US-Q14ENZE",
     price: 42500,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/lg/US-Q14ENZE/7.avif",
+    image: "/lovable-uploads/lg/US-Q14ENZE/7.webp",
     description: "LG 1.0T INV 5★ US-Q14ENZE Split AC",
   },
   {
@@ -132,7 +132,7 @@ export const acModels: ACModel[] = [
     modelNumber: "US-Q12CNXE",
     price: 36500,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/lg/US-Q12CNXE/1.jpg",
+    image: "/lovable-uploads/lg/US-Q12CNXE/1.webp",
     description: "LG 1.0T INV 3★ US-Q12CNXE Split AC",
   },
   {
@@ -158,7 +158,7 @@ export const acModels: ACModel[] = [
     modelNumber: "US-Q18JNYE",
     price: 42600,
     features: ["Inverter", "Wi-Fi", "Energy Efficient"],
-    image: "/lovable-uploads/lg/Q18JNYE/1.jpg",
+    image: "/lovable-uploads/lg/Q18JNYE/1.webp",
     description: "LG 1.5T INV 4★ US-Q18JNYE   Split AC",
   },
   {
@@ -171,7 +171,7 @@ export const acModels: ACModel[] = [
     modelNumber: "US-Q18KWXE",
     price: 41500,
     features: ["Inverter", "Wi-Fi", "Energy Efficient"],
-    image: "/lovable-uploads/lg/Q18TNXE/1.avif",
+    image: "/lovable-uploads/lg/Q18TNXE/1.webp",
     description: "LG 1.5T INV 3★ US-Q18KWXE (WI-FI) Split AC",
   },
   {
@@ -184,7 +184,7 @@ export const acModels: ACModel[] = [
     modelNumber: "US-Q24ENXE",
     price: 56500,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/lg/US-Q24ENXE/1.avif",
+    image: "/lovable-uploads/lg/US-Q24ENXE/1.webp",
     description: "LG 2.0T INV 3★ US-Q24ENXE Split AC",
   },
   // Voltas models
@@ -198,7 +198,7 @@ export const acModels: ACModel[] = [
     modelNumber: "123 VECTRA PLATINA",
     price: 28200,
     features: ["High cooling", "Energy efficient"],
-    image: "/lovable-uploads/voltas/123 VECTRA PLATINA/1.jpg",
+    image: "/lovable-uploads/voltas/123 VECTRA PLATINA/1.webp",
     description: "VOLTAS 1.0T NON INV 3★ 123 VECTRA PLATINA Window AC",
   },
   {
@@ -224,7 +224,7 @@ export const acModels: ACModel[] = [
     modelNumber: "123V_VECTRA_ELITE",
     price: 31700,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.png",
+    image: "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.webp",
     description: "VOLTAS 1.0T INV 3★ 123V VECTRA ELITE Split AC",
   },
   {
@@ -250,7 +250,7 @@ export const acModels: ACModel[] = [
     modelNumber: "183 VECTRA PEARL",
     price: 30831,
     features: ["Energy saving", "Turbo cooling"],
-    image: "/lovable-uploads/voltas/183 VECTRA PEARL/1.jpg",
+    image: "/lovable-uploads/voltas/183 VECTRA PEARL/1.webp",
     description: "VOLTAS 1.5T NON INV 3★ 183 VECTRA PEARL Window AC",
   },
   // Daikin models
@@ -264,7 +264,7 @@ export const acModels: ACModel[] = [
     modelNumber: "GTKC35UV16/FTKC35UV16",
     price: 34300,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/daikin/GTKC35UV16/1.jpg",
+    image: "/lovable-uploads/daikin/GTKC35UV16/1.webp",
     description: "DAIKIN 1.0T INV 3★ GTKC35UV16/FTKC35UV16 Split AC",
   },
   {
@@ -277,7 +277,7 @@ export const acModels: ACModel[] = [
     modelNumber: "GTKC50UV16/FTKC50UV16",
     price: 37500,
     features: ["Inverter", "Energy Efficient"],
-    image: "/lovable-uploads/daikin/GTKC35UV16/1.jpg",
+    image: "/lovable-uploads/daikin/GTKC35UV16/1.webp",
     description: "DAIKIN 1.5T INV 3★ GTKC50UV16/FTKC50UV16 Split AC",
   }
 ];

@@ -1,67 +1,46 @@
+import { Link } from "react-router-dom";
+import Layout from "@/components/Layout";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft } from "lucide-react";
-import { useNavigate, Link, useLocation } from "react-router-dom";
-import { useEffect, useRef } from "react";
+import { Home, Search, Phone } from "lucide-react";
 
-interface BackButtonProps {
-  customUrl?: string;
-}
-
-const BackButton = ({ customUrl }: BackButtonProps) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const hasNavigated = useRef(false);
-
-  useEffect(() => {
-    hasNavigated.current = true;
-  }, [location]);
-
-  const getParentUrl = () => {
-    const pathSegments = location.pathname.split('/').filter(segment => segment !== '');
-    
-    if (pathSegments.length <= 1) {
-      return "/";
-    }
-    
-    const parentSegments = pathSegments.slice(0, -1);
-    return `/${parentSegments.join('/')}`;
-  };
-
-  const handleBack = () => {
-    const parentUrl = getParentUrl();
-    
-    // Try to navigate to parent URL, but fall back to browser history if it fails
-    if (window.history.length > 2 && hasNavigated.current) {
-      // Use browser history as fallback
-      navigate(-1);
-    } else {
-      // If no history, try parent URL or fallback to home
-      navigate(parentUrl !== "/" ? parentUrl : "/");
-    }
-  };
-
-  if (customUrl) {
-    return (
-      <Button variant="ghost" size="sm" asChild className="group mb-4">
-        <Link to={customUrl}>
-          <ChevronLeft className="h-4 w-4 mr-1 group-hover:-translate-x-1 transition-transform" />
-          Back
-        </Link>
-      </Button>
-    );
-  }
-
+const NotFound = () => {
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={handleBack}
-      className="group mb-4"
-    >
-      <ChevronLeft className="h-4 w-4 mr-1 group-hover:-translate-x-1 transition-transform" />
-      Back to previous
-    </Button>
+    <Layout>
+      <SEO
+        title="Page Not Found | Venus Appliances Kolkata"
+        description="The requested page could not be found. Browse our Air Conditioners, Visi Coolers, Deep Freezers, and Water Geysers in Kolkata."
+      />
+      <div className="min-h-[65vh] flex items-center justify-center bg-gradient-to-b from-blue-50/50 to-white px-4 py-16">
+        <div className="max-w-lg w-full text-center bg-white rounded-3xl shadow-lg border border-gray-100 p-8 sm:p-12">
+          <div className="text-6xl font-black text-blue-600 mb-3">404</div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+            Page Not Found
+          </h1>
+          <p className="text-gray-600 text-sm sm:text-base mb-8 leading-relaxed">
+            The page or product link you visited may have moved. Explore our complete catalog of ACs, Visi Coolers, Deep Freezers, and Water Geysers.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+              <Link to="/">
+                <Home className="h-4 w-4 mr-2" /> Back to Home
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-50 font-semibold">
+              <Link to="/gallery">
+                <Search className="h-4 w-4 mr-2" /> Browse AC Gallery
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold">
+              <Link to="/contact">
+                <Phone className="h-4 w-4 mr-2" /> Contact Store
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Layout>
   );
 };
 
-export default BackButton;
+export default NotFound;

@@ -29,7 +29,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <Link to="/" className="inline-block mb-4">
               <img
-                src="/lovable-uploads/6c697fcb-f9ff-466e-97f0-7cddf3d6c664.png"
+                src="/lovable-uploads/venus-logo.webp"
                 alt="Venus Appliances Kolkata - Best AC Dealer"
                 className="h-10 sm:h-12 w-auto object-contain"
                 loading="lazy"
@@ -41,7 +41,7 @@ const Footer = () => {
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
               Venus Appliances is Kolkata&apos;s leading authorized dealer and distributor for premium air conditioners (Daikin, O General, Hitachi, Mitsubishi, Voltas, Blue Star, Carrier, Panasonic, LG, Godrej, Vestar), commercial Visi Coolers, Deep Freezers, and Water Geysers. Serving homes and businesses with wholesale prices, genuine brand warranties, and certified Kolkata installation since 2010.
             </p>
-            <div className="text-xs text-gray-500 space-y-1">
+            <div className="text-xs text-gray-400 space-y-1">
               <p>✔ 100% Genuine Factory-Sealed Units</p>
               <p>✔ Valid GST Tax Invoices for Commercial Input Credit</p>
               <p>✔ Certified Installation &amp; Prompt Service Across Bengal</p>
@@ -197,7 +197,7 @@ const Footer = () => {
                 </a>
               </div>
 
-              <div className="pt-2 text-[11px] text-gray-500">
+              <div className="pt-2 text-[11px] text-gray-400">
                 Mon - Sat: 10:30 AM - 8:30 PM
                 <br />
                 Sunday: 11:00 AM - 6:00 PM
@@ -208,13 +208,13 @@ const Footer = () => {
 
         {/* Local Area Served Badges */}
         <div className="border-t border-gray-900 mt-10 pt-6">
-          <p className="text-xs text-gray-500 mb-2">
-            <strong className="text-gray-400">Service &amp; Delivery Locations in Kolkata:</strong> Chandni Chowk, Bowbazar, Central Avenue, Esplanade, Bada Bazar, Park Street, Salt Lake (Sector 1-5), New Town, Rajarhat, Howrah, Ballygunge, Gariahat, Behala, Tollygunge, Alipore, Dum Dum, Barasat, Hooghly, and all surrounding West Bengal districts.
+          <p className="text-xs text-gray-400 mb-2">
+            <strong className="text-gray-300">Service &amp; Delivery Locations in Kolkata:</strong> Chandni Chowk, Bowbazar, Central Avenue, Esplanade, Bada Bazar, Park Street, Salt Lake (Sector 1-5), New Town, Rajarhat, Howrah, Ballygunge, Gariahat, Behala, Tollygunge, Alipore, Dum Dum, Barasat, Hooghly, and all surrounding West Bengal districts.
           </p>
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-900 mt-6 pt-6 text-center text-xs text-gray-500">
+        <div className="border-t border-gray-900 mt-6 pt-6 text-center text-xs text-gray-400">
           <p>
             © 2026 Venus Appliances Kolkata. All Rights Reserved. Authorized dealer for Daikin, Hitachi, O General, Mitsubishi, Voltas, Blue Star, Carrier, Panasonic, LG, Godrej, Vestar.
           </p>

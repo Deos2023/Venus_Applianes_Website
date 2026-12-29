@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { MapPin, Navigation, Phone, Clock, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -10,13 +9,7 @@ const MapSection = () => {
   const [loadMap, setLoadMap] = useState(false);
 
   return (
-    <motion.section
-      className="py-12 sm:py-16 bg-gradient-to-b from-white via-blue-50/50 to-white"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7 }}
-    >
+    <section className="py-12 sm:py-16 bg-gradient-to-b from-white via-blue-50/50 to-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="text-center mb-8 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-blue-100 text-blue-800 mb-3">
@@ -145,7 +138,7 @@ const MapSection = () => {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

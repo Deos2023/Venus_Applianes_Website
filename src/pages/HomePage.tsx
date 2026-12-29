@@ -5,23 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
   CheckCircle,
-  ShieldCheck,
-  Truck,
   Award,
   Store,
   Snowflake,
   Flame,
   Phone,
   MessageCircle,
-  MapPin,
   ArrowRight,
   Sparkles,
-  ExternalLink,
   HelpCircle,
   Layers,
 } from "lucide-react";
-import { motion } from "framer-motion";
-import type { ACProduct } from "@/lib/ac-selection-data";
+import type { ACProduct } from "@/lib/ac-metadata";
 import type { GeyserProduct } from "@/data/geysers-data";
 import { Suspense, lazy, useDeferredValue, useMemo, useState, useCallback } from "react";
 import LazySection from "@/components/LazySection";
@@ -52,7 +47,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Japanese Inverter & Streamer Technology",
     desc: "1 Ton, 1.5 Ton, 2 Ton 3-Star & 5-Star Smart Inverter ACs.",
     badge: "Top Seller in Kolkata",
-    logo: "/lovable-uploads/94100e13-1446-47ff-8bb4-4cd8fb95035f.png",
+    logo: "/lovable-uploads/94100e13-1446-47ff-8bb4-4cd8fb95035f.webp",
   },
   {
     id: "o-general",
@@ -60,7 +55,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Heavy-Duty Tropical Inverter Cooling",
     desc: "Unmatched performance for extreme heat & Kolkata humidity.",
     badge: "Premium Choice",
-    logo: "/lovable-uploads/1524253e-afab-4038-9a4e-2af8f24418c1.png",
+    logo: "/lovable-uploads/1524253e-afab-4038-9a4e-2af8f24418c1.webp",
   },
   {
     id: "hitachi",
@@ -68,7 +63,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Expandable Inverter & Dual Gold Fin",
     desc: "Ultra-quiet cooling with 100% inner grooved copper coils.",
     badge: "High Energy Saver",
-    logo: "/lovable-uploads/833f8e8e-835d-435d-9db4-82dc17c80ebb.png",
+    logo: "/lovable-uploads/833f8e8e-835d-435d-9db4-82dc17c80ebb.webp",
   },
   {
     id: "mitsubishi-heavy",
@@ -76,7 +71,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Heavy Industries Tropical Series",
     desc: "Jet engine airflow aerodynamics & ultra-long throw cooling.",
     badge: "Industrial Grade",
-    logo: "/lovable-uploads/2b6a0337-071e-49f0-8853-b8d4ad5c5f6d.png",
+    logo: "/lovable-uploads/2b6a0337-071e-49f0-8853-b8d4ad5c5f6d.webp",
   },
   {
     id: "mitsubishi-electric",
@@ -84,7 +79,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Whisper Quiet Japanese Cooling",
     desc: "Ultra-efficient dual barrier coating & precision inverter.",
     badge: "Whisper Quiet",
-    logo: "/lovable-uploads/97d42845-0d65-42cd-9e69-51af08f84088.png",
+    logo: "/lovable-uploads/97d42845-0d65-42cd-9e69-51af08f84088.webp",
   },
   {
     id: "voltas",
@@ -92,7 +87,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Tata Product - Reliable & Affordable",
     desc: "All-weather split & window ACs with lowest maintenance costs.",
     badge: "India's #1 Brand",
-    logo: "/lovable-uploads/8ff31e4e-43c0-4f22-ad82-55bca8c06340.png",
+    logo: "/lovable-uploads/8ff31e4e-43c0-4f22-ad82-55bca8c06340.webp",
   },
   {
     id: "blue-star",
@@ -100,7 +95,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Precision Cooling & Commercial Reliability",
     desc: "Inverter splits, window, and commercial cassette solutions.",
     badge: "Commercial Leader",
-    logo: "/lovable-uploads/72002498-a99e-40af-8002-2a7eddb8ffc5.png",
+    logo: "/lovable-uploads/72002498-a99e-40af-8002-2a7eddb8ffc5.webp",
   },
   {
     id: "carrier",
@@ -108,7 +103,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Inventor of Modern Air Conditioning",
     desc: "High ISEER cooling with PM 2.5 air purification filters.",
     badge: "Global Pioneer",
-    logo: "/lovable-uploads/4e7ddae9-0f68-40af-a6e0-27ecaa0e02ca.png",
+    logo: "/lovable-uploads/4e7ddae9-0f68-40af-a6e0-27ecaa0e02ca.webp",
   },
   {
     id: "panasonic",
@@ -116,7 +111,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Miraie AI & Nanoe-X Purification",
     desc: "Smart WiFi enabled ACs with voice controls & dust defense.",
     badge: "Smart AI Tech",
-    logo: "/lovable-uploads/43b71c61-896e-4271-a7b2-a9a165a9f892.png",
+    logo: "/lovable-uploads/43b71c61-896e-4271-a7b2-a9a165a9f892.webp",
   },
   {
     id: "lg",
@@ -124,7 +119,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "AI Dual Inverter & 6-in-1 Cooling",
     desc: "AI convertible cooling with Ocean Black anti-corrosion fin.",
     badge: "Fast Cooling",
-    logo: "/lovable-uploads/19ec5cdd-688a-4aa4-8d7f-df035add0390.png",
+    logo: "/lovable-uploads/19ec5cdd-688a-4aa4-8d7f-df035add0390.webp",
   },
   {
     id: "godrej",
@@ -132,7 +127,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Eco-Friendly 100% Copper ACs",
     desc: "Heavy-duty tropical compressors designed for coastal Bengal.",
     badge: "Eco Friendly",
-    logo: "/lovable-uploads/0695482c-4008-45c0-9890-f4ce6044eaab.png",
+    logo: "/lovable-uploads/0695482c-4008-45c0-9890-f4ce6044eaab.webp",
   },
   {
     id: "lloyd",
@@ -140,7 +135,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Havells Brand - Rapid 4-Way Cooling",
     desc: "Cools even at 60°C ambient with anti-viral dust filter protection.",
     badge: "Rapid Cooling",
-    logo: "/lovable-uploads/61f614fc-2d7d-41ac-8c3a-78da8cf34f77.png",
+    logo: "/lovable-uploads/61f614fc-2d7d-41ac-8c3a-78da8cf34f77.webp",
   },
   {
     id: "vestar",
@@ -148,7 +143,7 @@ const TOP_BRANDS_SHOWCASE = [
     tagline: "Heavy-Duty Commercial & Residential",
     desc: "High cooling capacity with rust-resistant gold fin coils.",
     badge: "High Durability",
-    logo: "/lovable-uploads/f9296fe5-440f-4f69-93f6-77b88ffc76aa.png",
+    logo: "/lovable-uploads/f9296fe5-440f-4f69-93f6-77b88ffc76aa.webp",
   },
 ];
 
@@ -244,25 +239,6 @@ const features = [
     description: "Doorstep delivery across Kolkata, Howrah, and Salt Lake with certified company installation booking.",
   },
 ];
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6 },
-  },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
 
 const HomePage = () => {
   const [search, setSearch] = useState("");
@@ -419,7 +395,7 @@ const HomePage = () => {
                 </button>
               )}
             </div>
-            <p className="text-xs text-gray-400 mt-2 text-center">
+            <p className="text-xs text-gray-500 mt-2 text-center">
               Quickly find 100+ split, window, cassette AC models and commercial appliances available in Kolkata
             </p>
           </div>
@@ -456,7 +432,7 @@ const HomePage = () => {
                                 className="h-14 w-14 object-contain rounded bg-orange-50/50 p-1 shrink-0"
                                 onError={(e) => {
                                   (e.currentTarget as HTMLImageElement).src =
-                                    "/lovable-uploads/geysers/venus-water-geyser.png";
+                                    "/lovable-uploads/geysers/venus-water-geyser.webp";
                                 }}
                               />
                               <div className="min-w-0 flex-1">
@@ -521,7 +497,7 @@ const HomePage = () => {
                                 className="h-14 w-14 object-contain rounded bg-gray-50 p-1 shrink-0"
                                 onError={(e) => {
                                   const target = e.target as HTMLImageElement;
-                                  target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+                                  target.src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
                                 }}
                               />
                               <div className="min-w-0 flex-1">
@@ -555,15 +531,9 @@ const HomePage = () => {
         
         {/* Guided AC Selection Interactive Section (Step-by-step Guide) */}
         <LazySection minHeight="480px" fallback={<SectionFallback />}>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeIn}
-            className="w-full"
-          >
+          <div className="w-full">
             <ACSelectionGuide />
-          </motion.div>
+          </div>
         </LazySection>
 
         {/* NEW SECTION: Commercial & Specialized Appliances in Kolkata */}
@@ -616,7 +586,7 @@ const HomePage = () => {
                         <span className="font-medium">Capacity:</span>
                         <span className="font-bold text-gray-900">{card.capacity}</span>
                       </div>
-                      <div className="text-[11px] text-gray-400">
+                      <div className="text-[11px] text-gray-600">
                         Brands: {card.brands}
                       </div>
                       <div className="pt-2">
@@ -709,42 +679,22 @@ const HomePage = () => {
 
         {/* Product Filtering Section */}
         <LazySection minHeight="450px" fallback={<SectionFallback />}>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeIn}
-            className="w-full bg-gradient-to-b from-blue-50 to-white"
-          >
+          <div className="w-full bg-gradient-to-b from-blue-50 to-white">
             <ProductFilter />
-          </motion.div>
+          </div>
         </LazySection>
 
         {/* Featured Deals */}
         <LazySection minHeight="500px" fallback={<SectionFallback />}>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeIn}
-            className="w-full bg-cover bg-center"
-          >
-            <div className="bg-gradient-to-r from-gray-900/90 to-gray-900/80 w-full">
-              <FeaturedDeals />
-            </div>
-          </motion.div>
+          <div className="w-full">
+            <FeaturedDeals />
+          </div>
         </LazySection>
 
         {/* Features / Why Choose Us Section */}
-        <motion.section
-          className="bg-gradient-to-r from-cool-blue/5 to-blue-300/20 py-16 w-full"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={staggerContainer}
-        >
+        <section className="bg-gradient-to-r from-cool-blue/5 to-blue-300/20 py-16 w-full">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <motion.div className="text-center mb-10 sm:mb-14" variants={fadeIn}>
+            <div className="text-center mb-10 sm:mb-14">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
                 The Venus Appliances Advantage
               </span>
@@ -754,50 +704,30 @@ const HomePage = () => {
               <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
                 Trusted by thousands of residential and commercial clients across Chandni Chowk, Bowbazar, Salt Lake, and greater Kolkata since 2010.
               </p>
-            </motion.div>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
               {features.map((feature, index) => (
-                <motion.div
+                <div
                   key={index}
                   className="bg-white shadow-md rounded-2xl p-6 border border-gray-100 hover:shadow-xl transition-all duration-300"
-                  variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.5, delay: index * 0.15 },
-                    },
-                  }}
                 >
                   <div className="flex items-center gap-2.5 mb-3">
                     <CheckCircle className="h-5 w-5 text-blue-600 shrink-0" />
                     <h3 className="font-bold text-gray-900 text-base">{feature.title}</h3>
                   </div>
-                  <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">{feature.description}</p>
-                </motion.div>
+                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">{feature.description}</p>
+                </div>
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Premium Showcase Section */}
         <LazySection minHeight="520px" fallback={<SectionFallback />}>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeIn}
-            className="w-full bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&q=80&w=1770&ixlib=rb-4.0.3')",
-            }}
-          >
-            <div className="bg-gradient-to-b from-gray-900/95 to-gray-900/90 w-full">
-              <PremiumShowcase />
-            </div>
-          </motion.div>
+          <div className="w-full">
+            <PremiumShowcase />
+          </div>
         </LazySection>
 
         {/* Store Location & Google Map Section */}
@@ -809,15 +739,9 @@ const HomePage = () => {
 
         {/* Testimonials Section */}
         <LazySection minHeight="400px" fallback={<SectionFallback />}>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeIn}
-            className="w-full bg-gradient-to-r from-gray-50 via-blue-50 to-gray-50"
-          >
+          <div className="w-full bg-gradient-to-r from-gray-50 via-blue-50 to-gray-50">
             <TestimonialCarousel />
-          </motion.div>
+          </div>
         </LazySection>
 
         {/* NEW SECTION: Frequently Asked Questions (FAQ) with Schema */}
@@ -855,39 +779,18 @@ const HomePage = () => {
         </section>
 
         {/* Final CTA Section */}
-        <motion.section
-          className="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 py-16 text-white w-full shadow-2xl"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeIn}
-        >
+        <section className="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 py-16 text-white w-full shadow-2xl">
           <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8 w-full">
             <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-blue-100 text-xs font-semibold uppercase tracking-wider mb-3">
               Visit Our Chandni Chowk Showroom Today
             </span>
-            <motion.h2
-              className="text-2xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight">
               Ready for Unmatched Cooling in Kolkata?
-            </motion.h2>
-            <motion.p
-              className="text-blue-100 max-w-2xl mx-auto mb-8 text-sm sm:text-base lg:text-lg px-4 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-            >
+            </h2>
+            <p className="text-blue-100 max-w-2xl mx-auto mb-8 text-sm sm:text-base lg:text-lg px-4 leading-relaxed">
               Get wholesale prices on Daikin, Hitachi, O General, Mitsubishi, Voltas, Blue Star, Carrier, Deep Freezers, Visi Coolers &amp; Geysers.
-            </motion.p>
-            <motion.div
-              className="flex flex-col sm:flex-row justify-center gap-4 px-4 max-w-md mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-            >
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 px-4 max-w-md mx-auto">
               <Button asChild size="lg" className="bg-white text-blue-900 hover:bg-blue-50 font-bold w-full sm:w-auto shadow-lg">
                 <Link to="/select-type">Find Ideal AC</Link>
               </Button>
@@ -900,9 +803,9 @@ const HomePage = () => {
                   <MessageCircle className="h-4 w-4 mr-2" /> Chat on WhatsApp
                 </a>
               </Button>
-            </motion.div>
+            </div>
           </div>
-        </motion.section>
+        </section>
       </div>
     </Layout>
   );

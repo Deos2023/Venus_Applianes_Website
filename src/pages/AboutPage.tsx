@@ -73,7 +73,7 @@ const AboutPage = () => {
 
               <div className="relative w-full">
                 <img
-                  src="/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png"
+                  src="/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp"
                   alt="Venus Appliances Kolkata Showroom and Authorized AC Dealership"
                   className="rounded-2xl shadow-2xl w-full object-cover"
                   loading="lazy"
@@ -82,7 +82,7 @@ const AboutPage = () => {
                   height="400"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = "/lovable-uploads/lg/US-Q18KWXE/1.avif";
+                    target.src = "/lovable-uploads/lg/US-Q18KWXE/1.webp";
                   }}
                 />
                 <div className="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl">

@@ -1,191 +1,15 @@
-export interface ACProduct {
-  id: string;
-  type: ACType;
-  brand: Brand;
-  inverter: InverterType;
-  tonnage: string;
-  starRating: string;
-  modelNumber: string;
-  price: number;
-  mrp?: number; // Maximum Retail Price
-  features: string[];
-  image: string; // Main image (for backward compatibility)
-  images: string[]; // Array of images for product gallery
-  description: string;
-  coolingCapacity?: string; // CC in watts
-  indoorUnitDimensions?: string; // IDU dimensions
-  outdoorUnitDimensions?: string; // ODU dimensions
-  productUrl?: string; // Product specification URL
-  gasType?: string; // R32, R410A etc
-  specialFeatures?: string[]; // Additional special features like Streamer Discharge
-  airWing?: string;
-}
-
-export type ACType =
-  | "split"
-  | "window"
-  | "cassette"
-  | "multi-split"
-  | "one-way-cassette"
-  | "tower"
-  | "geyser";
-export type Brand =
-  | "o-general"
-  | "mitsubishi-heavy"
-  | "mitsubishi-electric"
-  | "mitsubishi-akabishi"
-  | "daikin"
-  | "panasonic"
-  | "blue-star"
-  | "carrier"
-  | "hitachi"
-  | "lg"
-  | "voltas"
-  | "hisense"
-  | "godrej"
-  | "lloyd"
-  | "vestar"
-  | "haier"
-  | "bpl"
-  | "IFB";
-export type InverterType = "inverter" | "non-inverter";
-
-export const acTypes: { id: ACType; name: string; image: string }[] = [
-  {
-    id: "split",
-    name: "SPLIT AC",
-    image: "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png",
-  },
-  {
-    id: "window",
-    name: "WINDOW AC",
-    image: "/lovable-uploads/e9e6f48b-038f-4a14-9b10-baead8c7a7e8.png",
-  },
-  {
-    id: "one-way-cassette",
-    name: "1-WAY CASSETTE AC",
-    image: "/lovable-uploads/0c6a71d3-919c-4b3f-96dd-09055ff138b8.png",
-  },
-  {
-    id: "cassette",
-    name: "4-WAY CASSETTE AC",
-    image: "/lovable-uploads/7994dc55-fdbd-440b-8eca-97984f41f39b.png",
-  },
-  {
-    id: "multi-split",
-    name: "MULTI AC",
-    image: "/lovable-uploads/31389003-e760-4a88-b98d-1952c74143ec.png",
-  },
-  {
-    id: "geyser",
-    name: "WATER GEYSER",
-    image: "/lovable-uploads/geysers/venus-water-geyser.png",
-  },
-];
-
-export const brands: { id: Brand; name: string; logo: string }[] = [
-  {
-    id: "o-general",
-    name: "O GENERAL",
-    logo: "/lovable-uploads/1524253e-afab-4038-9a4e-2af8f24418c1.png",
-  },
-  {
-    id: "mitsubishi-heavy",
-    name: "MITSUBISHI HEAVY INDUSTRIES",
-    logo: "/lovable-uploads/2b6a0337-071e-49f0-8853-b8d4ad5c5f6d.png",
-  },
-  {
-    id: "mitsubishi-electric",
-    name: "MITSUBISHI ELECTRIC",
-    logo: "/lovable-uploads/97d42845-0d65-42cd-9e69-51af08f84088.png",
-  },
-  {
-    id: "mitsubishi-akabishi",
-    name: "MITSUBISHI ELECTRIC AKABISHI",
-    logo: "/lovable-uploads/97d42845-0d65-42cd-9e69-51af08f84088.png",
-  },
-  {
-    id: "daikin",
-    name: "DAIKIN",
-    logo: "/lovable-uploads/94100e13-1446-47ff-8bb4-4cd8fb95035f.png",
-  },
-  {
-    id: "panasonic",
-    name: "PANASONIC",
-    logo: "/lovable-uploads/43b71c61-896e-4271-a7b2-a9a165a9f892.png",
-  },
-  {
-    id: "blue-star",
-    name: "BLUE STAR",
-    logo: "/lovable-uploads/72002498-a99e-40af-8002-2a7eddb8ffc5.png",
-  },
-  {
-    id: "carrier",
-    name: "CARRIER",
-    logo: "/lovable-uploads/4e7ddae9-0f68-40af-a6e0-27ecaa0e02ca.png",
-  },
-  {
-    id: "hitachi",
-    name: "HITACHI",
-    logo: "/lovable-uploads/833f8e8e-835d-435d-9db4-82dc17c80ebb.png",
-  },
-  {
-    id: "lg",
-    name: "LG",
-    logo: "/lovable-uploads/19ec5cdd-688a-4aa4-8d7f-df035add0390.png",
-  },
-  {
-    id: "voltas",
-    name: "VOLTAS",
-    logo: "/lovable-uploads/8ff31e4e-43c0-4f22-ad82-55bca8c06340.png",
-  },
-  {
-    id: "hisense",
-    name: "HISENSE",
-    logo: "/lovable-uploads/47dd82e6-33be-4d8e-b007-32a8c50c3375.png",
-  },
-  {
-    id: "godrej",
-    name: "GODREJ",
-    logo: "/lovable-uploads/0695482c-4008-45c0-9890-f4ce6044eaab.png",
-  },
-  {
-    id: "lloyd",
-    name: "LLOYD",
-    logo: "/lovable-uploads/61f614fc-2d7d-41ac-8c3a-78da8cf34f77.png",
-  },
-  {
-    id: "vestar",
-    name: "VESTAR",
-    logo: "/lovable-uploads/f9296fe5-440f-4f69-93f6-77b88ffc76aa.png",
-  },
-
-];
-
-export const inverterTypes: { id: InverterType; name: string }[] = [
-  { id: "inverter", name: "Inverter AC" },
-  { id: "non-inverter", name: "Non-Inverter AC" },
-];
-
-export const tonnageOptions = [
-  "1.0T",
-  "1.1T",
-  "1.14T",
-  "1.3T",
-  "1.5T",
-  "1.6T",
-  "1.8T",
-  "1.95T",
-  "2.0T",
-  "2.1T",
-  "2.2T",
-  "2.5T",
-  "2.6T",
-  "3.0T",
-  "3.6T",
-  ".8T",
-];
-export const starRatings = ["1★", "2★", "3★", "4★", "5★"];
+import type { ACProduct, ACType, Brand, InverterType } from "./ac-metadata";
+export {
+  type ACProduct,
+  type ACType,
+  type Brand,
+  type InverterType,
+  acTypes,
+  brands,
+  inverterTypes,
+  tonnageOptions,
+  starRatings,
+} from "./ac-metadata";
 
 // VOLTAS
 
@@ -209,10 +33,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "3 Star"
     ],
-    image: "/lovable-uploads/carrier/carrier-2-0t-inv/1.jpg",
+    image: "/lovable-uploads/carrier/carrier-2-0t-inv/1.webp",
     images: [
-      "/lovable-uploads/carrier/carrier-2-0t-inv/1.jpg",
-      "/lovable-uploads/carrier/carrier-2-0t-inv/2.jpg"
+      "/lovable-uploads/carrier/carrier-2-0t-inv/1.webp",
+      "/lovable-uploads/carrier/carrier-2-0t-inv/2.webp"
     ],
     description: "Carrier 2.0T Inverter 3 Star Tower AC R32 Gas- CFII-070R1-0CSR5. Only product without pipe. ₹89000/-."
   },
@@ -232,9 +56,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "3 Star"
     ],
-    image: "/lovable-uploads/tower/carrier-3-0t-inv/1.jpg",
+    image: "/lovable-uploads/tower/carrier-3-0t-inv/1.webp",
     images: [
-      "/lovable-uploads/tower/carrier-3-0t-inv/1.jpg",
+      "/lovable-uploads/tower/carrier-3-0t-inv/1.webp",
       "/lovable-uploads/tower/carrier-3-0t-inv/2.webp"
     ],
     description: "Carrier 3.0 Inverter 3 Star Tower AC R32 Gas- CFII-109R1-0CSR5. Only product without pipe. ₹112000/-."
@@ -260,7 +84,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/tower/voltas-3-0t-noninv/1.webp",
       "/lovable-uploads/tower/voltas-3-0t-noninv/2.webp",
-      "/lovable-uploads/tower/voltas-3-0t-noninv/3.jpg"
+      "/lovable-uploads/tower/voltas-3-0t-noninv/3.webp"
     ],
     description: "Voltas 3.0T (Non Inverter) Tower AC R32 Gas- FAC 36 CZMM. Only product without pipe. MRP 108900, 96100/-"
   },
@@ -280,9 +104,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "3 Star"
     ],
-    image: "/lovable-uploads/tower/carrier-3-0t-inv/1.jpg",
+    image: "/lovable-uploads/tower/carrier-3-0t-inv/1.webp",
     images: [
-      "/lovable-uploads/tower/carrier-3-0t-inv/1.jpg",
+      "/lovable-uploads/tower/carrier-3-0t-inv/1.webp",
       "/lovable-uploads/tower/carrier-3-0t-inv/2.webp"
     ],
     description: "Carrier 4.0 Inverter 3 Star Tower AC R32 Gas- CFII-135R1-0CSR5. Only product without pipe. ₹138000/-."
@@ -303,11 +127,11 @@ export const acProducts: ACProduct[] = [
     features: [
       "Non-Inverter"
     ],
-    image: "/lovable-uploads/tower/voltas-4-0t-noninv/1.jpg",
+    image: "/lovable-uploads/tower/voltas-4-0t-noninv/1.webp",
     images: [
-      "/lovable-uploads/tower/voltas-4-0t-noninv/1.jpg",
-      "/lovable-uploads/tower/voltas-4-0t-noninv/2.jpg",
-      "/lovable-uploads/tower/voltas-4-0t-noninv/3.jpg"
+      "/lovable-uploads/tower/voltas-4-0t-noninv/1.webp",
+      "/lovable-uploads/tower/voltas-4-0t-noninv/2.webp",
+      "/lovable-uploads/tower/voltas-4-0t-noninv/3.webp"
     ],
     description: "Voltas 4.0T (Non Inverter) Tower AC R32 Gas- FAC 48 CZMM. Only product without pipe. MRP 127990, 114500/-"
   },
@@ -329,11 +153,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "7 in 1"
     ],
-    image: "/lovable-uploads/panasonic/EU18BKY5X/1.png",
+    image: "/lovable-uploads/panasonic/EU18BKY5X/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU18BKY5X/1.png",
-      "/lovable-uploads/panasonic/EU18BKY5X/2.jpg",
-      "/lovable-uploads/panasonic/EU18BKY5X/3.jpg"
+      "/lovable-uploads/panasonic/EU18BKY5X/1.webp",
+      "/lovable-uploads/panasonic/EU18BKY5X/2.webp",
+      "/lovable-uploads/panasonic/EU18BKY5X/3.webp"
     ],
     description: "Panasonic 1.5T Inverter 5 Star Split AC R32 Gas - CS/CU-EU18BKY5X (7 in 1), MRP 64400, 44551/-"
   },
@@ -356,11 +180,11 @@ export const acProducts: ACProduct[] = [
       "7 in 1",
       "Wi-Fi"
     ],
-    image: "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/1.jpg",
+    image: "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/1.webp",
     images: [
-      "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/1.jpg",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/1.webp",
       "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/2.avif",
-      "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/3.jpg"
+      "/lovable-uploads/panasonic/CSCU-EU18BKY5XFM/3.webp"
     ],
     description: "Panasonic 1.5T Inverter 5 Star Split AC R32 Gas - CS/CU-EU18BKY5XFM (7 in 1, Wi-Fi), MRP 68900, 45531/-"
   },
@@ -382,9 +206,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "7 in 1"
     ],
-    image: "/lovable-uploads/panasonic/CSCU-RU18BKY/1.png",
+    image: "/lovable-uploads/panasonic/CSCU-RU18BKY/1.webp",
     images: [
-      "/lovable-uploads/panasonic/CSCU-RU18BKY/1.png",
+      "/lovable-uploads/panasonic/CSCU-RU18BKY/1.webp",
       "/lovable-uploads/panasonic/CSCU-RU18BKY/2.webp",
       "/lovable-uploads/panasonic/CSCU-RU18BKY/3.webp"
     ],
@@ -408,10 +232,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "7 in 1"
     ],
-    image: "/lovable-uploads/panasonic/CSCU-RU18BKY1/1.jpg",
+    image: "/lovable-uploads/panasonic/CSCU-RU18BKY1/1.webp",
     images: [
-      "/lovable-uploads/panasonic/CSCU-RU18BKY1/1.jpg",
-      "/lovable-uploads/panasonic/CSCU-RU18BKY1/2.jpg",
+      "/lovable-uploads/panasonic/CSCU-RU18BKY1/1.webp",
+      "/lovable-uploads/panasonic/CSCU-RU18BKY1/2.webp",
       "/lovable-uploads/panasonic/CSCU-RU18BKY1/3.webp"
     ],
     description: "Panasonic 1.5T Inverter 3 Star Split AC R32 Gas - CS/CU-RU18BKY1 (7 in 1), MRP 55400, 36221/-"
@@ -434,12 +258,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "7 in 1"
     ],
-    image: "/lovable-uploads/panasonic/CSCU-EU18BKY3/1.png",
+    image: "/lovable-uploads/panasonic/CSCU-EU18BKY3/1.webp",
     images: [
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3/1.png",
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3/2.jpg",
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3/3.jpg",
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3/4.jpeg"
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3/1.webp",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3/2.webp",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3/3.webp",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3/4.webp"
     ],
     description: "Panasonic 1.5T Inverter 3 Star Split AC R32 Gas - CS/CU-EU18BKY3 (7 in 1), MRP 56400, 38671/-"
   },
@@ -462,10 +286,10 @@ export const acProducts: ACProduct[] = [
       "7 in 1",
       "Wi-Fi"
     ],
-    image: "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/1.png",
+    image: "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/1.webp",
     images: [
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/1.png",
-      "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/2.jpg",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/1.webp",
+      "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/2.webp",
       "/lovable-uploads/panasonic/CSCU-EU18BKY3FM/3.webp"
     ],
     description: "Panasonic 1.5T Inverter 3 Star Split AC R32 Gas - CS/CU-EU18BKY3FM (7 in 1, Wi-Fi), MRP 60900, 40033/-"
@@ -491,11 +315,11 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi Optional",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTKU35UV16/1.png",
+    image: "/lovable-uploads/daikin/FTKU35UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU35UV16/1.png",
-      "/lovable-uploads/daikin/FTKU35UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKU35UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKU35UV16/1.webp",
+      "/lovable-uploads/daikin/FTKU35UV16/2.webp",
+      "/lovable-uploads/daikin/FTKU35UV16/3.webp"
     ],
     description: "DAIKIN 1.0T INV 5* FTKU35UV16 with advanced Japanese technology"
   },
@@ -523,9 +347,9 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/lg/US-Q19BNZE/1.avif",
     images: [
       "/lovable-uploads/lg/US-Q19BNZE/1.avif",
-      "/lovable-uploads/lg/US-Q19BNZE/2.avif",
-      "/lovable-uploads/lg/US-Q19BNZE/3.avif",
-      "/lovable-uploads/lg/US-Q19BNZE/4.avif"
+      "/lovable-uploads/lg/US-Q19BNZE/2.webp",
+      "/lovable-uploads/lg/US-Q19BNZE/3.webp",
+      "/lovable-uploads/lg/US-Q19BNZE/4.webp"
     ],
     description: "LG 1.5T INV 5* US-Q19BNZE with AI technology and superior cooling"
   },
@@ -550,12 +374,12 @@ export const acProducts: ACProduct[] = [
       "Smart Diagnosis",
       "4-Way Swing"
     ],
-    image: "/lovable-uploads/lg/Q19ENZE/1.jpeg",
+    image: "/lovable-uploads/lg/Q19ENZE/1.webp",
     images: [
-      "/lovable-uploads/lg/Q19ENZE/1.jpeg",
-      "/lovable-uploads/lg/Q19ENZE/2.jpg",
+      "/lovable-uploads/lg/Q19ENZE/1.webp",
+      "/lovable-uploads/lg/Q19ENZE/2.webp",
       "/lovable-uploads/lg/Q19ENZE/3.jpeg",
-      "/lovable-uploads/lg/Q19ENZE/4.jpg"
+      "/lovable-uploads/lg/Q19ENZE/4.webp"
     ],
     description: "LG 1.5T INV 5* US-Q19ENZE with AI technology and superior cooling"
   },
@@ -580,12 +404,12 @@ export const acProducts: ACProduct[] = [
       "Smart Diagnosis",
       "4-Way Swing"
     ],
-    image: "/lovable-uploads/lg/Q19ENZE/1.jpeg",
+    image: "/lovable-uploads/lg/Q19ENZE/1.webp",
     images: [
-      "/lovable-uploads/lg/Q19ENZE/1.jpeg",
-      "/lovable-uploads/lg/Q19ENZE/2.jpg",
+      "/lovable-uploads/lg/Q19ENZE/1.webp",
+      "/lovable-uploads/lg/Q19ENZE/2.webp",
       "/lovable-uploads/lg/Q19ENZE/3.jpeg",
-      "/lovable-uploads/lg/Q19ENZE/4.jpg"
+      "/lovable-uploads/lg/Q19ENZE/4.webp"
     ],
     description: "LG 1.5T INV 5* US-Q19FNZE  with AI technology and superior cooling"
   },
@@ -677,8 +501,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "DAIKIN 1.5T INV 5★ FTKM60UV16 Split AC"
   },
@@ -747,8 +571,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "DAIKIN 1.5T INV 5★ ATKM50UV16U Split AC"
   },
@@ -777,10 +601,10 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
+    image: "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
-      "/lovable-uploads/daikin/ATKL35UV16W/2.jpg",
+      "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
+      "/lovable-uploads/daikin/ATKL35UV16W/2.webp",
       "/lovable-uploads/daikin/ATKL35UV16W/3.webp"
     ],
     description: "DAIKIN 1.5T INVERTER 3 STAR SPLIT AC R32 GAS"
@@ -813,8 +637,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "DAIKIN 1.8T INV 5★ FTKM60UV16 Split AC"
   },
@@ -842,11 +666,11 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKL60UV16/1.jpg",
+    image: "/lovable-uploads/daikin/FTKL60UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKL60UV16/1.jpg",
-      "/lovable-uploads/daikin/FTKL60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKL60UV16/1.webp",
+      "/lovable-uploads/daikin/FTKL60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL60UV16/3.webp"
     ],
     description: "DAIKIN 1.8T INV 3★ FTKL60UV16 Split AC"
   },
@@ -875,10 +699,10 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
+    image: "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
-      "/lovable-uploads/daikin/ATKL35UV16W/2.jpg",
+      "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
+      "/lovable-uploads/daikin/ATKL35UV16W/2.webp",
       "/lovable-uploads/daikin/ATKL35UV16W/3.webp"
     ],
     description: "DAIKIN 1.8T INVERTER 3 ATKL60UV16V STAR SPLIT AC R32 GAS"
@@ -907,11 +731,11 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKL60UV16/1.jpg",
+    image: "/lovable-uploads/daikin/FTKL60UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKL60UV16/1.jpg",
-      "/lovable-uploads/daikin/FTKL60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKL60UV16/1.webp",
+      "/lovable-uploads/daikin/FTKL60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL60UV16/3.webp"
     ],
     description: "DAIKIN 1.5T INV 3★ FTKL50UV16 Split AC"
   },
@@ -946,7 +770,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTHT35UV16W/2.jpg",
+      "/lovable-uploads/daikin/FTHT35UV16W/2.webp",
       "/lovable-uploads/daikin/FTHT35UV16W/3.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 3 FTHT60UV16U  STAR SPLIT AC HOT & COLD R32 GAS"
@@ -978,10 +802,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL71UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL71UV16/1.webp",
-      "/lovable-uploads/daikin/FTKL71UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/4.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/5.jpg"
+      "/lovable-uploads/daikin/FTKL71UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/3.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/4.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/5.webp"
     ],
     description: "DAIKIN 2.02T INV 3★ FTKL71UV16 Split AC"
   },
@@ -1008,13 +832,13 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKL90UV16/1.jpg",
+    image: "/lovable-uploads/daikin/FTKL90UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKL90UV16/1.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/4.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/5.jpg"
+      "/lovable-uploads/daikin/FTKL90UV16/1.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/3.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/4.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/5.webp"
     ],
     description: "DAIKIN 2.5T INV 4★ FTKL90UV16L Split AC"
   },
@@ -1033,9 +857,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Hot & Cold"
     ],
-    image: "/lovable-uploads/cassette/voltas-4-0t-inv-hot-cold/1.jpg",
+    image: "/lovable-uploads/cassette/voltas-4-0t-inv-hot-cold/1.webp",
     images: [
-      "/lovable-uploads/cassette/voltas-4-0t-inv-hot-cold/1.jpg"
+      "/lovable-uploads/cassette/voltas-4-0t-inv-hot-cold/1.webp"
     ],
     description: "Voltas 4.0 Ton Inverter Hot & Cold Cassette AC - R32. Only product without pipe. MRP 218718, 148500/-"
   },
@@ -1058,13 +882,13 @@ export const acProducts: ACProduct[] = [
       "5 Star",
       "1 Phase 220V Needed"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 4.0T Inverter 5 Star Cassette AC R32 Gas- ZTNQ48GNLH2/ZTUQ48GNLH2. CC 14070 WT. 1 Phase 220V needed. Only product without pipe. 124000/-"
   },
@@ -1086,9 +910,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp",
@@ -1116,9 +940,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp",
@@ -1145,9 +969,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp",
@@ -1173,12 +997,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+    image: "/lovable-uploads/carrier/XTREM EDGE/1.webp",
     images: [
-      "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+      "/lovable-uploads/carrier/XTREM EDGE/1.webp",
       "/lovable-uploads/carrier/XTREM EDGE/2.webp",
-      "/lovable-uploads/carrier/XTREM EDGE/3.jpg",
-      "/lovable-uploads/carrier/XTREM EDGE/4.jpg"
+      "/lovable-uploads/carrier/XTREM EDGE/3.webp",
+      "/lovable-uploads/carrier/XTREM EDGE/4.webp"
     ],
     description: "CARRIER 1.5T INV 5★ XCEL EDGE FXI Split AC"
   },
@@ -1201,9 +1025,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/Xcel-Lumo-Fxi/1.jpg",
+    image: "/lovable-uploads/carrier/Xcel-Lumo-Fxi/1.webp",
     images: [
-      "/lovable-uploads/carrier/Xcel-Lumo-Fxi/1.jpg",
+      "/lovable-uploads/carrier/Xcel-Lumo-Fxi/1.webp",
       "/lovable-uploads/carrier/Xcel-Lumo-Fxi/2.webp",
       "/lovable-uploads/carrier/Xcel-Lumo-Fxi/3.webp"
     ],
@@ -1227,9 +1051,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp",
@@ -1254,12 +1078,12 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+    image: "/lovable-uploads/carrier/XTREM EDGE/1.webp",
     images: [
-      "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+      "/lovable-uploads/carrier/XTREM EDGE/1.webp",
       "/lovable-uploads/carrier/XTREM EDGE/2.webp",
-      "/lovable-uploads/carrier/XTREM EDGE/3.jpg",
-      "/lovable-uploads/carrier/XTREM EDGE/4.jpg"
+      "/lovable-uploads/carrier/XTREM EDGE/3.webp",
+      "/lovable-uploads/carrier/XTREM EDGE/4.webp"
     ],
     description: "CARRIER 1.5T NON INV 3★ XTREME EDGE EX Split AC"
   },
@@ -1281,9 +1105,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp"
@@ -1307,10 +1131,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/INDUS_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.0T INV 5★ INDUS FXI Split AC"
@@ -1332,10 +1156,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/INDUS_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.0T INV 3★ INDUS FXI Split AC"
@@ -1358,10 +1182,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/INDUS_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.5T INV 5★ INDUS FXI Split AC"
@@ -1384,10 +1208,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/INDUS_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.5T INV 3★ INDUS FXI Split AC"
@@ -1410,10 +1234,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/INDUS_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 2T INV 5★ INDUS FXI Split AC"
@@ -1436,10 +1260,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 2T INV 3★ INDUS FXI Split AC"
@@ -1462,10 +1286,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCELedge/1.jpg",
+    image: "/lovable-uploads/carrier/XCELedge/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.5T INV 3★ XPERT EDGE FXI Split AC"
@@ -1488,10 +1312,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 2T INV 3★ XPERT EDGE FXI Split AC"
@@ -1513,10 +1337,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.0T INV 3★ XPERT EDGE FXI Split AC"
@@ -1538,10 +1362,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.0T INV 5★ XPERT LUMO FXI Split AC"
@@ -1564,10 +1388,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.5T INV 3★ XPERT LUMO FXI Split AC"
@@ -1589,10 +1413,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 1.0T INV 3★ XPERT LUMO FXI Split AC"
@@ -1615,10 +1439,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/INDUS_FXI/1.jpg",
-      "/lovable-uploads/carrier/INDUS_FXI/2.jpg",
+      "/lovable-uploads/carrier/INDUS_FXI/1.webp",
+      "/lovable-uploads/carrier/INDUS_FXI/2.webp",
       "/lovable-uploads/carrier/INDUS_FXI/3.webp"
     ],
     description: "CARRIER 2.0T INV 3★ XPERT LUMO FXI Split AC"
@@ -1642,9 +1466,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1672,9 +1496,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1702,9 +1526,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1714,7 +1538,7 @@ export const acProducts: ACProduct[] = [
     description: "CARRIER 1.5T INV 5★ XCEL LUMO FXI WI-FI Split AC"
   },
   {
-    id: "carrier-split-1-5t-inv-3star-xcel-lumo-fxi",
+    id: "carrier-split-1-5t-inv-3star-xcel-lumo-fxi-ii",
     type: "split",
     brand: "carrier",
     inverter: "inverter",
@@ -1732,9 +1556,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1762,9 +1586,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_EXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_EXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_EXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_EXI/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_EXI/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_EXI/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_EXI/4.webp"
@@ -1790,9 +1614,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1820,9 +1644,9 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.jpg",
+      "/lovable-uploads/carrier/XCEL_LUMO_FXI I/1.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/2.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/3.webp",
       "/lovable-uploads/carrier/XCEL_LUMO_FXI I/4.webp",
@@ -1849,9 +1673,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+    image: "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
     images: [
-      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.jpg",
+      "/lovable-uploads/carrier/XCEL_EDGE_FXI/1.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/2.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/3.webp",
       "/lovable-uploads/carrier/XCEL_EDGE_FXI/4.webp",
@@ -1877,11 +1701,11 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/DURAWHITE/1.jpg",
+    image: "/lovable-uploads/carrier/DURAWHITE/1.webp",
     images: [
-      "/lovable-uploads/carrier/DURAWHITE/1.jpg",
-      "/lovable-uploads/carrier/DURAWHITE/2.jpg",
-      "/lovable-uploads/carrier/DURAWHITE/3.jpg"
+      "/lovable-uploads/carrier/DURAWHITE/1.webp",
+      "/lovable-uploads/carrier/DURAWHITE/2.webp",
+      "/lovable-uploads/carrier/DURAWHITE/3.webp"
     ],
     description: "CARRIER 2.0T NON INV 3★ DURAWHITE EX Split AC"
   },
@@ -1902,11 +1726,11 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+    image: "/lovable-uploads/carrier/XTREM EDGE/1.webp",
     images: [
-      "/lovable-uploads/carrier/XTREM EDGE/1.jpg",
+      "/lovable-uploads/carrier/XTREM EDGE/1.webp",
       "/lovable-uploads/carrier/XTREM EDGE/2.webp",
-      "/lovable-uploads/carrier/XTREM EDGE/3.jpg"
+      "/lovable-uploads/carrier/XTREM EDGE/3.webp"
     ],
     description: "CARRIER 1.0T NON INV 3★ XTREME EDGE EX Split AC"
   },
@@ -1929,7 +1753,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/bpl/V243PBYG/1.webp",
     images: [
       "/lovable-uploads/bpl/V243PBYG/1.webp",
-      "/lovable-uploads/bpl/V243PBYG/2.jpg",
+      "/lovable-uploads/bpl/V243PBYG/2.webp",
       "/lovable-uploads/bpl/V243PBYG/3.avif",
       "/lovable-uploads/bpl/V243PBYG/4.webp"
     ],
@@ -1955,10 +1779,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/bpl/V243PBYG/1.webp",
     images: [
       "/lovable-uploads/bpl/V243PBYG/1.webp",
-      "/lovable-uploads/bpl/V243PBYG/2.jpg",
+      "/lovable-uploads/bpl/V243PBYG/2.webp",
       "/lovable-uploads/bpl/V243PBYG/3.avif",
       "/lovable-uploads/bpl/V243PBYG/4.webp",
-      "/lovable-uploads/bpl/V243PBYG/5.jpeg"
+      "/lovable-uploads/bpl/V243PBYG/5.webp"
     ],
     description: "BPL 2.0T INV 3★ V243PBYG  Split AC"
   },
@@ -1980,11 +1804,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-12TR4R5AJ/1.jpg",
+    image: "/lovable-uploads/hisense/AS-12TR4R5AJ/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-12TR4R5AJ/1.jpg",
-      "/lovable-uploads/hisense/AS-12TR4R5AJ/2.jpg",
-      "/lovable-uploads/hisense/AS-12TR4R5AJ/3.jpg"
+      "/lovable-uploads/hisense/AS-12TR4R5AJ/1.webp",
+      "/lovable-uploads/hisense/AS-12TR4R5AJ/2.webp",
+      "/lovable-uploads/hisense/AS-12TR4R5AJ/3.webp"
     ],
     description: "HISENSE 1.0T INV 5★ AS-12TR4R5AJ Split AC"
   },
@@ -2006,9 +1830,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-12TF4R3AJ/1.jpg",
+    image: "/lovable-uploads/hisense/AS-12TF4R3AJ/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-12TF4R3AJ/1.jpg"
+      "/lovable-uploads/hisense/AS-12TF4R3AJ/1.webp"
     ],
     description: "HISENSE 1.0T INV 3★ AS-12TR4R3AM Split AC"
   },
@@ -2030,9 +1854,9 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-12TF4R3AJ/1.jpg",
+    image: "/lovable-uploads/hisense/AS-12TF4R3AJ/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-12TF4R3AJ/1.jpg",
+      "/lovable-uploads/hisense/AS-12TF4R3AJ/1.webp",
       "/lovable-uploads/hisense/AS-12TF4R3AJ/2.webp",
       "/lovable-uploads/hisense/AS-12TF4R3AJ/3.webp"
     ],
@@ -2056,9 +1880,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2083,9 +1907,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2110,9 +1934,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2137,9 +1961,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2164,9 +1988,9 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2191,9 +2015,9 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2218,9 +2042,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2245,9 +2069,9 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2272,9 +2096,9 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+    image: "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
     images: [
-      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.jpg",
+      "/lovable-uploads/hisense/AS-18TR4R3AK1/1.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/2.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/3.webp",
       "/lovable-uploads/hisense/AS-18TR4R3AK1/4.webp"
@@ -2298,12 +2122,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-0T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-0T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-0T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-5STAR/4.jpg"
+      "/lovable-uploads/godrej/1-0T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-0T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-0T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-0T-INV-5STAR/4.webp"
     ],
     description: "GODREJ 1.0T INV 5★ Split AC R32 Gas"
   },
@@ -2327,10 +2151,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/godrej/1-0T-INV-3STAR/1.webp",
     images: [
       "/lovable-uploads/godrej/1-0T-INV-3STAR/1.webp",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/2.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/3.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/4.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/5.jpg"
+      "/lovable-uploads/godrej/1-0T-INV-3STAR/2.webp",
+      "/lovable-uploads/godrej/1-0T-INV-3STAR/3.webp",
+      "/lovable-uploads/godrej/1-0T-INV-3STAR/4.webp",
+      "/lovable-uploads/godrej/1-0T-INV-3STAR/5.webp"
     ],
     description: "GODREJ 1.0T INV 3★ Split AC R32 Gas"
   },
@@ -2351,14 +2175,14 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T INV 5★ Split AC SIC 18ITC5-WYS"
   },
@@ -2379,14 +2203,14 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 2.5T INV 3★ Split AC SIC 30LTC3-GWR"
   },
@@ -2407,14 +2231,14 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T INV 5★ EI_18IINV5R32-WYS Split AC"
   },
@@ -2435,14 +2259,14 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T INV 5★ EI_18II5T-WZS Split AC"
   },
@@ -2463,14 +2287,14 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/34000/1.jpg",
+    image: "/lovable-uploads/godrej/34000/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T INV 3★ Split AC"
   },
@@ -2491,14 +2315,14 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T INV 3★ SIC 18TTC3-WWA Split AC"
   },
@@ -2519,14 +2343,14 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 1.5T NON INV 3★ SIC 18TTC3-WWA Split AC"
   },
@@ -2547,14 +2371,14 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/2-0T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/2-0T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 2T NON INV 5★ SIC 24LTC5-WWR  Split AC"
   },
@@ -2575,43 +2399,16 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
+    image: "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
     images: [
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.jpg",
-      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.jpg"
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/1.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/2.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/3.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/4.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/5.webp",
+      "/lovable-uploads/godrej/1-5T-INV-5STAR/6.webp"
     ],
     description: "GODREJ 2T INV 3★ EI_243I3T-WZS Split AC"
-  },
-  {
-    id: "godrej-split-1-0t-inv-3star-ei-12tinv3r32_gwa",
-    type: "split",
-    brand: "godrej",
-    inverter: "inverter",
-    tonnage: "1.0T",
-    starRating: "3★",
-    modelNumber: "EI_12TINV3R32_GWA",
-    price: 30000,
-    mrp: 42990,
-    coolingCapacity: "3500",
-    indoorUnitDimensions: "W-33.4\" X  H-11.4\"",
-    gasType: "R32",
-    features: [
-      "Inverter",
-      "Energy Efficient"
-    ],
-    image: "/lovable-uploads/godrej/1-0T-INV-3STAR/1.webp",
-    images: [
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/1.webp",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/2.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/3.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/4.jpg",
-      "/lovable-uploads/godrej/1-0T-INV-3STAR/5.jpg"
-    ],
-    description: "GODREJ 1.0T INV 3★ Split AC R32 Gas"
   },
   {
     id: "godrej-split-1-5t-inv-5star-ei-18utc5-wwa",
@@ -2631,12 +2428,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/WFC12UTC3/1.jpg",
+    image: "/lovable-uploads/godrej/WFC12UTC3/1.webp",
     images: [
-      "/lovable-uploads/godrej/WFC12UTC3/1.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/2.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/3.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/4.jpg"
+      "/lovable-uploads/godrej/WFC12UTC3/1.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/2.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/3.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/4.webp"
     ],
     description: "GODREJ 1.5T INV 5★ Window AC R32 Gas 18UTC5 WWA"
   },
@@ -2658,12 +2455,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/godrej/WFC12UTC3/1.jpg",
+    image: "/lovable-uploads/godrej/WFC12UTC3/1.webp",
     images: [
-      "/lovable-uploads/godrej/WFC12UTC3/1.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/2.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/3.jpg",
-      "/lovable-uploads/godrej/WFC12UTC3/4.jpg"
+      "/lovable-uploads/godrej/WFC12UTC3/1.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/2.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/3.webp",
+      "/lovable-uploads/godrej/WFC12UTC3/4.webp"
     ],
     description: "GODREJ 1.5T NON INV 5★ Window AC R32 Gas 18UTC3 WWB"
   },
@@ -2685,10 +2482,10 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS12I5FOGEC/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS12I5FOGEC/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS12I5FOGEC/1.jpg",
-      "/lovable-uploads/lloyd/GLS12I5FOGEC/2.jpg",
+      "/lovable-uploads/lloyd/GLS12I5FOGEC/1.webp",
+      "/lovable-uploads/lloyd/GLS12I5FOGEC/2.webp",
       "/lovable-uploads/lloyd/GLS12I5FOGEC/3.webp",
       "/lovable-uploads/lloyd/GLS12I5FOGEC/4.webp"
     ],
@@ -2715,10 +2512,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/lloyd/GLS12C3XWADS/1.avif",
     images: [
       "/lovable-uploads/lloyd/GLS12C3XWADS/1.avif",
-      "/lovable-uploads/lloyd/GLS12C3XWADS/2.jpg",
-      "/lovable-uploads/lloyd/GLS12C3XWADS/3.jpg",
-      "/lovable-uploads/lloyd/GLS12C3XWADS/4.jpg",
-      "/lovable-uploads/lloyd/GLS12C3XWADS/5.jpg",
+      "/lovable-uploads/lloyd/GLS12C3XWADS/2.webp",
+      "/lovable-uploads/lloyd/GLS12C3XWADS/3.webp",
+      "/lovable-uploads/lloyd/GLS12C3XWADS/4.webp",
+      "/lovable-uploads/lloyd/GLS12C3XWADS/5.webp",
       "/lovable-uploads/lloyd/GLS12C3XWADS/6.webp",
       "/lovable-uploads/lloyd/GLS12C3XWADS/7.webp"
     ],
@@ -2742,13 +2539,13 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS18I5FOGEW/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS18I5FOGEW/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/1.jpg",
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/2.jpg",
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/1.webp",
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/2.webp",
       "/lovable-uploads/lloyd/GLS18I5FOGEW/3.webp",
       "/lovable-uploads/lloyd/GLS18I5FOGEW/4.webp",
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/5.jpeg"
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/5.webp"
     ],
     description: "LLOYD 1.5T INV 5★ GLS18I5FOGEW Split AC"
   },
@@ -2769,13 +2566,13 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS18I5FOGEW/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS18I5FOGEW/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/1.jpg",
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/2.jpg",
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/1.webp",
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/2.webp",
       "/lovable-uploads/lloyd/GLS18I5FOGEW/3.webp",
       "/lovable-uploads/lloyd/GLS18I5FOGEW/4.webp",
-      "/lovable-uploads/lloyd/GLS18I5FOGEW/5.jpeg"
+      "/lovable-uploads/lloyd/GLS18I5FOGEW/5.webp"
     ],
     description: "LLOYD 1.5T INV 3★ GLS18I3KOBBV Split AC"
   },
@@ -2797,10 +2594,10 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS18C3YWADS/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS18C3YWADS/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS18C3YWADS/1.jpg",
-      "/lovable-uploads/lloyd/GLS18C3YWADS/2.jpg",
+      "/lovable-uploads/lloyd/GLS18C3YWADS/1.webp",
+      "/lovable-uploads/lloyd/GLS18C3YWADS/2.webp",
       "/lovable-uploads/lloyd/GLS18C3YWADS/3.webp",
       "/lovable-uploads/lloyd/GLS18C3YWADS/4.webp"
     ],
@@ -2823,13 +2620,13 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS24I5FWGEV/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS24I5FWGEV/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS24I5FWGEV/1.jpg",
-      "/lovable-uploads/lloyd/GLS24I5FWGEV/2.jpg",
-      "/lovable-uploads/lloyd/GLS24I5FWGEV/3.jpg",
-      "/lovable-uploads/lloyd/GLS24I5FWGEV/4.jpg",
-      "/lovable-uploads/lloyd/GLS24I5FWGEV/5.jpg"
+      "/lovable-uploads/lloyd/GLS24I5FWGEV/1.webp",
+      "/lovable-uploads/lloyd/GLS24I5FWGEV/2.webp",
+      "/lovable-uploads/lloyd/GLS24I5FWGEV/3.webp",
+      "/lovable-uploads/lloyd/GLS24I5FWGEV/4.webp",
+      "/lovable-uploads/lloyd/GLS24I5FWGEV/5.webp"
     ],
     description: "LLOYD 2.0T INV 5★ GLS24I5FWGEV Split AC"
   },
@@ -2851,13 +2648,13 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLS24I3FWSEM/1.jpg",
+    image: "/lovable-uploads/lloyd/GLS24I3FWSEM/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLS24I3FWSEM/1.jpg",
-      "/lovable-uploads/lloyd/GLS24I3FWSEM/2.jpg",
-      "/lovable-uploads/lloyd/GLS24I3FWSEM/3.jpg",
-      "/lovable-uploads/lloyd/GLS24I3FWSEM/4.jpg",
-      "/lovable-uploads/lloyd/GLS24I3FWSEM/5.jpg"
+      "/lovable-uploads/lloyd/GLS24I3FWSEM/1.webp",
+      "/lovable-uploads/lloyd/GLS24I3FWSEM/2.webp",
+      "/lovable-uploads/lloyd/GLS24I3FWSEM/3.webp",
+      "/lovable-uploads/lloyd/GLS24I3FWSEM/4.webp",
+      "/lovable-uploads/lloyd/GLS24I3FWSEM/5.webp"
     ],
     description: "LLOYD 2.0T INV 3★ GLS24I3FWSEM Split AC"
   },
@@ -2877,12 +2674,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/ifb/CI223SL32RGN1/1.avif",
+    image: "/lovable-uploads/ifb/CI223SL32RGN1/1.webp",
     images: [
-      "/lovable-uploads/ifb/CI223SL32RGN1/1.avif",
+      "/lovable-uploads/ifb/CI223SL32RGN1/1.webp",
       "/lovable-uploads/ifb/CI223SL32RGN1/2.webp",
-      "/lovable-uploads/ifb/CI223SL32RGN1/3.jpg",
-      "/lovable-uploads/ifb/CI223SL32RGN1/4.jpg"
+      "/lovable-uploads/ifb/CI223SL32RGN1/3.webp",
+      "/lovable-uploads/ifb/CI223SL32RGN1/4.webp"
     ],
     description: "LLOYD 2.0T INV 3★ CI223SL32RGN1 Split AC"
   },
@@ -2903,11 +2700,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 1.0T INV 3★ VASKE123IA15H Split AC"
   },
@@ -2932,8 +2729,8 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/vestar/VASKV123IKDG/1.webp",
       "/lovable-uploads/vestar/VASKV123IKDG/2.avif",
-      "/lovable-uploads/vestar/VASKV123IKDG/3.jpg",
-      "/lovable-uploads/vestar/VASKV123IKDG/4.jpg"
+      "/lovable-uploads/vestar/VASKV123IKDG/3.webp",
+      "/lovable-uploads/vestar/VASKV123IKDG/4.webp"
     ],
     description: "VESTAR 1.0T INV 3★ VASKV123IKDG Split AC"
   },
@@ -2954,11 +2751,11 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 1.0T NON INV 3★ VASKD123FI3G Split AC"
   },
@@ -2980,11 +2777,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 1.5T INV 5★ VASKD185IEI2G Split AC"
   },
@@ -3006,11 +2803,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 1.5T INV 3★ VASKD185IEI2G Split AC"
   },
@@ -3031,11 +2828,11 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKD183FEI2H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKD183FEI2H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKD183FEI2H/1.jpg",
-      "/lovable-uploads/vestar/VASKD183FEI2H/2.jpg",
-      "/lovable-uploads/vestar/VASKD183FEI2H/3.jpg"
+      "/lovable-uploads/vestar/VASKD183FEI2H/1.webp",
+      "/lovable-uploads/vestar/VASKD183FEI2H/2.webp",
+      "/lovable-uploads/vestar/VASKD183FEI2H/3.webp"
     ],
     description: "VESTAR 1.5T NON INV 3★ VASKD183FEI2H Split AC"
   },
@@ -3056,11 +2853,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 2.0T INV 5★ VASKD225IEI3G Split AC"
   },
@@ -3081,11 +2878,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
+    image: "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
     images: [
-      "/lovable-uploads/vestar/VASKE123IA15H/1.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/2.jpg",
-      "/lovable-uploads/vestar/VASKE123IA15H/3.jpg"
+      "/lovable-uploads/vestar/VASKE123IA15H/1.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/2.webp",
+      "/lovable-uploads/vestar/VASKE123IA15H/3.webp"
     ],
     description: "VESTAR 2.0T INV 3★ VAKE223IA27H Split AC"
   },
@@ -3107,15 +2904,15 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU12BKY5/1.png",
+    image: "/lovable-uploads/panasonic/EU12BKY5/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU12BKY5/1.png",
-      "/lovable-uploads/panasonic/EU12BKY5/2.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5/3.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5/4.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5/5.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5/6.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5/7.jpg"
+      "/lovable-uploads/panasonic/EU12BKY5/1.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/2.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/3.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/4.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/5.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/6.webp",
+      "/lovable-uploads/panasonic/EU12BKY5/7.webp"
     ],
     description: "PANASONIC 1.0T INV 5★ EU12BKY5 Split AC"
   },
@@ -3138,13 +2935,13 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU12BKY5FM/1.png",
+    image: "/lovable-uploads/panasonic/EU12BKY5FM/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU12BKY5FM/1.png",
-      "/lovable-uploads/panasonic/EU12BKY5FM/2.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5FM/3.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5FM/4.jpg",
-      "/lovable-uploads/panasonic/EU12BKY5FM/5.jpg"
+      "/lovable-uploads/panasonic/EU12BKY5FM/1.webp",
+      "/lovable-uploads/panasonic/EU12BKY5FM/2.webp",
+      "/lovable-uploads/panasonic/EU12BKY5FM/3.webp",
+      "/lovable-uploads/panasonic/EU12BKY5FM/4.webp",
+      "/lovable-uploads/panasonic/EU12BKY5FM/5.webp"
     ],
     description: "PANASONIC 1.0T INV 5★ EU12BKY5FM WI-FI Split AC"
   },
@@ -3166,12 +2963,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/RU12BKY/1.png",
+    image: "/lovable-uploads/panasonic/RU12BKY/1.webp",
     images: [
-      "/lovable-uploads/panasonic/RU12BKY/1.png",
-      "/lovable-uploads/panasonic/RU12BKY/2.jpg",
-      "/lovable-uploads/panasonic/RU12BKY/3.jpg",
-      "/lovable-uploads/panasonic/RU12BKY/6.jpg"
+      "/lovable-uploads/panasonic/RU12BKY/1.webp",
+      "/lovable-uploads/panasonic/RU12BKY/2.webp",
+      "/lovable-uploads/panasonic/RU12BKY/3.webp",
+      "/lovable-uploads/panasonic/RU12BKY/6.webp"
     ],
     description: "PANASONIC 1.0T INV 3★ RU12BKY Split AC"
   },
@@ -3194,13 +2991,13 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU18AKY5XFM/1.png",
+    image: "/lovable-uploads/panasonic/EU18AKY5XFM/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU18AKY5XFM/1.png",
-      "/lovable-uploads/panasonic/EU18AKY5XFM/2.jpg",
-      "/lovable-uploads/panasonic/EU18AKY5XFM/3.jpg",
-      "/lovable-uploads/panasonic/EU18AKY5XFM/4.jpg",
-      "/lovable-uploads/panasonic/EU18AKY5XFM/5.jpg"
+      "/lovable-uploads/panasonic/EU18AKY5XFM/1.webp",
+      "/lovable-uploads/panasonic/EU18AKY5XFM/2.webp",
+      "/lovable-uploads/panasonic/EU18AKY5XFM/3.webp",
+      "/lovable-uploads/panasonic/EU18AKY5XFM/4.webp",
+      "/lovable-uploads/panasonic/EU18AKY5XFM/5.webp"
     ],
     description: "PANASONIC 1.5T INV 5★ EU18AKY5XFM WI-FI Split AC"
   },
@@ -3220,11 +3017,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/RU18AKY/1.png",
+    image: "/lovable-uploads/panasonic/RU18AKY/1.webp",
     images: [
-      "/lovable-uploads/panasonic/RU18AKY/1.png",
-      "/lovable-uploads/panasonic/RU18AKY/2.jpg",
-      "/lovable-uploads/panasonic/RU18AKY/3.jpg"
+      "/lovable-uploads/panasonic/RU18AKY/1.webp",
+      "/lovable-uploads/panasonic/RU18AKY/2.webp",
+      "/lovable-uploads/panasonic/RU18AKY/3.webp"
     ],
     description: "PANASONIC 1.5T INV 3★ RU18AKY Split AC"
   },
@@ -3247,13 +3044,13 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU18BKY3FM/1.png",
+    image: "/lovable-uploads/panasonic/EU18BKY3FM/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU18BKY3FM/1.png",
-      "/lovable-uploads/panasonic/EU18BKY3FM/2.jpg",
-      "/lovable-uploads/panasonic/EU18BKY3FM/3.jpg",
-      "/lovable-uploads/panasonic/EU18BKY3FM/4.jpg",
-      "/lovable-uploads/panasonic/EU18BKY3FM/5.jpg"
+      "/lovable-uploads/panasonic/EU18BKY3FM/1.webp",
+      "/lovable-uploads/panasonic/EU18BKY3FM/2.webp",
+      "/lovable-uploads/panasonic/EU18BKY3FM/3.webp",
+      "/lovable-uploads/panasonic/EU18BKY3FM/4.webp",
+      "/lovable-uploads/panasonic/EU18BKY3FM/5.webp"
     ],
     description: "PANASONIC 1.5T INV 3★ EU18BKY3FM WI-FI Split AC"
   },
@@ -3275,13 +3072,13 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU24BKY5/1.png",
+    image: "/lovable-uploads/panasonic/EU24BKY5/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU24BKY5/1.png",
-      "/lovable-uploads/panasonic/EU24BKY5/2.jpg",
-      "/lovable-uploads/panasonic/EU24BKY5/3.jpg",
-      "/lovable-uploads/panasonic/EU24BKY5/4.jpg",
-      "/lovable-uploads/panasonic/EU24BKY5/5.jpg"
+      "/lovable-uploads/panasonic/EU24BKY5/1.webp",
+      "/lovable-uploads/panasonic/EU24BKY5/2.webp",
+      "/lovable-uploads/panasonic/EU24BKY5/3.webp",
+      "/lovable-uploads/panasonic/EU24BKY5/4.webp",
+      "/lovable-uploads/panasonic/EU24BKY5/5.webp"
     ],
     description: "PANASONIC 2.0T INV 5★ EU24BKY5 Split AC"
   },
@@ -3303,15 +3100,15 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU24BKY3/1.png",
+    image: "/lovable-uploads/panasonic/EU24BKY3/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU24BKY3/1.png",
-      "/lovable-uploads/panasonic/EU24BKY3/2.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/3.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/4.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/5.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/6.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/7.jpg"
+      "/lovable-uploads/panasonic/EU24BKY3/1.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/2.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/3.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/4.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/5.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/6.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/7.webp"
     ],
     description: "PANASONIC 2.0T INV 3★ EU24BKY3 Split AC"
   },
@@ -3333,15 +3130,15 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/panasonic/EU24BKY3/1.png",
+    image: "/lovable-uploads/panasonic/EU24BKY3/1.webp",
     images: [
-      "/lovable-uploads/panasonic/EU24BKY3/1.png",
-      "/lovable-uploads/panasonic/EU24BKY3/2.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/3.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/4.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/5.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/6.jpg",
-      "/lovable-uploads/panasonic/EU24BKY3/7.jpg"
+      "/lovable-uploads/panasonic/EU24BKY3/1.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/2.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/3.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/4.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/5.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/6.webp",
+      "/lovable-uploads/panasonic/EU24BKY3/7.webp"
     ],
     description: "PANASONIC 2.0T INV 3★ EU24BKY3FM WI-FI Split AC"
   },
@@ -3363,13 +3160,13 @@ export const acProducts: ACProduct[] = [
       "High cooling",
       "Energy efficient"
     ],
-    image: "/lovable-uploads/voltas/123 VECTRA PLATINA/1.jpg",
+    image: "/lovable-uploads/voltas/123 VECTRA PLATINA/1.webp",
     images: [
-      "/lovable-uploads/voltas/123 VECTRA PLATINA/1.jpg",
-      "/lovable-uploads/voltas/123 VECTRA PLATINA/2.jpg",
-      "/lovable-uploads/voltas/123 VECTRA PLATINA/3.jpg",
-      "/lovable-uploads/voltas/123 VECTRA PLATINA/4.jpg",
-      "/lovable-uploads/voltas/123 VECTRA PLATINA/5.jpg"
+      "/lovable-uploads/voltas/123 VECTRA PLATINA/1.webp",
+      "/lovable-uploads/voltas/123 VECTRA PLATINA/2.webp",
+      "/lovable-uploads/voltas/123 VECTRA PLATINA/3.webp",
+      "/lovable-uploads/voltas/123 VECTRA PLATINA/4.webp",
+      "/lovable-uploads/voltas/123 VECTRA PLATINA/5.webp"
     ],
     description: "VOLTAS 1.0T NON INV 3★ 123 VECTRA PLATINA Window AC"
   },
@@ -3394,14 +3191,14 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTL35UV16/1.jpg",
+    image: "/lovable-uploads/daikin/FTL35UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTL35UV16/1.jpg",
-      "/lovable-uploads/daikin/FTL35UV16/2.jpg",
-      "/lovable-uploads/daikin/FTL35UV16/3.jpg",
+      "/lovable-uploads/daikin/FTL35UV16/1.webp",
+      "/lovable-uploads/daikin/FTL35UV16/2.webp",
+      "/lovable-uploads/daikin/FTL35UV16/3.webp",
       "/lovable-uploads/daikin/FTL35UV16/4.webp",
-      "/lovable-uploads/daikin/FTL35UV16/5.jpg",
-      "/lovable-uploads/daikin/FTL35UV16/6.jpg"
+      "/lovable-uploads/daikin/FTL35UV16/5.webp",
+      "/lovable-uploads/daikin/FTL35UV16/6.webp"
     ],
     description: "DAIKIN 1.5T INV 5★ FTKU50UV16 Split AC"
   },
@@ -3422,15 +3219,15 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/US-Q14ENZE/7.avif",
+    image: "/lovable-uploads/lg/US-Q14ENZE/7.webp",
     images: [
-      "/lovable-uploads/lg/US-Q14ENZE/7.avif",
-      "/lovable-uploads/lg/US-Q14ENZE/1.avif",
-      "/lovable-uploads/lg/US-Q14ENZE/2.avif",
+      "/lovable-uploads/lg/US-Q14ENZE/7.webp",
+      "/lovable-uploads/lg/US-Q14ENZE/1.webp",
+      "/lovable-uploads/lg/US-Q14ENZE/2.webp",
       "/lovable-uploads/lg/US-Q14ENZE/3.webp",
-      "/lovable-uploads/lg/US-Q14ENZE/4.jpg",
-      "/lovable-uploads/lg/US-Q14ENZE/5.avif",
-      "/lovable-uploads/lg/US-Q14ENZE/6.avif"
+      "/lovable-uploads/lg/US-Q14ENZE/4.webp",
+      "/lovable-uploads/lg/US-Q14ENZE/5.webp",
+      "/lovable-uploads/lg/US-Q14ENZE/6.webp"
     ],
     description: "LG 1.0T INV 5★ US-Q14ENZE Split AC"
   },
@@ -3451,11 +3248,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/US-Q12CNXE/1.jpg",
+    image: "/lovable-uploads/lg/US-Q12CNXE/1.webp",
     images: [
-      "/lovable-uploads/lg/US-Q12CNXE/1.jpg",
+      "/lovable-uploads/lg/US-Q12CNXE/1.webp",
       "/lovable-uploads/lg/US-Q12CNXE/2.avif",
-      "/lovable-uploads/lg/US-Q12CNXE/3.avif"
+      "/lovable-uploads/lg/US-Q12CNXE/3.webp"
     ],
     description: "LG 1.0T INV 3★ US-Q12CNXE Split AC"
   },
@@ -3505,12 +3302,12 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/Q18JNYE/1.jpg",
+    image: "/lovable-uploads/lg/Q18JNYE/1.webp",
     images: [
-      "/lovable-uploads/lg/Q18JNYE/1.jpg",
+      "/lovable-uploads/lg/Q18JNYE/1.webp",
       "/lovable-uploads/lg/Q18JNYE/2.webp",
-      "/lovable-uploads/lg/Q18JNYE/3.jpg",
-      "/lovable-uploads/lg/Q18JNYE/4.avif"
+      "/lovable-uploads/lg/Q18JNYE/3.webp",
+      "/lovable-uploads/lg/Q18JNYE/4.webp"
     ],
     description: "LG 1.5T INV 4★ US-Q18JNYE   Split AC"
   },
@@ -3531,11 +3328,11 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/Q18TNXE/1.avif",
+    image: "/lovable-uploads/lg/Q18TNXE/1.webp",
     images: [
-      "/lovable-uploads/lg/Q18TNXE/1.avif",
-      "/lovable-uploads/lg/Q18TNXE/2.jpg",
-      "/lovable-uploads/lg/Q18TNXE/3.jpg"
+      "/lovable-uploads/lg/Q18TNXE/1.webp",
+      "/lovable-uploads/lg/Q18TNXE/2.webp",
+      "/lovable-uploads/lg/Q18TNXE/3.webp"
     ],
     description: "LG 1.5T INV 3★ US-Q18TNXE Split AC"
   },
@@ -3556,11 +3353,11 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/Q18TNXE/1.avif",
+    image: "/lovable-uploads/lg/Q18TNXE/1.webp",
     images: [
-      "/lovable-uploads/lg/Q18TNXE/1.avif",
-      "/lovable-uploads/lg/Q18TNXE/2.jpg",
-      "/lovable-uploads/lg/Q18TNXE/3.jpg"
+      "/lovable-uploads/lg/Q18TNXE/1.webp",
+      "/lovable-uploads/lg/Q18TNXE/2.webp",
+      "/lovable-uploads/lg/Q18TNXE/3.webp"
     ],
     description: "LG 1.5T INV 3★ US-Q18KWXE (WI-FI) Split AC"
   },
@@ -3582,12 +3379,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/US-Q24ENXE/1.avif",
+    image: "/lovable-uploads/lg/US-Q24ENXE/1.webp",
     images: [
-      "/lovable-uploads/lg/US-Q24ENXE/1.avif",
-      "/lovable-uploads/lg/US-Q24ENXE/2.jpg",
-      "/lovable-uploads/lg/US-Q24ENXE/3.jpg",
-      "/lovable-uploads/lg/US-Q24ENXE/4.jpg"
+      "/lovable-uploads/lg/US-Q24ENXE/1.webp",
+      "/lovable-uploads/lg/US-Q24ENXE/2.webp",
+      "/lovable-uploads/lg/US-Q24ENXE/3.webp",
+      "/lovable-uploads/lg/US-Q24ENXE/4.webp"
     ],
     description: "LG 2.0T INV 3★ US-Q24ENXE Split AC"
   },
@@ -3609,12 +3406,12 @@ export const acProducts: ACProduct[] = [
       "Energy saving",
       "Turbo cooling"
     ],
-    image: "/lovable-uploads/voltas/183 VECTRA PEARL/1.jpg",
+    image: "/lovable-uploads/voltas/183 VECTRA PEARL/1.webp",
     images: [
-      "/lovable-uploads/voltas/183 VECTRA PEARL/1.jpg",
-      "/lovable-uploads/voltas/183 VECTRA PEARL/2.jpg",
-      "/lovable-uploads/voltas/183 VECTRA PEARL/3.jpg",
-      "/lovable-uploads/voltas/183 VECTRA PEARL/4.jpg"
+      "/lovable-uploads/voltas/183 VECTRA PEARL/1.webp",
+      "/lovable-uploads/voltas/183 VECTRA PEARL/2.webp",
+      "/lovable-uploads/voltas/183 VECTRA PEARL/3.webp",
+      "/lovable-uploads/voltas/183 VECTRA PEARL/4.webp"
     ],
     description: "VOLTAS 1.5T NON INV 3★ 183 VECTRA PEARL Window AC"
   },
@@ -3636,14 +3433,14 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi enabled",
       "Inverter compressor"
     ],
-    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
+    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
     images: [
-      "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/2.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/4.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/6.jpg"
+      "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/2.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/4.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/6.webp"
     ],
     description: "LG 1.5T INV 5★ UW-Q18WWZA (WI-FI) Window AC"
   },
@@ -3665,14 +3462,14 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi enabled",
       "Inverter compressor"
     ],
-    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
+    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
     images: [
-      "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/2.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/4.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/6.jpg"
+      "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/2.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/4.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/6.webp"
     ],
     description: "LG 1.5T INV 5★ UW-Q18WWXA (WI-FI) Window AC"
   },
@@ -3694,14 +3491,14 @@ export const acProducts: ACProduct[] = [
       "Inverter compressor",
       "High efficiency"
     ],
-    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
+    image: "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
     images: [
-      "/lovable-uploads/lg/UW-Q18WWXA/1-5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/2.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/4.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/6.jpg"
+      "/lovable-uploads/lg/UW-Q18WWXA/1-5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/2.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/4.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/6.webp"
     ],
     description: "LG 1.5T INV 5★ UW-Q18WUZA Window AC"
   },
@@ -3723,14 +3520,14 @@ export const acProducts: ACProduct[] = [
       "Inverter compressor",
       "Energy efficient"
     ],
-    image: "/lovable-uploads/lg/UW-Q18WWXA/1-3.jpg",
+    image: "/lovable-uploads/lg/UW-Q18WWXA/1-3.webp",
     images: [
-      "/lovable-uploads/lg/UW-Q18WWXA/1-3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/2.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/4.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/6.jpg"
+      "/lovable-uploads/lg/UW-Q18WWXA/1-3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/2.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/4.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/6.webp"
     ],
     description: "LG 1.5T INV 3★ UW-Q18WUXA Window AC"
   },
@@ -3752,14 +3549,14 @@ export const acProducts: ACProduct[] = [
       "Wi-Fi enabled",
       "Large capacity"
     ],
-    image: "/lovable-uploads/lg/UW-Q18WWXA/1.jpg",
+    image: "/lovable-uploads/lg/UW-Q18WWXA/1.webp",
     images: [
-      "/lovable-uploads/lg/UW-Q18WWXA/1.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/2.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/3.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/4.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/5.jpg",
-      "/lovable-uploads/lg/UW-Q18WWXA/6.jpg"
+      "/lovable-uploads/lg/UW-Q18WWXA/1.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/2.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/3.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/4.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/5.webp",
+      "/lovable-uploads/lg/UW-Q18WWXA/6.webp"
     ],
     description: "LG 2.0T INV 4★ UW-Q24WWYA (WI-FI) Window AC"
   },
@@ -3781,10 +3578,10 @@ export const acProducts: ACProduct[] = [
       "Energy efficient",
       "Turbo mode"
     ],
-    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1.jpg",
+    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/1.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/new2.jpg"
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/1.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/new2.webp"
     ],
     description: "LLOYD 1.0T NON INV 3★ GLW12C3XWSEW Window AC"
   },
@@ -3806,11 +3603,11 @@ export const acProducts: ACProduct[] = [
       "Inverter compressor",
       "High efficiency"
     ],
-    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.jpg",
+    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/3.jpg"
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/3.webp"
     ],
     description: "LLOYD 1.5T INV 5★ GLW18C5XWSEA Window AC"
   },
@@ -3832,11 +3629,11 @@ export const acProducts: ACProduct[] = [
       "Energy efficient",
       "Turbo mode"
     ],
-    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1.jpg",
+    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1.webp",
     images: [
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/1.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/3.jpg"
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/1.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/3.webp"
     ],
     description: "LLOYD 1.5T NON INV 3★ GLW18C3YWSEW Window AC"
   },
@@ -3858,11 +3655,11 @@ export const acProducts: ACProduct[] = [
       "Large capacity",
       "Energy efficient"
     ],
-    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1-2.jpg",
+    image: "/lovable-uploads/lloyd/GLW12C2YWSEW/1-2.webp",
     images: [
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-2.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.jpg",
-      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.jpg"
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-2.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/1-1.webp",
+      "/lovable-uploads/lloyd/GLW12C2YWSEW/2.webp"
     ],
     description: "LLOYD 2.0T NON INV 3★ GLW24C3YWSMR Window AC"
   },
@@ -3887,9 +3684,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg"
+      "/lovable-uploads/daikin/FCVFQ100AV16/1.webp"
     ],
     description: "DAIKIN 1.5T INV 5★ FCMF50 4-way cassette AC"
   },
@@ -3942,9 +3739,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ140AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ140AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ140AV16/1.jpg"
+      "/lovable-uploads/daikin/FCVFQ140AV16/1.webp"
     ],
     description: "DAIKIN 2.0T INV 4★ FCVF71 4-way cassette AC"
   },
@@ -3970,9 +3767,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg",
+    image: "/lovable-uploads/daikin/FCMF100ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg"
+      "/lovable-uploads/daikin/FCMF100ARV169/1.webp"
     ],
     description: "DAIKIN 2.6T INV 5★ FCMF90 4-way cassette AC"
   },
@@ -3998,9 +3795,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF125ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF125ARV169/1.png"
+      "/lovable-uploads/daikin/FCMF125ARV169/1.webp"
     ],
     description: "DAIKIN 2.6T INV 4★ FCVF90 4-way cassette AC"
   },
@@ -4026,9 +3823,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF140ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF140ARV169/1.png"
+      "/lovable-uploads/daikin/FCMF140ARV169/1.webp"
     ],
     description: "DAIKIN 2.6T INV 3★ FCVFQ90 4-way cassette AC"
   },
@@ -4050,14 +3847,14 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/voltas/4way_casset_ac/1.png",
+    image: "/lovable-uploads/voltas/4way_casset_ac/1.webp",
     images: [
-      "/lovable-uploads/voltas/4way_casset_ac/1.png",
-      "/lovable-uploads/voltas/4way_casset_ac/2.png",
-      "/lovable-uploads/voltas/4way_casset_ac/3.png",
-      "/lovable-uploads/voltas/4way_casset_ac/4.png",
-      "/lovable-uploads/voltas/4way_casset_ac/5.png",
-      "/lovable-uploads/voltas/4way_casset_ac/6.png"
+      "/lovable-uploads/voltas/4way_casset_ac/1.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/2.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/3.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/4.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/5.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/6.webp"
     ],
     description: "VOLTAS 1.5T INV 3★ 183V CZ2MM 4-way cassette AC"
   },
@@ -4079,14 +3876,14 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/voltas/4way_casset_ac/1.png",
+    image: "/lovable-uploads/voltas/4way_casset_ac/1.webp",
     images: [
-      "/lovable-uploads/voltas/4way_casset_ac/1.png",
-      "/lovable-uploads/voltas/4way_casset_ac/2.png",
-      "/lovable-uploads/voltas/4way_casset_ac/3.png",
-      "/lovable-uploads/voltas/4way_casset_ac/4.png",
-      "/lovable-uploads/voltas/4way_casset_ac/5.png",
-      "/lovable-uploads/voltas/4way_casset_ac/6.png"
+      "/lovable-uploads/voltas/4way_casset_ac/1.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/2.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/3.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/4.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/5.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/6.webp"
     ],
     description: "VOLTAS 2.0T INV 3★ 243V CZ2MM 4-way cassette AC"
   },
@@ -4108,14 +3905,14 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/voltas/4way_casset_ac/1.png",
+    image: "/lovable-uploads/voltas/4way_casset_ac/1.webp",
     images: [
-      "/lovable-uploads/voltas/4way_casset_ac/1.png",
-      "/lovable-uploads/voltas/4way_casset_ac/2.png",
-      "/lovable-uploads/voltas/4way_casset_ac/3.png",
-      "/lovable-uploads/voltas/4way_casset_ac/4.png",
-      "/lovable-uploads/voltas/4way_casset_ac/5.png",
-      "/lovable-uploads/voltas/4way_casset_ac/6.png"
+      "/lovable-uploads/voltas/4way_casset_ac/1.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/2.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/3.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/4.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/5.webp",
+      "/lovable-uploads/voltas/4way_casset_ac/6.webp"
     ],
     description: "VOLTAS 2.0T NON INV 3★ 243 CZ2AA 4-way cassette AC"
   },
@@ -4138,13 +3935,13 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 1.5T INV ZTNQ18GPLA1 4-way cassette AC"
   },
@@ -4167,13 +3964,13 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 1.5T INV 5★ ZTNQ18GNLH1 4-way cassette AC"
   },
@@ -4196,13 +3993,13 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 2.0T INV 3★ ZTNQ24GNLA1 4-way cassette AC"
   },
@@ -4225,13 +4022,13 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 2.0T INV 5★ ZTNQ24GNLH1 4-way cassette AC"
   },
@@ -4254,13 +4051,13 @@ export const acProducts: ACProduct[] = [
       "Energy Efficient",
       "Low Noise"
     ],
-    image: "/lovable-uploads/lg/4way_casset_Ac/1.png",
+    image: "/lovable-uploads/lg/4way_casset_Ac/1.webp",
     images: [
-      "/lovable-uploads/lg/4way_casset_Ac/1.png",
-      "/lovable-uploads/lg/4way_casset_Ac/2.png",
-      "/lovable-uploads/lg/4way_casset_Ac/3.png",
-      "/lovable-uploads/lg/4way_casset_Ac/4.png",
-      "/lovable-uploads/lg/4way_casset_Ac/5.png"
+      "/lovable-uploads/lg/4way_casset_Ac/1.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/2.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/3.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/4.webp",
+      "/lovable-uploads/lg/4way_casset_Ac/5.webp"
     ],
     description: "LG 3.0T INV 5★ ZTNQ36GNLH1 4-way cassette AC"
   },
@@ -4277,9 +4074,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Hi Wall Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.jpg"
+      "/lovable-uploads/lg/multi-split/S3NZ12JM3FA/1.webp"
     ],
     description: "LG 1.0T MULTI I HI WALL INDOOR S3NZ12JM3FA"
   },
@@ -4296,9 +4093,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Hi Wall Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.jpg"
+      "/lovable-uploads/lg/multi-split/S3NZ18KM3FA/1.webp"
     ],
     description: "LG 1.5T MULTI I HI WALL INDOOR S3NZ18KM3FA"
   },
@@ -4353,9 +4150,9 @@ export const acProducts: ACProduct[] = [
       "Multi I 1 Way Cassette Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.jpg"
+      "/lovable-uploads/lg/multi-split/ZMNQ18GTTA0/1.webp"
     ],
     description: "LG 1.5T MULTI I 1 WAY CASSETTE INDOOR ZMNQ18GTTA0"
   },
@@ -4372,9 +4169,9 @@ export const acProducts: ACProduct[] = [
       "Multi I 1 Way Cassette Indoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.jpg"
+      "/lovable-uploads/lg/multi-split/ZMNQ24GTTA0/1.webp"
     ],
     description: "LG 2.0T MULTI I 1 WAY CASSETTE INDOOR ZMNQ24GTTA0"
   },
@@ -4391,9 +4188,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Outdoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.jpg"
+      "/lovable-uploads/lg/multi-split/Z2UQ27GFA0/1.webp"
     ],
     description: "LG 2.0T MULTI I OUTDOOR Z2UQ27GFA0"
   },
@@ -4410,9 +4207,9 @@ export const acProducts: ACProduct[] = [
       "Multi I Outdoor",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.jpg",
+    image: "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.webp",
     images: [
-      "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.jpg"
+      "/lovable-uploads/lg/multi-split/Z2UQ37GFA0/1.webp"
     ],
     description: "LG 3.0T MULTI I OUTDOOR Z2UQ37GFA0"
   },
@@ -4451,9 +4248,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FKCAQ50AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FKCAQ50AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FKCAQ50AV16/1.jpg"
+      "/lovable-uploads/daikin/FKCAQ50AV16/1.webp"
     ],
     description: "DAIKIN 1.5T ONE WAY INV 3★ FKCAQ50AV16"
   },
@@ -4473,9 +4270,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FKCAQ50AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FKCAQ50AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FKCAQ50AV16/1.jpg"
+      "/lovable-uploads/daikin/FKCAQ50AV16/1.webp"
     ],
     description: "DAIKIN 2.0T INV 3★ FKCAQ71AV16"
   },
@@ -4492,9 +4289,9 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg",
+    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp",
     images: [
-      "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg"
+      "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp"
     ],
     description: "VOLTAS 1.0T ONE WAY INV"
   },
@@ -4511,9 +4308,9 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg",
+    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp",
     images: [
-      "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg"
+      "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp"
     ],
     description: "VOLTAS 1.5T ONE WAY INV"
   },
@@ -4530,9 +4327,9 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg",
+    image: "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp",
     images: [
-      "/lovable-uploads/voltas/ONEWAY-1-0T/1.jpg"
+      "/lovable-uploads/voltas/ONEWAY-1-0T/1.webp"
     ],
     description: "VOLTAS 2.0T ONE WAY INV"
   },
@@ -4549,12 +4346,12 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
+    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
     images: [
-      "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/2.png",
-      "/lovable-uploads/lg/ZTNQ12GULA1/3.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/4.jpg"
+      "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/2.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/3.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/4.webp"
     ],
     description: "LG 1.0T ONE WAY INV 3★ ZTNQ12GULA1"
   },
@@ -4571,12 +4368,12 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
+    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
     images: [
-      "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/2.png",
-      "/lovable-uploads/lg/ZTNQ12GULA1/3.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/4.jpg"
+      "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/2.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/3.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/4.webp"
     ],
     description: "LG 1.5T ONE WAY INV 3★ ZTNQ18GTLA1"
   },
@@ -4593,12 +4390,12 @@ export const acProducts: ACProduct[] = [
       "1 Way Cassette",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
+    image: "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
     images: [
-      "/lovable-uploads/lg/ZTNQ12GULA1/1.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/2.png",
-      "/lovable-uploads/lg/ZTNQ12GULA1/3.jpg",
-      "/lovable-uploads/lg/ZTNQ12GULA1/4.jpg"
+      "/lovable-uploads/lg/ZTNQ12GULA1/1.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/2.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/3.webp",
+      "/lovable-uploads/lg/ZTNQ12GULA1/4.webp"
     ],
     description: "LG 2.0T ONE WAY INV 3★ ZTNQ24GTLA1"
   },
@@ -4648,12 +4445,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.png",
+    image: "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.webp",
     images: [
-      "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.png",
-      "/lovable-uploads/voltas/123V_VECTRA_ELITE/2.jpg",
-      "/lovable-uploads/voltas/123V_VECTRA_ELITE/3.jpg",
-      "/lovable-uploads/voltas/123V_VECTRA_ELITE/4.jpg"
+      "/lovable-uploads/voltas/123V_VECTRA_ELITE/1.webp",
+      "/lovable-uploads/voltas/123V_VECTRA_ELITE/2.webp",
+      "/lovable-uploads/voltas/123V_VECTRA_ELITE/3.webp",
+      "/lovable-uploads/voltas/123V_VECTRA_ELITE/4.webp"
     ],
     description: "VOLTAS 1.0T INV 3★ 123V VECTRA ELITE Split AC"
   },
@@ -4675,9 +4472,9 @@ export const acProducts: ACProduct[] = [
       "Non-Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/123_VECTR_ELEGANT/1.png",
+    image: "/lovable-uploads/voltas/123_VECTR_ELEGANT/1.webp",
     images: [
-      "/lovable-uploads/voltas/123_VECTR_ELEGANT/1.png"
+      "/lovable-uploads/voltas/123_VECTR_ELEGANT/1.webp"
     ],
     description: "VOLT 1.0T NON INV 3★ 123 VECTR ELEGANT Split AC"
   },
@@ -4779,12 +4576,12 @@ export const acProducts: ACProduct[] = [
       "Inverter",
       "Energy Efficient"
     ],
-    image: "/lovable-uploads/voltas/183V VECTRA ZEN/3.jpg",
+    image: "/lovable-uploads/voltas/183V VECTRA ZEN/3.webp",
     images: [
       "/lovable-uploads/voltas/183V VECTRA ZEN/1.webp",
-      "/lovable-uploads/voltas/183V VECTRA ZEN/2.jpeg",
-      "/lovable-uploads/voltas/183V VECTRA ZEN/3.jpg",
-      "/lovable-uploads/voltas/183V VECTRA ZEN/4.jpeg"
+      "/lovable-uploads/voltas/183V VECTRA ZEN/2.webp",
+      "/lovable-uploads/voltas/183V VECTRA ZEN/3.webp",
+      "/lovable-uploads/voltas/183V VECTRA ZEN/4.webp"
     ],
     description: "VOLTAS 1.5T INV 3★ 183V VECTRA ZEN Split AC"
   },
@@ -4938,12 +4735,12 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow Technology",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/12CGAA/1.png",
+    image: "/lovable-uploads/o-general/12CGAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/12CGAA/1.png",
-      "/lovable-uploads/o-general/12CGAA/2.png",
-      "/lovable-uploads/o-general/12CGAA/3.png",
-      "/lovable-uploads/o-general/12CGAA/4.png"
+      "/lovable-uploads/o-general/12CGAA/1.webp",
+      "/lovable-uploads/o-general/12CGAA/2.webp",
+      "/lovable-uploads/o-general/12CGAA/3.webp",
+      "/lovable-uploads/o-general/12CGAA/4.webp"
     ],
     description: "O GENERAL 1.0T Inverter 5 Star Split AC R32 Gas - ASGG12CGAB-B (CC 3500 WT) (IDU - W-32.8\" X H-10.6\") (MRP-56010) ₹50800.. 2026 Model with Coanda airflow and blue fin condenser."
   },
@@ -4973,8 +4770,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/o-general/ASGG12CPAB-B/1.webp",
     images: [
       "/lovable-uploads/o-general/ASGG12CPAB-B/1.webp",
-      "/lovable-uploads/o-general/ASGG12CPAB-B/2.png",
-      "/lovable-uploads/o-general/ASGG12CPAB-B/3.jpg"
+      "/lovable-uploads/o-general/ASGG12CPAB-B/2.webp",
+      "/lovable-uploads/o-general/ASGG12CPAB-B/3.webp"
     ],
     description: "O GENERAL 1.0T Inverter 3 Star Split AC R32 Gas - ASGG12CPWA-B (CC 3580 WT) (IDU - W-32.8\" X H-10.6\") (MRP-44610) ₹41400.. 2026 Model with high cooling output."
   },
@@ -5004,7 +4801,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/o-general/12CPAB/2.webp",
     images: [
       "/lovable-uploads/o-general/12CPAB/2.webp",
-      "/lovable-uploads/o-general/12CPAB/1.jpg",
+      "/lovable-uploads/o-general/12CPAB/1.webp",
       "/lovable-uploads/o-general/12CPAB/3.webp"
     ],
     description: "O GENERAL 1.0T Inverter 2 Star Split AC R32 Gas - ASGG12CPAB-B (CC 3520 WT) (IDU - W-32.8\" X H-10.6\") (MRP-41810) ₹38500.. 2026 Model."
@@ -5032,12 +4829,12 @@ export const acProducts: ACProduct[] = [
       "Long-Distance Airflow Throw",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/ASGA14BMAA-B/1.png",
+    image: "/lovable-uploads/o-general/ASGA14BMAA-B/1.webp",
     images: [
-      "/lovable-uploads/o-general/ASGA14BMAA-B/1.png",
+      "/lovable-uploads/o-general/ASGA14BMAA-B/1.webp",
       "/lovable-uploads/o-general/ASGA14BMAA-B/2.webp",
-      "/lovable-uploads/o-general/14BMAA/1.png",
-      "/lovable-uploads/o-general/14BMAA/2.png"
+      "/lovable-uploads/o-general/14BMAA/1.webp",
+      "/lovable-uploads/o-general/14BMAA/2.webp"
     ],
     description: "O GENERAL 1.14T (Non Inverter) 2 Star Split AC R32 Gas - ASGA14BMAA-B (CC 4000 WT) (IDU - W-39.4\" X H-11.6\") (MRP-48000) ₹43600.. 2026 Model heavy-duty split AC."
   },
@@ -5068,12 +4865,12 @@ export const acProducts: ACProduct[] = [
       "100% Copper Condenser with Blue Fin Protection",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/14BMAA/1.png",
+    image: "/lovable-uploads/o-general/14BMAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/14BMAA/1.png",
-      "/lovable-uploads/o-general/14BMAA/2.png",
-      "/lovable-uploads/o-general/14BMAA/3.png",
-      "/lovable-uploads/o-general/14BMAA/4.png"
+      "/lovable-uploads/o-general/14BMAA/1.webp",
+      "/lovable-uploads/o-general/14BMAA/2.webp",
+      "/lovable-uploads/o-general/14BMAA/3.webp",
+      "/lovable-uploads/o-general/14BMAA/4.webp"
     ],
     description: "O GENERAL 1.09T (Non Inverter) 2 Star Split AC Hot & Cold R32 Gas - ASGA14NMWA-B (CC 3950 WT) (IDU - W-39.4\" X H-11.6\") (MRP-51320) ₹46700.. 2026 Model all season."
   },
@@ -5101,12 +4898,12 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow Technology",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/18CGTB/1.png",
+    image: "/lovable-uploads/o-general/18CGTB/1.webp",
     images: [
-      "/lovable-uploads/o-general/18CGTB/1.png",
-      "/lovable-uploads/o-general/18CGTB/2.png",
-      "/lovable-uploads/o-general/18CGTB/3.png",
-      "/lovable-uploads/o-general/18CGAA/1.jpg"
+      "/lovable-uploads/o-general/18CGTB/1.webp",
+      "/lovable-uploads/o-general/18CGTB/2.webp",
+      "/lovable-uploads/o-general/18CGTB/3.webp",
+      "/lovable-uploads/o-general/18CGAA/1.webp"
     ],
     description: "O GENERAL 1.5T Inverter 5 Star Split AC R32 Gas - ASGG18CGAB (CC 5350 WT) (IDU - W-38.6\" X H-11\") (MRP-70620) ₹63500.. 2026 Model flagship 5-star inverter."
   },
@@ -5137,12 +4934,12 @@ export const acProducts: ACProduct[] = [
       "100% Copper Heat Exchanger with Blue Fin Coating",
       "R32 Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/18CETB/1.png",
+    image: "/lovable-uploads/o-general/18CETB/1.webp",
     images: [
-      "/lovable-uploads/o-general/18CETB/1.png",
-      "/lovable-uploads/o-general/18CETB/2.png",
-      "/lovable-uploads/o-general/18CETB/3.png",
-      "/lovable-uploads/o-general/18CETB/4.png"
+      "/lovable-uploads/o-general/18CETB/1.webp",
+      "/lovable-uploads/o-general/18CETB/2.webp",
+      "/lovable-uploads/o-general/18CETB/3.webp",
+      "/lovable-uploads/o-general/18CETB/4.webp"
     ],
     description: "O GENERAL 1.5T Inverter 5 Star Split AC R32 Gas - ASGG18CEAC-B (CC 5280 WT) (IDU - W-45.3\" X H-13.4\") (MRP-77260) ₹66800.. 2026 Model hyper-tropical large chassis."
   },
@@ -5169,11 +4966,11 @@ export const acProducts: ACProduct[] = [
       "Standard Medium Chassis (W-38.6\" X H-11\")",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18CPAB/1.png",
+    image: "/lovable-uploads/o-general/18CPAB/1.webp",
     images: [
-      "/lovable-uploads/o-general/18CPAB/1.png",
-      "/lovable-uploads/o-general/18CPAB/2.png",
-      "/lovable-uploads/o-general/18CPAB/3.png"
+      "/lovable-uploads/o-general/18CPAB/1.webp",
+      "/lovable-uploads/o-general/18CPAB/2.webp",
+      "/lovable-uploads/o-general/18CPAB/3.webp"
     ],
     description: "O GENERAL 1.5T Inverter 3 Star Split AC R32 Gas - ASGG18CPWA-B (CC 5300 WT) (IDU - W-38.6\" X H-11\") (MRP-56540) ₹51900.. 2026 Model."
   },
@@ -5204,11 +5001,11 @@ export const acProducts: ACProduct[] = [
       "Anti-Corrosion Blue Fin Coating",
       "R32 Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/18CNAA/1.png",
+    image: "/lovable-uploads/o-general/18CNAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/18CNAA/1.png",
-      "/lovable-uploads/o-general/18CNAA/2.png",
-      "/lovable-uploads/o-general/18CNAA/3.png"
+      "/lovable-uploads/o-general/18CNAA/1.webp",
+      "/lovable-uploads/o-general/18CNAA/2.webp",
+      "/lovable-uploads/o-general/18CNAA/3.webp"
     ],
     description: "O GENERAL 1.5T Inverter 3 Star Split AC R32 Gas - ASGG18CNWA-B (CC 5280 WT) (IDU - W-32.8\" X H-10.6\") (MRP-53120) ₹49000.. 2026 Model compact series."
   },
@@ -5235,11 +5032,11 @@ export const acProducts: ACProduct[] = [
       "Blue Fin Coating",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18CPAB/2.png",
+    image: "/lovable-uploads/o-general/18CPAB/2.webp",
     images: [
-      "/lovable-uploads/o-general/18CPAB/2.png",
-      "/lovable-uploads/o-general/18CPAB/1.png",
-      "/lovable-uploads/o-general/18CPAB/3.png"
+      "/lovable-uploads/o-general/18CPAB/2.webp",
+      "/lovable-uploads/o-general/18CPAB/1.webp",
+      "/lovable-uploads/o-general/18CPAB/3.webp"
     ],
     description: "O GENERAL 1.5T Inverter 2 Star Split AC R32 Gas - ASGG18CPAB-B (CC 5280 WT) (IDU - W-38.6\" X H-11\") (MRP-52570) ₹47500.. 2026 Model."
   },
@@ -5268,11 +5065,11 @@ export const acProducts: ACProduct[] = [
       "100% Copper Tubes with Blue Fin Coating",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18CNAA/2.png",
+    image: "/lovable-uploads/o-general/18CNAA/2.webp",
     images: [
-      "/lovable-uploads/o-general/18CNAA/2.png",
-      "/lovable-uploads/o-general/18CNAA/1.png",
-      "/lovable-uploads/o-general/18CNAA/3.png"
+      "/lovable-uploads/o-general/18CNAA/2.webp",
+      "/lovable-uploads/o-general/18CNAA/1.webp",
+      "/lovable-uploads/o-general/18CNAA/3.webp"
     ],
     description: "O GENERAL 1.5T Inverter 2 Star Split AC R32 Gas - ASGG18CNAA-B (CC 5280 WT) (IDU - W-32.8\" X H-10.6\") (MRP-49560) ₹44900.. 2026 Model compact series."
   },
@@ -5299,11 +5096,11 @@ export const acProducts: ACProduct[] = [
       "Blue Fin Condenser Protection",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18BMAA/1.jpg",
+    image: "/lovable-uploads/o-general/18BMAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/18BMAA/1.jpg",
-      "/lovable-uploads/o-general/18BMAA/2.jpg",
-      "/lovable-uploads/o-general/18BMAA/3.jpg"
+      "/lovable-uploads/o-general/18BMAA/1.webp",
+      "/lovable-uploads/o-general/18BMAA/2.webp",
+      "/lovable-uploads/o-general/18BMAA/3.webp"
     ],
     description: "O GENERAL 1.5T (Non Inverter) 2 Star Split AC R32 Gas - ASGA18BMAA-B (CC 5300 WT) (IDU - W-43.3\" X H-13\") (MRP-60480) ₹54700.. 2026 Model heavy-duty split AC."
   },
@@ -5333,11 +5130,11 @@ export const acProducts: ACProduct[] = [
       "100% Copper Condenser with Blue Fin Protection",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18BUTA/1.png",
+    image: "/lovable-uploads/o-general/18BUTA/1.webp",
     images: [
-      "/lovable-uploads/o-general/18BUTA/1.png",
-      "/lovable-uploads/o-general/18BUTA/2.png",
-      "/lovable-uploads/o-general/18BUTA/3.png"
+      "/lovable-uploads/o-general/18BUTA/1.webp",
+      "/lovable-uploads/o-general/18BUTA/2.webp",
+      "/lovable-uploads/o-general/18BUTA/3.webp"
     ],
     description: "O GENERAL 1.5T (Non Inverter) 2 Star Split AC R32 Gas - ASGA18BUTA-B (CC 5300 WT) (IDU - W-45.3\" X H-13.4\") (MRP-64430) ₹58000.. 2026 Model hyper-tropical."
   },
@@ -5368,11 +5165,11 @@ export const acProducts: ACProduct[] = [
       "100% Copper Heat Exchanger with Blue Fin Coating",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/18BMAA/2.jpg",
+    image: "/lovable-uploads/o-general/18BMAA/2.webp",
     images: [
-      "/lovable-uploads/o-general/18BMAA/2.jpg",
-      "/lovable-uploads/o-general/18BMAA/1.jpg",
-      "/lovable-uploads/o-general/18BMAA/3.jpg"
+      "/lovable-uploads/o-general/18BMAA/2.webp",
+      "/lovable-uploads/o-general/18BMAA/1.webp",
+      "/lovable-uploads/o-general/18BMAA/3.webp"
     ],
     description: "O GENERAL 1.5T (Non Inverter) 2 Star Split AC Hot & Cold R32 Gas - ASGA18NMWA-B (CC 5300 WT) (IDU - W-43.3\" X H-13\") (MRP-64140) ₹57900.. 2026 Model all season."
   },
@@ -5408,7 +5205,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGG18KJTA-B/1.webp",
       "/lovable-uploads/o-general/ASGG18KJTA-B/2.webp",
-      "/lovable-uploads/o-general/ASGG18KJTA-B/3.jpg"
+      "/lovable-uploads/o-general/ASGG18KJTA-B/3.webp"
     ],
     description: "O GENERAL 1.5T Inverter 5 Star Split AC Hot & Cold R32 Gas - ASGG18KJTA-B (CC 5280 WT) (IDU - W-38.6\" X H-11\") (MRP-77320) ₹70200.. 2026 Model flagship all season."
   },
@@ -5435,11 +5232,11 @@ export const acProducts: ACProduct[] = [
       "Blue Fin Condenser Coating",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/24CPAA/1.png",
+    image: "/lovable-uploads/o-general/24CPAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/24CPAA/1.png",
-      "/lovable-uploads/o-general/24CPAA/2.png",
-      "/lovable-uploads/o-general/24CPAA/3.png"
+      "/lovable-uploads/o-general/24CPAA/1.webp",
+      "/lovable-uploads/o-general/24CPAA/2.webp",
+      "/lovable-uploads/o-general/24CPAA/3.webp"
     ],
     description: "O GENERAL 1.82T Inverter 3 Star Split AC R32 Gas - ASGG22CNWA-B (CC 6400 WT) (IDU - W-38.6\" X H-11\") (MRP-65550) ₹59800.. 2026 Model."
   },
@@ -5466,11 +5263,11 @@ export const acProducts: ACProduct[] = [
       "Anti-Corrosion Blue Fin Coating",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/24GGAA/1.png",
+    image: "/lovable-uploads/o-general/24GGAA/1.webp",
     images: [
-      "/lovable-uploads/o-general/24GGAA/1.png",
-      "/lovable-uploads/o-general/24GGAA/2.png",
-      "/lovable-uploads/o-general/24GGAA/3.png"
+      "/lovable-uploads/o-general/24GGAA/1.webp",
+      "/lovable-uploads/o-general/24GGAA/2.webp",
+      "/lovable-uploads/o-general/24GGAA/3.webp"
     ],
     description: "O GENERAL 2.0T Inverter 4 Star Split AC R32 Gas - ASGG24CGAA-B (CC 7040 WT) (IDU - W-38.6\" X H-11\") (MRP-84320) ₹75400.. 2026 Model."
   },
@@ -5505,7 +5302,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGG24CETA/1.webp",
       "/lovable-uploads/o-general/ASGG24CETA/2.webp",
-      "/lovable-uploads/o-general/24CETA/1.jpg"
+      "/lovable-uploads/o-general/24CETA/1.webp"
     ],
     description: "O GENERAL 2.0T Inverter 5 Star Split AC R32 Gas - ASGG24CEAC-B (CC 7040 WT) (IDU - W-45.3\" X H-13.4\") (MRP-97720) ₹83900.. 2026 Model flagship large chassis split AC."
   },
@@ -5536,7 +5333,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGG24CPAB/1.webp",
       "/lovable-uploads/o-general/ASGG24CPAB/2.webp",
-      "/lovable-uploads/o-general/24CPAB/1.png"
+      "/lovable-uploads/o-general/24CPAB/1.webp"
     ],
     description: "O GENERAL 2.0T Inverter 3 Star Split AC R32 Gas - ASGG24CPWA-B (CC 7040 WT) (IDU - W-38.6\" X H-11\") (MRP-71300) ₹64900.. 2026 Model."
   },
@@ -5567,7 +5364,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGA24BMAA/1.webp",
       "/lovable-uploads/o-general/ASGA24BMAA/2.webp",
-      "/lovable-uploads/o-general/24BMAA/1.png"
+      "/lovable-uploads/o-general/24BMAA/1.webp"
     ],
     description: "O GENERAL 2.0T (Non Inverter) 2 Star Split AC R32 Gas - ASGA24BMAA-B (CC 7050 WT) (IDU - W-42.4\" X H-12.8\") (MRP-77810) ₹69400.. 2026 Model heavy-duty."
   },
@@ -5601,7 +5398,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGA24BUTA/1.webp",
       "/lovable-uploads/o-general/ASGA24BUTA/2.webp",
-      "/lovable-uploads/o-general/24BUTA/1.png"
+      "/lovable-uploads/o-general/24BUTA/1.webp"
     ],
     description: "O GENERAL 2.0T (Non Inverter) 2 Star Split AC R32 Gas - ASGA24BUTA-B (CC 7050 WT) (IDU - W-45.3\" X H-13.4\") (MRP-81690) ₹72900.. 2026 Model hyper-tropical."
   },
@@ -5636,7 +5433,7 @@ export const acProducts: ACProduct[] = [
     images: [
       "/lovable-uploads/o-general/ASGA24BMAA/2.webp",
       "/lovable-uploads/o-general/ASGA24BMAA/1.webp",
-      "/lovable-uploads/o-general/24BMAA/2.png"
+      "/lovable-uploads/o-general/24BMAA/2.webp"
     ],
     description: "O GENERAL 2.0T (Non Inverter) 2 Star Split AC Hot & Cold R32 Gas - ASGA24NMWA-B (CC 7100 WT) (IDU - W-42.4\" X H-12.8\") (MRP-81240) ₹73300.. 2026 Model all season."
   },
@@ -5667,11 +5464,11 @@ export const acProducts: ACProduct[] = [
       "Blue Fin Anti-Corrosion Coating",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/ASGG24KJTA/1.jpeg",
+    image: "/lovable-uploads/o-general/ASGG24KJTA/1.webp",
     images: [
-      "/lovable-uploads/o-general/ASGG24KJTA/1.jpeg",
-      "/lovable-uploads/o-general/ASGG24KJTA/2.jpeg",
-      "/lovable-uploads/o-general/ASGG24KJTA/3.jpg"
+      "/lovable-uploads/o-general/ASGG24KJTA/1.webp",
+      "/lovable-uploads/o-general/ASGG24KJTA/2.webp",
+      "/lovable-uploads/o-general/ASGG24KJTA/3.webp"
     ],
     description: "O GENERAL 2.0T Inverter 3 Star Split AC Hot & Cold R32 Gas - ASGG24KJTA-B (CC 7040 WT) (IDU - W-38.6\" X H-11\") (MRP-93820) ₹84800.. 2026 Model all season inverter."
   },
@@ -5703,12 +5500,12 @@ export const acProducts: ACProduct[] = [
       "100% Copper Heat Exchanger with Blue Fin Coating",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/30CEB/1.png",
+    image: "/lovable-uploads/o-general/30CEB/1.webp",
     images: [
-      "/lovable-uploads/o-general/30CEB/1.png",
-      "/lovable-uploads/o-general/30CEB/2.png",
-      "/lovable-uploads/o-general/30CEB/3.png",
-      "/lovable-uploads/o-general/30CEB/4.png"
+      "/lovable-uploads/o-general/30CEB/1.webp",
+      "/lovable-uploads/o-general/30CEB/2.webp",
+      "/lovable-uploads/o-general/30CEB/3.webp",
+      "/lovable-uploads/o-general/30CEB/4.webp"
     ],
     description: "O GENERAL 2.5T Inverter 4 Star Split AC R32 Gas - ASGG30CEAC-B (CC 8800 WT) (1 Phase 220 volt line to be needed) (IDU - W-45.3\" X H-13.4\") (MRP-116760) = 99800.. 2026 Model."
   },
@@ -5740,11 +5537,11 @@ export const acProducts: ACProduct[] = [
       "100% Copper Condenser with Blue Fin Protection",
       "R32 Gas"
     ],
-    image: "/lovable-uploads/o-general/ASGG24KJTA/1.jpeg",
+    image: "/lovable-uploads/o-general/ASGG24KJTA/1.webp",
     images: [
-      "/lovable-uploads/o-general/ASGG24KJTA/1.jpeg",
-      "/lovable-uploads/o-general/ASGG24KJTA/2.jpeg",
-      "/lovable-uploads/o-general/30CEB/1.png"
+      "/lovable-uploads/o-general/ASGG24KJTA/1.webp",
+      "/lovable-uploads/o-general/ASGG24KJTA/2.webp",
+      "/lovable-uploads/o-general/30CEB/1.webp"
     ],
     description: "O GENERAL 2.5T Inverter 3 Star Split AC Hot & Cold R32 Gas - ASGG30KJTA-B (CC 8210 WT) (1 Phase 220 volt line to be needed) (IDU - W-45.3\" X H-13.4\") (MRP-112750) = 101500.. 2026 Model."
   },
@@ -5777,12 +5574,12 @@ export const acProducts: ACProduct[] = [
       "100% Inner-Grooved Copper Heat Exchanger with Blue Fin Coating",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/o-general/36CEB/1.png",
+    image: "/lovable-uploads/o-general/36CEB/1.webp",
     images: [
-      "/lovable-uploads/o-general/36CEB/1.png",
-      "/lovable-uploads/o-general/36CEB/2.png",
-      "/lovable-uploads/o-general/36CEB/3.png",
-      "/lovable-uploads/o-general/36CEB/4.png"
+      "/lovable-uploads/o-general/36CEB/1.webp",
+      "/lovable-uploads/o-general/36CEB/2.webp",
+      "/lovable-uploads/o-general/36CEB/3.webp",
+      "/lovable-uploads/o-general/36CEB/4.webp"
     ],
     description: "O GENERAL 3.0T Inverter 5 Star Split AC R32 Gas - ASGG36CEAC-B (CC 10560 WT) (1 Phase 220 volt line to be needed) (IDU - W-45.3\" X H-13.4\") (MRP-137360) = 117000.. 2026 Model."
   },
@@ -5808,9 +5605,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF140ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF140ARV169/1.png",
+      "/lovable-uploads/daikin/FCMF140ARV169/1.webp",
       "/lovable-uploads/daikin/FCMF140ARV169/2.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 5 STAR CASSETTE AC R32 GAS"
@@ -5837,9 +5634,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF140ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF140ARV169/1.png"
+      "/lovable-uploads/daikin/FCMF140ARV169/1.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 5 STAR CASSETTE AC R32 GAS"
   },
@@ -5865,11 +5662,11 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF140ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF140ARV169/1.jpg",
-      "/lovable-uploads/daikin/FCVF140ARV169/2.png",
-      "/lovable-uploads/daikin/FCVF140ARV169/3.png"
+      "/lovable-uploads/daikin/FCVF140ARV169/1.webp",
+      "/lovable-uploads/daikin/FCVF140ARV169/2.webp",
+      "/lovable-uploads/daikin/FCVF140ARV169/3.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 4 STAR CASSETTE AC R32 GAS"
   },
@@ -5895,11 +5692,11 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF140ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF140ARV169/1.jpg",
-      "/lovable-uploads/daikin/FCVF140ARV169/2.png",
-      "/lovable-uploads/daikin/FCVF140ARV169/3.png"
+      "/lovable-uploads/daikin/FCVF140ARV169/1.webp",
+      "/lovable-uploads/daikin/FCVF140ARV169/2.webp",
+      "/lovable-uploads/daikin/FCVF140ARV169/3.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 4 STAR CASSETTE AC R32 GAS"
   },
@@ -5925,11 +5722,11 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ140AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ140AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ140AV16/1.jpg",
-      "/lovable-uploads/daikin/FCVFQ140AV16/2.jpg",
-      "/lovable-uploads/daikin/FCVFQ140AV16/3.jpg"
+      "/lovable-uploads/daikin/FCVFQ140AV16/1.webp",
+      "/lovable-uploads/daikin/FCVFQ140AV16/2.webp",
+      "/lovable-uploads/daikin/FCVFQ140AV16/3.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 3 STAR CASSETTE AC R32 GAS"
   },
@@ -5955,10 +5752,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ140AV16/4.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ140AV16/4.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ140AV16/4.jpg",
-      "/lovable-uploads/daikin/FCVFQ140AV16/5.jpg",
+      "/lovable-uploads/daikin/FCVFQ140AV16/4.webp",
+      "/lovable-uploads/daikin/FCVFQ140AV16/5.webp",
       "/lovable-uploads/daikin/FCVFQ140AV16/6.webp"
     ],
     description: "DAIKIN 4.0T INVERTER 3 STAR CASSETTE AC R32 GAS (KATAI ALUMINIUM)"
@@ -5988,7 +5785,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FCQF48ARV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FCQF48ARV16/1.webp",
-      "/lovable-uploads/daikin/FCQF48ARV16/2.jpg"
+      "/lovable-uploads/daikin/FCQF48ARV16/2.webp"
     ],
     description: "DAIKIN 4.0T NON-INVERTER 0 STAR CASSETTE AC R32 GAS"
   },
@@ -6014,10 +5811,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg",
+    image: "/lovable-uploads/daikin/FCMF100ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg",
-      "/lovable-uploads/daikin/FCMF100ARV169/2.jpeg"
+      "/lovable-uploads/daikin/FCMF100ARV169/1.webp",
+      "/lovable-uploads/daikin/FCMF100ARV169/2.webp"
     ],
     description: "DAIKIN 3.0T INVERTER 5 STAR CASSETTE AC R32 GAS"
   },
@@ -6043,10 +5840,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg",
+    image: "/lovable-uploads/daikin/FCMF100ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF100ARV169/1.jpeg",
-      "/lovable-uploads/daikin/FCMF100ARV169/2.jpeg"
+      "/lovable-uploads/daikin/FCMF100ARV169/1.webp",
+      "/lovable-uploads/daikin/FCMF100ARV169/2.webp"
     ],
     description: "DAIKIN 3.0T INVERTER 4 STAR CASSETTE AC R32 GAS"
   },
@@ -6072,11 +5869,11 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg",
-      "/lovable-uploads/daikin/FCVFQ100AV16/2.png",
-      "/lovable-uploads/daikin/FCVFQ100AV16/3.jpg"
+      "/lovable-uploads/daikin/FCVFQ100AV16/1.webp",
+      "/lovable-uploads/daikin/FCVFQ100AV16/2.webp",
+      "/lovable-uploads/daikin/FCVFQ100AV16/3.webp"
     ],
     description: "DAIKIN 3.0T INVERTER 3 STAR CASSETTE AC R32 GAS"
   },
@@ -6102,11 +5899,11 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCVFQ100AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVFQ100AV16/1.jpg",
-      "/lovable-uploads/daikin/FCVFQ100AV16/2.png",
-      "/lovable-uploads/daikin/FCVFQ100AV16/3.jpg"
+      "/lovable-uploads/daikin/FCVFQ100AV16/1.webp",
+      "/lovable-uploads/daikin/FCVFQ100AV16/2.webp",
+      "/lovable-uploads/daikin/FCVFQ100AV16/3.webp"
     ],
     description: "DAIKIN 3.0T INVERTER 3 STAR CASSETTE AC R32 GAS (KATAI ALUMINIUM)"
   },
@@ -6132,9 +5929,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF125ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF125ARV169/1.png",
+      "/lovable-uploads/daikin/FCMF125ARV169/1.webp",
       "/lovable-uploads/daikin/FCMF125ARV169/2.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 5 STAR CASSETTE AC R32 GAS"
@@ -6161,9 +5958,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCMF125ARV169/1.png",
+    image: "/lovable-uploads/daikin/FCMF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCMF125ARV169/1.png",
+      "/lovable-uploads/daikin/FCMF125ARV169/1.webp",
       "/lovable-uploads/daikin/FCMF125ARV169/2.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 5 STAR CASSETTE AC R32 GAS"
@@ -6190,10 +5987,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF125ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF125ARV169/1.jpg",
-      "/lovable-uploads/daikin/FCVF125ARV169/2.png"
+      "/lovable-uploads/daikin/FCVF125ARV169/1.webp",
+      "/lovable-uploads/daikin/FCVF125ARV169/2.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 4 STAR CASSETTE AC R32 GAS"
   },
@@ -6219,10 +6016,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF125ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF125ARV169/1.jpg",
-      "/lovable-uploads/daikin/FCVF125ARV169/2.png"
+      "/lovable-uploads/daikin/FCVF125ARV169/1.webp",
+      "/lovable-uploads/daikin/FCVF125ARV169/2.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 4 STAR CASSETTE AC R32 GAS"
   },
@@ -6251,7 +6048,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FCVFQ125AV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FCVFQ125AV16/1.webp",
-      "/lovable-uploads/daikin/FCVFQ125AV16/2.jpg",
+      "/lovable-uploads/daikin/FCVFQ125AV16/2.webp",
       "/lovable-uploads/daikin/FCVFQ125AV16/3.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 3 STAR CASSETTE AC R32 GAS"
@@ -6278,9 +6075,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCFQ125AV16/1.png",
+    image: "/lovable-uploads/daikin/FCFQ125AV16/1-opt.webp",
     images: [
-      "/lovable-uploads/daikin/FCFQ125AV16/1.png"
+      "/lovable-uploads/daikin/FCFQ125AV16/1-opt.webp"
     ],
     description: "DAIKIN 3.6T INVERTER 3 STAR CASSETTE AC R32 GAS (KATAI ALUMINIUM)"
   },
@@ -6306,10 +6103,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCFQ125AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCFQ125AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCFQ125AV16/1.jpg",
-      "/lovable-uploads/daikin/FCFQ125AV16/2.jpg",
+      "/lovable-uploads/daikin/FCFQ125AV16/1.webp",
+      "/lovable-uploads/daikin/FCFQ125AV16/2.webp",
       "/lovable-uploads/daikin/FCFQ125AV16/3.webp"
     ],
     description: "DAIKIN 2.6T INVERTER 3 STAR CASSETTE AC R32 GAS (KATAI ALUMINIUM)"
@@ -6333,11 +6130,11 @@ export const acProducts: ACProduct[] = [
       "Wireless Remote",
       "Only product without pipe"
     ],
-    image: "/lovable-uploads/voltas/CAS-363V-CZ2MM/1.jpeg",
+    image: "/lovable-uploads/voltas/CAS-363V-CZ2MM/1.webp",
     images: [
-      "/lovable-uploads/voltas/CAS-363V-CZ2MM/1.jpeg",
-      "/lovable-uploads/voltas/CAS-363V-CZ2MM/2.png",
-      "/lovable-uploads/voltas/CAS-363V-CZ2MM/3.jpg"
+      "/lovable-uploads/voltas/CAS-363V-CZ2MM/1.webp",
+      "/lovable-uploads/voltas/CAS-363V-CZ2MM/2-opt.webp",
+      "/lovable-uploads/voltas/CAS-363V-CZ2MM/3.webp"
     ],
     description: "VOLTAS 3.0T INVERTER 3 STAR CASSETTE AC R32 GAS"
   },
@@ -6363,10 +6160,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTKU35UV16W/1.jpg",
+    image: "/lovable-uploads/daikin/FTKU35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU35UV16W/1.jpg",
-      "/lovable-uploads/daikin/FTKU35UV16W/2.jpg"
+      "/lovable-uploads/daikin/FTKU35UV16W/1.webp",
+      "/lovable-uploads/daikin/FTKU35UV16W/2.webp"
     ],
     description: "Daikin 1.0T Inverter 5 Star Split AC R32 Gas - FTKU35XV16VAA. MRP 53900, 40500/-"
   },
@@ -6396,10 +6193,10 @@ export const acProducts: ACProduct[] = [
       "Dew Clean Technology",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKM35UV16W/1.png",
+    image: "/lovable-uploads/daikin/FTKM35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKM35UV16W/1.png",
-      "/lovable-uploads/daikin/FTKM35UV16W/2.jpg"
+      "/lovable-uploads/daikin/FTKM35UV16W/1.webp",
+      "/lovable-uploads/daikin/FTKM35UV16W/2.webp"
     ],
     description: "Daikin 1.0T Inverter 5 Star Split AC R32 Gas - FTKM35XV16. MRP 55900, 41500/-"
   },
@@ -6430,10 +6227,10 @@ export const acProducts: ACProduct[] = [
       "Dew Clean Technology",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKM35UV16W/1.png",
+    image: "/lovable-uploads/daikin/FTKM35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKM35UV16W/1.png",
-      "/lovable-uploads/daikin/FTKM35UV16W/2.jpg"
+      "/lovable-uploads/daikin/FTKM35UV16W/1.webp",
+      "/lovable-uploads/daikin/FTKM35UV16W/2.webp"
     ],
     description: "Daikin 1.0T Inverter 5 Star Split AC R32 Gas - FTKR35XV16. MRP 58500, 42900/-"
   },
@@ -6500,12 +6297,12 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKU50UV16/1.png",
+    image: "/lovable-uploads/daikin/FTKU50UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU50UV16/1.png",
+      "/lovable-uploads/daikin/FTKU50UV16/1.webp",
       "/lovable-uploads/daikin/FTKU50UV16/2.webp",
-      "/lovable-uploads/daikin/FTKU50UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKU50UV16/4.jpg"
+      "/lovable-uploads/daikin/FTKU50UV16/3.webp",
+      "/lovable-uploads/daikin/FTKU50UV16/4.webp"
     ],
     description: "Daikin 1.0T Inverter 5 Star Split AC R32 Gas - FTKF35XV16. MRP 66900, 49200/-"
   },
@@ -6529,12 +6326,12 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTKU50UV16/1.png",
+    image: "/lovable-uploads/daikin/FTKU50UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU50UV16/1.png",
+      "/lovable-uploads/daikin/FTKU50UV16/1.webp",
       "/lovable-uploads/daikin/FTKU50UV16/2.webp",
-      "/lovable-uploads/daikin/FTKU50UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKU50UV16/4.jpg"
+      "/lovable-uploads/daikin/FTKU50UV16/3.webp",
+      "/lovable-uploads/daikin/FTKU50UV16/4.webp"
     ],
     description: "Daikin 1.2T Inverter 5 Star Split AC R32 Gas - FTKU42XV16. MRP 59000, 42100/-"
   },
@@ -6566,8 +6363,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.jpg",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.jpg"
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.webp",
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.webp"
     ],
     description: "Daikin 1.0T Inverter 3 Star Split AC R32 Gas - FTKL35XV16. MRP 48500, 35200/-"
   },
@@ -6596,8 +6393,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.jpg",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.jpg"
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.webp",
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.webp"
     ],
     description: "Daikin 1.0T Inverter 3 Star Split AC R32 Gas - FTKN35XV16. MRP 51100, 37100/-"
   },
@@ -6633,7 +6430,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTHT35UV16W/2.jpg",
+      "/lovable-uploads/daikin/FTHT35UV16W/2.webp",
       "/lovable-uploads/daikin/FTHT35UV16W/3.webp"
     ],
     description: "Daikin 1.0T Inverter 3 Star Hot & Cold Split AC R32 Gas - FTHT35XV16. MRP 51500, 37600/-"
@@ -6660,12 +6457,12 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTKU50UV16/1.png",
+    image: "/lovable-uploads/daikin/FTKU50UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU50UV16/1.png",
+      "/lovable-uploads/daikin/FTKU50UV16/1.webp",
       "/lovable-uploads/daikin/FTKU50UV16/2.webp",
-      "/lovable-uploads/daikin/FTKU50UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKU50UV16/4.jpg"
+      "/lovable-uploads/daikin/FTKU50UV16/3.webp",
+      "/lovable-uploads/daikin/FTKU50UV16/4.webp"
     ],
     description: "Daikin 1.5T Inverter 5 Star Split AC R32 Gas - FTKU50XV16. MRP 65800, 47500/-"
   },
@@ -6698,8 +6495,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.5T Inverter 5 Star Split AC R32 Gas - FTKM50XV16. MRP 68200, 51100/-"
   },
@@ -6733,8 +6530,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.5T Inverter 5 Star Split AC R32 Gas - FTKR50XV16. MRP 71000, 52300/-"
   },
@@ -6767,8 +6564,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.5T Inverter 5 Star Split AC R32 Gas - FTKM53XV16. MRP 71600, 54000/-"
   },
@@ -6801,8 +6598,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.8T Inverter 5 Star Split AC R32 Gas - FTKM60XV16. MRP 91300, 67000/-"
   },
@@ -6836,8 +6633,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.8T Inverter 5 Star Split AC R32 Gas - FTKR60XV16. MRP 94200, 71200/-"
   },
@@ -6907,8 +6704,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKM60UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKM60UV16/1.webp",
-      "/lovable-uploads/daikin/FTKM60UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKM60UV16/3.jpg"
+      "/lovable-uploads/daikin/FTKM60UV16/2.webp",
+      "/lovable-uploads/daikin/FTKM60UV16/3.webp"
     ],
     description: "Daikin 1.8T Inverter 5 Star Split AC R32 Gas - FTKF60XV16. MRP 110700, 86900/-"
   },
@@ -6940,10 +6737,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL71UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL71UV16/1.webp",
-      "/lovable-uploads/daikin/FTKL71UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/4.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/5.jpg"
+      "/lovable-uploads/daikin/FTKL71UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/3.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/4.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/5.webp"
     ],
     description: "Daikin 2.02T Inverter 3 Star Split AC R32 Gas - FTKL71XV16T. MRP 82500, 61900/-"
   },
@@ -6979,7 +6776,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTHT35UV16W/2.jpg",
+      "/lovable-uploads/daikin/FTHT35UV16W/2.webp",
       "/lovable-uploads/daikin/FTHT35UV16W/3.webp"
     ],
     description: "Daikin 1.8T Inverter 3 Star Hot & Cold Split AC R32 Gas - FTHT60XV16. MRP 72200, 54400/-"
@@ -7016,10 +6813,10 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL71UV16/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL71UV16/1.webp",
-      "/lovable-uploads/daikin/FTKL71UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/4.jpg",
-      "/lovable-uploads/daikin/FTKL71UV16/5.jpg"
+      "/lovable-uploads/daikin/FTKL71UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/3.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/4.webp",
+      "/lovable-uploads/daikin/FTKL71UV16/5.webp"
     ],
     description: "Daikin 2.02T Inverter 3 Star Hot & Cold Split AC R32 Gas - FTHT71XV16. MRP 86600, 64900/-"
   },
@@ -7048,13 +6845,13 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKL90UV16/1.jpg",
+    image: "/lovable-uploads/daikin/FTKL90UV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKL90UV16/1.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/2.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/3.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/4.jpg",
-      "/lovable-uploads/daikin/FTKL90UV16/5.jpg"
+      "/lovable-uploads/daikin/FTKL90UV16/1.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/2.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/3.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/4.webp",
+      "/lovable-uploads/daikin/FTKL90UV16/5.webp"
     ],
     description: "Daikin 2.6T Inverter 3 Star Split AC R32 Gas - FTKL90XV16. MRP 121000, 86700/-"
   },
@@ -7080,10 +6877,10 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FTKU35UV16W/1.jpg",
+    image: "/lovable-uploads/daikin/FTKU35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKU35UV16W/2.jpg",
-      "/lovable-uploads/daikin/FTKU35UV16W/1.jpg"
+      "/lovable-uploads/daikin/FTKU35UV16W/2.webp",
+      "/lovable-uploads/daikin/FTKU35UV16W/1.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 5 STAR SPLIT AC R32 GAS"
   },
@@ -7113,10 +6910,10 @@ export const acProducts: ACProduct[] = [
       "Dew Clean Technology",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/FTKM35UV16W/1.png",
+    image: "/lovable-uploads/daikin/FTKM35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/FTKM35UV16W/2.jpg",
-      "/lovable-uploads/daikin/FTKM35UV16W/1.png"
+      "/lovable-uploads/daikin/FTKM35UV16W/2.webp",
+      "/lovable-uploads/daikin/FTKM35UV16W/1.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 5 STAR SPLIT AC R32 GAS"
   },
@@ -7222,8 +7019,8 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.jpg",
-      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.jpg"
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/2.webp",
+      "/lovable-uploads/daikin/FTKL35UV16W-RLG35UV16W/3.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 3 STAR SPLIT AC R32 GAS"
   },
@@ -7252,10 +7049,10 @@ export const acProducts: ACProduct[] = [
       "Coanda Airflow",
       "Triple Display"
     ],
-    image: "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
+    image: "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
     images: [
-      "/lovable-uploads/daikin/ATKL35UV16W/1.jpg",
-      "/lovable-uploads/daikin/ATKL35UV16W/2.jpg",
+      "/lovable-uploads/daikin/ATKL35UV16W/1.webp",
+      "/lovable-uploads/daikin/ATKL35UV16W/2.webp",
       "/lovable-uploads/daikin/ATKL35UV16W/3.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 3 STAR SPLIT AC R32 GAS"
@@ -7291,7 +7088,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTHT35UV16W/2.jpg",
+      "/lovable-uploads/daikin/FTHT35UV16W/2.webp",
       "/lovable-uploads/daikin/FTHT35UV16W/3.webp"
     ],
     description: "DAIKIN 1.0T INVERTER 3 STAR SPLIT AC HOT & COLD R32 GAS"
@@ -7317,9 +7114,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCFQ125AV16/1.jpg",
+    image: "/lovable-uploads/daikin/FCFQ125AV16/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCFQ125AV16/1.jpg"
+      "/lovable-uploads/daikin/FCFQ125AV16/1.webp"
     ],
     description: "DAIKIN 1.5T INV 3★ FCVFQ50AV16 4-Way Cassette AC"
   },
@@ -7354,7 +7151,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
     images: [
       "/lovable-uploads/daikin/FTHT35UV16W/1.webp",
-      "/lovable-uploads/daikin/FTHT35UV16W/2.jpg",
+      "/lovable-uploads/daikin/FTHT35UV16W/2.webp",
       "/lovable-uploads/daikin/FTHT35UV16W/3.webp"
     ],
     description: "DAIKIN 1.5T INVERTER 3 STAR SPLIT AC HOT & COLD R32 GAS"
@@ -7381,9 +7178,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF125ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF125ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF125ARV169/1.jpg"
+      "/lovable-uploads/daikin/FCVF125ARV169/1.webp"
     ],
     description: "DAIKIN 2.0T INV 5★ FCMF71 4-Way Cassette AC"
   },
@@ -7409,9 +7206,9 @@ export const acProducts: ACProduct[] = [
       "Econo Mode",
       "Stabilizer Inside"
     ],
-    image: "/lovable-uploads/daikin/FCVF140ARV169/1.jpg",
+    image: "/lovable-uploads/daikin/FCVF140ARV169/1.webp",
     images: [
-      "/lovable-uploads/daikin/FCVF140ARV169/1.jpg"
+      "/lovable-uploads/daikin/FCVF140ARV169/1.webp"
     ],
     description: "DAIKIN 2.0T INV 3★ FCVFQ71 4-Way Cassette AC"
   },
@@ -7492,9 +7289,9 @@ export const acProducts: ACProduct[] = [
       "Heavy Gauge Copper Tubing",
       "Anti-Bacterial Enzyme Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK13CRS/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK13CRS/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK13CRS/1.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK13CRS/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK13CRS/2.webp"
     ],
     description: "MITSUBISHI HEAVY (IMPORTED) 1.1T (NON INVERTER) 2 STAR SPLIT AC R410A GAS - SRK13CRS-S6"
@@ -7520,9 +7317,9 @@ export const acProducts: ACProduct[] = [
       "R32 Green Gas Refrigerant",
       "100% Grooved Copper Tubes"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 1.2T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK15CAPDA-W"
@@ -7551,7 +7348,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp"
     ],
     description: "MITSUBISHI HEAVY (IMPORTED) 1.3T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK15CXS-W6"
   },
@@ -7604,9 +7401,9 @@ export const acProducts: ACProduct[] = [
       "Compact IDU with Premium Gloss Front Finish",
       "Advanced PM2.5 Micro Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/2.webp"
     ],
     description: "MITSUBISHI HEAVY 1.6T INVERTER 5 STAR SPLIT AC R32 GAS (WI-FI) - SRK18YYS-W6"
@@ -7632,9 +7429,9 @@ export const acProducts: ACProduct[] = [
       "R32 Eco-Friendly Refrigerant",
       "Long Distance 15-Meter Throw Air Flow"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/2.webp"
     ],
     description: "MITSUBISHI HEAVY 1.6T INVERTER 4 STAR SPLIT AC R32 GAS - SRK18YYM-W6"
@@ -7663,7 +7460,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/3.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/3.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 1.5T INVERTER 3 STAR SPLIT AC R32 GAS - SRK18YAMDA-W"
   },
@@ -7719,7 +7516,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 1.5T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK18CAPDA-W"
   },
@@ -7747,7 +7544,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/SRK24YYM.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/SRK24YYM.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 1.6T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK20CAPDA-W"
   },
@@ -7772,9 +7569,9 @@ export const acProducts: ACProduct[] = [
       "R32 Green Refrigerant",
       "Long Distance Air Throw Over 17 Meters"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS-opt.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK15CXS/SRK15CXS.webp"
     ],
     description: "MITSUBISHI HEAVY 1.6T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK20CXS-W6"
@@ -7800,10 +7597,10 @@ export const acProducts: ACProduct[] = [
       "Severe Climate Performance Up to 52°C",
       "Clean Air Self Cleaning Operation"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.webp"
     ],
     description: "MITSUBISHI HEAVY 1.6T (NON INVERTER) 2 STAR SPLIT AC R410A GAS - SRK20CSS-S6"
   },
@@ -7831,7 +7628,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK50ZS/1.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK50ZS/1.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK50ZS/2.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK50ZS/2.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK50ZS/3.webp"
     ],
     description: "MITSUBISHI HEAVY 1.5T INVERTER 4 STAR SPLIT AC HOT & COLD R410A GAS - SRK50ZS-S6"
@@ -7857,9 +7654,9 @@ export const acProducts: ACProduct[] = [
       "R32 High Efficiency Eco Refrigerant",
       "Allergen Clear Filter & Natural Enzyme Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/2.webp"
     ],
     description: "MITSUBISHI HEAVY 1.8T INVERTER 5 STAR SPLIT AC R32 GAS - SRK20YYM-W6"
@@ -7885,9 +7682,9 @@ export const acProducts: ACProduct[] = [
       "Hyper Inverter Pam Control Compressor",
       "100% Grooved Copper Tubing with Gold Fin Coating"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/2.webp"
     ],
     description: "MITSUBISHI HEAVY 2.2T INVERTER 5 STAR SPLIT AC R32 GAS (WI-FI) - SRK24YYS-W6"
@@ -7916,7 +7713,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/SRK24YYM.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/SRK24YYM.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.webp"
     ],
     description: "MITSUBISHI HEAVY 2.1T INVERTER 4 STAR SPLIT AC R32 GAS - SRK24YYM-W6"
   },
@@ -7944,7 +7741,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/3.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/3.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK20YYM/1.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 1.75T INVERTER 3 STAR SPLIT AC R32 GAS - SRK21YAMDA-W"
   },
@@ -7969,9 +7766,9 @@ export const acProducts: ACProduct[] = [
       "Rapid Jet Cool Technology",
       "Heavy Duty Inner Grooved Copper Condenser"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/4.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/4.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/4.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/4.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/SRK24YYM.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 2.25T INVERTER 3 STAR SPLIT AC R32 GAS - SRK27YAMDA-W"
@@ -7997,10 +7794,10 @@ export const acProducts: ACProduct[] = [
       "Dual Rotary Compressor Built for Harsh Summers",
       "R410A Refrigerant with Inner-Grooved Copper"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/3.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YYM/2.webp"
     ],
     description: "MITSUBISHI HEAVY 1.95T (NON INVERTER) 2 STAR SPLIT AC R410A GAS - SRK25CWX-S6"
   },
@@ -8028,7 +7825,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/2.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/2.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/1.webp"
     ],
     description: "MITSUBISHI HEAVY 1.95T (NON INVERTER) 1 STAR SPLIT AC R410A GAS - SRK24CW-S6"
   },
@@ -8053,10 +7850,10 @@ export const acProducts: ACProduct[] = [
       "R32 Green Refrigerant",
       "100% Copper Heat Exchangers"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/3.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/3.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/3.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/3.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.webp"
     ],
     description: "MITSUBISHI HEAVY (INDIA) 2.15T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SRK25CAPDA-W"
   },
@@ -8081,10 +7878,10 @@ export const acProducts: ACProduct[] = [
       "Heavy Tropical Rotary Compressor",
       "Durable 100% Copper Condenser"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/5.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/4.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK24YVS/5.webp"
     ],
     description: "MITSUBISHI HEAVY 2.2T (NON INVERTER) 1 STAR SPLIT AC R410A GAS - SRK25CSS-S6/A"
   },
@@ -8109,10 +7906,10 @@ export const acProducts: ACProduct[] = [
       "Extra Wide 47.1\" Body with 20m Jet Air Throw",
       "Allergen Clear & Photolytic Washable Deodorizing Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/1.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/2.jpeg",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/2.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_heavy/SRK71ZR/4.webp"
     ],
     description: "MITSUBISHI HEAVY 2.1T INVERTER 4 STAR SPLIT AC HOT & COLD R410A GAS - SRK71ZR-S6"
@@ -8166,10 +7963,10 @@ export const acProducts: ACProduct[] = [
       "Fast Cooling Mode with Powerful Airflow",
       "R32 Eco-Friendly Refrigerant"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN13VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - MSY/MUY-GZ13VF"
   },
@@ -8250,10 +8047,10 @@ export const acProducts: ACProduct[] = [
       "Easy Clean Design with Removable Front Panel",
       "R32 Eco Gas"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.0T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - MS/MU-AGZ13VF"
   },
@@ -8278,10 +8075,10 @@ export const acProducts: ACProduct[] = [
       "Dual Air Guide Vanes",
       "Nano Platinum Air Purifying Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/1.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS13VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.0T INVERTER 3 STAR SPLIT AC HOT & COLD R410A GAS - MSZ/MUZ-HZ13VF"
   },
@@ -8306,9 +8103,9 @@ export const acProducts: ACProduct[] = [
       "Compact Modern Aesthetic",
       "Auto Changeover Heating/Cooling Mode"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSZ-MUZ-HP18VA/1.jpeg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSZ-MUZ-HP18VA/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSZ-MUZ-HP18VA/1.jpeg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSZ-MUZ-HP18VA/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec/MSZ-MUZ-HP18VA/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.0T INVERTER 1 STAR SPLIT AC HOT & COLD R410A GAS - MSZ/MUZ-HP13VF"
@@ -8334,9 +8131,9 @@ export const acProducts: ACProduct[] = [
       "Dual Barrier Coating on Fan & Coil",
       "Super Silent Operation & R32 Refrigerant"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.5T INVERTER 5 STAR SPLIT AC R32 GAS - MSY/MUY-GZ18VF"
@@ -8362,9 +8159,9 @@ export const acProducts: ACProduct[] = [
       "Dual Barrier Coating & Fast Cool Feature",
       "Anti-Corrosion Blue Fin Heat Exchanger"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GR18VFT/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GR18VFT/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR18VFT/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR18VFT/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec/GR18VFT/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.5T INVERTER 4 STAR SPLIT AC R32 GAS - MSY/MUY-GR18VFT"
@@ -8446,10 +8243,10 @@ export const acProducts: ACProduct[] = [
       "Anti-Rust Galvanized Metal Outdoor Unit",
       "100% Copper Heat Exchanger"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/3.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/2.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/3.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.5T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - MS/MU-AGZ18VF"
   },
@@ -8474,10 +8271,10 @@ export const acProducts: ACProduct[] = [
       "R32 Eco Refrigerant",
       "Heavy Tropical Compressor for Up to 52°C Ambient"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/4.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/4.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/4.png",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/5.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/4.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/AGZ13VF/5.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.6T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - MS/MU-AGZ19VF"
   },
@@ -8502,9 +8299,9 @@ export const acProducts: ACProduct[] = [
       "Long Airflow Reach for Large Bedrooms",
       "Nano Platinum Deodorizing Filter"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS18VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS18VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS18VF/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS18VF/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec/MSY-MUY-JS18VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.5T INVERTER 3 STAR SPLIT AC HOT & COLD R410A GAS - MSZ/MUZ-HZ18VF"
@@ -8530,10 +8327,10 @@ export const acProducts: ACProduct[] = [
       "R32 Green Refrigerant",
       "Multi-Vane High Volume Air Flow"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN18VF/1.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.9T INVERTER 4 STAR SPLIT AC R32 GAS - MSY/MUY-GZ22VF"
   },
@@ -8558,10 +8355,10 @@ export const acProducts: ACProduct[] = [
       "Dual Barrier Coating Preventing Dust & Grease Build-Up",
       "100% Grooved Copper Tubes"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/2.jpeg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VFT/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.9T INVERTER 4 STAR SPLIT AC R32 GAS - MSY/MUY-GR22VFT"
   },
@@ -8586,10 +8383,10 @@ export const acProducts: ACProduct[] = [
       "Dual Barrier Coating on Evaporator & Cross-Flow Fan",
       "R32 High Efficiency Eco Refrigerant"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VF/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GN26VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/GR22VF/1.webp"
     ],
     description: "MITSUBISHI ELECTRIC 2.2T INVERTER 4 STAR SPLIT AC R32 GAS - MSY/MUY-GZ26VF"
   },
@@ -8642,9 +8439,9 @@ export const acProducts: ACProduct[] = [
       "Heavy Copper Condenser",
       "Eco Mode & Sleep Comfort Feature"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JX22VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JX22VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/JX22VF/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/JX22VF/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec/JX22VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 1.9T INVERTER 3 STAR SPLIT AC R32 GAS - MSY/MUY-JZ22VF"
@@ -8754,10 +8551,10 @@ export const acProducts: ACProduct[] = [
       "Designed for Commercial Offices, Showrooms & Large Living Rooms",
       "100% Inner-Grooved Copper Condenser"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JR30VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JR30VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR30VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR30VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.webp"
     ],
     description: "MITSUBISHI ELECTRIC 2.5T INVERTER 2 STAR SPLIT AC R32 GAS - MSY/MUY-JR30VF (1 Phase 220V)"
   },
@@ -8782,10 +8579,10 @@ export const acProducts: ACProduct[] = [
       "Single-Phase 220V Convenient Installation",
       "Ideal for Showrooms, Restaurants, Gyms & Banquets"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/2.jpeg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec/JR36VF/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC 3.0T 2 STAR INVERTER SPLIT AC R32 GAS - MSY/MUY-JR36VF"
   },
@@ -8810,10 +8607,10 @@ export const acProducts: ACProduct[] = [
       "37.8\" Wide Sleek Body with Microparticle Filter",
       "R32 Green Refrigerant & 100% Copper Condenser"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE13VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - EAY/EBY-UA13VG (with Kit)"
   },
@@ -8838,9 +8635,9 @@ export const acProducts: ACProduct[] = [
       "Fast Cooling Turbo Mode",
       "Low Power Consumption & R32 Refrigerant"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/RAY-RBY-UE13VGY1/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/RAY-RBY-UE13VGY1/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/RAY-RBY-UE13VGY1/1.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/RAY-RBY-UE13VGY1/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/RAY-RBY-UE13VGY1/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.0T INVERTER 3 STAR SPLIT AC R32 GAS - RAY/RBY-HA13VG (with Kit)"
@@ -8869,7 +8666,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE13VG/1.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE13VG/1.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE13VG/2.png"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE13VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.3T INVERTER 3 STAR SPLIT AC R32 GAS - EAY/EBY-HA15VG (with Kit)"
   },
@@ -8894,9 +8691,9 @@ export const acProducts: ACProduct[] = [
       "Corrosion-Resistant Metal Outdoor Unit",
       "R32 Green Refrigerant"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE13VG/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE13VG/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE13VG/1.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE13VG/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE13VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.0T (NON INVERTER) 1 STAR SPLIT AC R32 GAS - RAM/RBM-AE13VG (with Kit)"
@@ -8953,7 +8750,7 @@ export const acProducts: ACProduct[] = [
     image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/1.webp",
     images: [
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/1.webp",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.5T INVERTER 3 STAR SPLIT AC R32 GAS - RAY/RBY-HE18VG (with Kit)"
   },
@@ -8978,9 +8775,9 @@ export const acProducts: ACProduct[] = [
       "Heavy Tropical Inverter Compressor",
       "R32 Green Gas"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.jpg",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/2.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/SE18VG/1.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.6T INVERTER 3 STAR SPLIT AC R32 GAS - EAY/EBY-HA19VG (with Kit)"
@@ -9006,9 +8803,9 @@ export const acProducts: ACProduct[] = [
       "Rugged Tropical Rotary Compressor",
       "Inner-Grooved 100% Copper Coil"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE18VG/1.png",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE18VG/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE18VG/1.png",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE18VG/1.webp",
       "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/AE18VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.5T (NON INVERTER) 1 STAR SPLIT AC R32 GAS - RAM/RBM-AE18VG (with Kit)"
@@ -9034,10 +8831,10 @@ export const acProducts: ACProduct[] = [
       "R32 Green Refrigerant with Dual Barrier Coating",
       "High COP Energy Savings"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 1.8T INVERTER 5 STAR SPLIT AC R32 GAS - EAY/EBY-UA22VG (with Kit)"
   },
@@ -9118,10 +8915,10 @@ export const acProducts: ACProduct[] = [
       "All-Weather Tropical Rotary Compressor",
       "R32 Refrigerant & Anti-Rust Outdoor Housing"
     ],
-    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.jpg",
+    image: "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.webp",
     images: [
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.jpg",
-      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.jpg"
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/2.webp",
+      "/lovable-uploads/mitsubishi/mitsubishi_elec_AKABISHI/UE22VG/1.webp"
     ],
     description: "MITSUBISHI ELECTRIC AKABISHI 2.0T INVERTER 3 STAR SPLIT AC R32 GAS - EAY/EBY-HA24VG (with Kit)"
   },
@@ -9146,10 +8943,10 @@ export const acProducts: ACProduct[] = [
       "Cooling Capacity 3516 WT",
       "Ice Clean FrostWash Technology"
     ],
-    image: "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.png",
+    image: "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.webp",
     images: [
-      "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.png",
-      "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/2.jpg"
+      "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/1.webp",
+      "/lovable-uploads/hitachi/RAK.E512PCBIB-RAC.512WCBIE/2.webp"
     ],
     description: "HITACHI 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - TOUSHI PLUS 5400SXL (RAK.E512PCDIB/RAC.512WCDIE)"
   },
@@ -9174,10 +8971,10 @@ export const acProducts: ACProduct[] = [
       "Cooling Capacity 3516 WT",
       "FrostWash Self-Cleaning Coil & R32 Refrigerant"
     ],
-    image: "/lovable-uploads/hitachi/E512PCAIB/1.jpg",
+    image: "/lovable-uploads/hitachi/E512PCAIB/1.webp",
     images: [
-      "/lovable-uploads/hitachi/E512PCAIB/1.jpg",
-      "/lovable-uploads/hitachi/E512PCAIB/2.jpg"
+      "/lovable-uploads/hitachi/E512PCAIB/1.webp",
+      "/lovable-uploads/hitachi/E512PCAIB/2.webp"
     ],
     description: "HITACHI 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - YOSHI 5500STXL (RAK.V512PCDIST/RAC.512WCDIE)"
   },
@@ -9202,10 +8999,10 @@ export const acProducts: ACProduct[] = [
       "Tropical Rotary Compressor",
       "100% Inner Grooved Copper Tubing"
     ],
-    image: "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.jpg",
+    image: "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.webp",
     images: [
-      "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.jpg",
-      "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/2.png"
+      "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/1.webp",
+      "/lovable-uploads/hitachi/RAK.E312PCAIBS-RAC.312WCAIE/2.webp"
     ],
     description: "HITACHI 1.0T INVERTER 3 STAR SPLIT AC R32 GAS - TOUSHI PLUS 3400SXL (RAK.E312PCDIB/RAC.312WCDIE)"
   },
@@ -9230,10 +9027,10 @@ export const acProducts: ACProduct[] = [
       "Superfine Mesh Filter & Powerful Mode",
       "R32 Low GWP Refrigerant"
     ],
-    image: "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/1.jpg",
+    image: "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/1.webp",
     images: [
-      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/1.jpg",
-      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.png"
+      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/1.webp",
+      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.webp"
     ],
     description: "HITACHI 1.0T INVERTER 3 STAR SPLIT AC R32 GAS - IZEN 3400SXL (RAK.G312PCDISS/RAC.312WCDIE)"
   },
@@ -9258,10 +9055,10 @@ export const acProducts: ACProduct[] = [
       "Tropical Compressor with High Heat Tolerance Up to 52°C",
       "100% Copper Condenser Coil"
     ],
-    image: "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.jpg",
+    image: "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.webp",
     images: [
-      "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.jpg",
-      "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/2.jpg"
+      "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/1.webp",
+      "/lovable-uploads/hitachi/RAK.B312PCAIBA1-RAC312WCAID/2.webp"
     ],
     description: "HITACHI 1.0T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - SENPAI 3200FL (RAK.B312PCAIBA1/RAC.312WCAID)"
   },
@@ -9286,9 +9083,9 @@ export const acProducts: ACProduct[] = [
       "4-Way Motorized Air Swing & FrostWash",
       "Eco-Friendly R32 Refrigerant"
     ],
-    image: "/lovable-uploads/hitachi/E522PCBIB/1.jpg",
+    image: "/lovable-uploads/hitachi/E522PCBIB/1.webp",
     images: [
-      "/lovable-uploads/hitachi/E522PCBIB/1.jpg",
+      "/lovable-uploads/hitachi/E522PCBIB/1.webp",
       "/lovable-uploads/hitachi/E522PCBIB/2.webp"
     ],
     description: "HITACHI 1.8T INVERTER 5 STAR SPLIT AC R32 GAS - YOSHI 5500STXL (RAK.V522PCDIOT)"
@@ -9314,10 +9111,10 @@ export const acProducts: ACProduct[] = [
       "FrostWash Technology Eliminates Mold & Bacteria",
       "Tropical Inverter Rotary Compressor"
     ],
-    image: "/lovable-uploads/hitachi/E518PCBIB/1.png",
+    image: "/lovable-uploads/hitachi/E518PCBIB/1.webp",
     images: [
-      "/lovable-uploads/hitachi/E518PCBIB/1.png",
-      "/lovable-uploads/hitachi/E518PCBIB/2.jpg"
+      "/lovable-uploads/hitachi/E518PCBIB/1.webp",
+      "/lovable-uploads/hitachi/E518PCBIB/2.webp"
     ],
     description: "HITACHI 1.8T INVERTER 4 STAR SPLIT AC R32 GAS - YOSHI 5500STXL (RAK.V522PCBISH1)"
   },
@@ -9342,9 +9139,9 @@ export const acProducts: ACProduct[] = [
       "100% Copper Condenser with Inner Grooved Tubes",
       "R32 Green Refrigerant"
     ],
-    image: "/lovable-uploads/hitachi/E312PCAIBS/1.png",
+    image: "/lovable-uploads/hitachi/E312PCAIBS/1.webp",
     images: [
-      "/lovable-uploads/hitachi/E312PCAIBS/1.png",
+      "/lovable-uploads/hitachi/E312PCAIBS/1.webp",
       "/lovable-uploads/hitachi/E312PCAIBS/2.webp"
     ],
     description: "HITACHI 1.8T INVERTER 3 STAR SPLIT AC R32 GAS - TOUSHI PLUS 3400SXL (RAK.E322PCDIB/RAC.322WCDIE)"
@@ -9370,9 +9167,9 @@ export const acProducts: ACProduct[] = [
       "FrostWash Self Cleaning System",
       "Super Cool Mode for Immediate Relief"
     ],
-    image: "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.png",
+    image: "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.webp",
     images: [
-      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.png",
+      "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/2.webp",
       "/lovable-uploads/hitachi/RAK.G512PCAISF-RAC.512WCAIE/3.webp"
     ],
     description: "HITACHI 1.8T INVERTER 3 STAR SPLIT AC R32 GAS - IZEN 3500STXL (RAK.V322PCDIST/RAC.322WCDIE)"
@@ -9426,10 +9223,10 @@ export const acProducts: ACProduct[] = [
       "FrostWash Technology & Air Purifying Micro Mesh",
       "R32 Green Refrigerant"
     ],
-    image: "/lovable-uploads/hitachi/product-jpeg.jpg",
+    image: "/lovable-uploads/hitachi/product-jpeg.webp",
     images: [
-      "/lovable-uploads/hitachi/product-jpeg.jpg",
-      "/lovable-uploads/hitachi/E518PCBIB/1.png"
+      "/lovable-uploads/hitachi/product-jpeg.webp",
+      "/lovable-uploads/hitachi/E518PCBIB/1.webp"
     ],
     description: "HITACHI 1.8T INVERTER 3 STAR SPLIT AC HOT & COLD R32 GAS - SHIZEN 4100XHP (RMRG422HFXO/CM422HFXO)"
   },
@@ -9454,9 +9251,9 @@ export const acProducts: ACProduct[] = [
       "High Ambient Tropical Rotary Compressor",
       "100% Inner Grooved Copper Tubing"
     ],
-    image: "/lovable-uploads/hitachi/B318PCAIBA/1.jpg",
+    image: "/lovable-uploads/hitachi/B318PCAIBA/1.webp",
     images: [
-      "/lovable-uploads/hitachi/B318PCAIBA/1.jpg",
+      "/lovable-uploads/hitachi/B318PCAIBA/1.webp",
       "/lovable-uploads/hitachi/B318PCAIBA/2.webp"
     ],
     description: "HITACHI 1.8T (NON INVERTER) 1 STAR SPLIT AC R32 GAS - SENPAI 3200FL (RAK.B322PCAIBA1/RAC.222WCA)"
@@ -9538,9 +9335,9 @@ export const acProducts: ACProduct[] = [
       "Stabilizer-Free Operation (160V - 270V)",
       "Dust Filter with De-Dust Mechanism"
     ],
-    image: "/lovable-uploads/bluestar/37000/1.jpg",
+    image: "/lovable-uploads/bluestar/37000/1.webp",
     images: [
-      "/lovable-uploads/bluestar/37000/1.jpg",
+      "/lovable-uploads/bluestar/37000/1.webp",
       "/lovable-uploads/bluestar/37000/2.webp"
     ],
     description: "BLUE STAR 1.0T INVERTER 5 STAR SPLIT AC R32 GAS - IA512EXU"
@@ -9650,10 +9447,10 @@ export const acProducts: ACProduct[] = [
       "Self Diagnosis & Auto Restart",
       "100% Copper Tubes"
     ],
-    image: "/lovable-uploads/bluestar/28891/1.jpg",
+    image: "/lovable-uploads/bluestar/28891/1.webp",
     images: [
-      "/lovable-uploads/bluestar/28891/1.jpg",
-      "/lovable-uploads/bluestar/28891/2.jpg"
+      "/lovable-uploads/bluestar/28891/1.webp",
+      "/lovable-uploads/bluestar/28891/2.webp"
     ],
     description: "BLUE STAR 1.0T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - FA212DXU"
   },
@@ -9678,10 +9475,10 @@ export const acProducts: ACProduct[] = [
       "Fast Cool Mode & Eco Gas R32",
       "Long Life Galvanized Outdoor Cabinet"
     ],
-    image: "/lovable-uploads/bluestar/28891/2.jpg",
+    image: "/lovable-uploads/bluestar/28891/2.webp",
     images: [
-      "/lovable-uploads/bluestar/28891/2.jpg",
-      "/lovable-uploads/bluestar/28891/3.jpg"
+      "/lovable-uploads/bluestar/28891/2.webp",
+      "/lovable-uploads/bluestar/28891/3.webp"
     ],
     description: "BLUE STAR 1.0T (NON INVERTER) 2 STAR SPLIT AC R32 GAS - FA212TXU"
   },
@@ -9734,10 +9531,10 @@ export const acProducts: ACProduct[] = [
       "Quiet Comfort 21dB Night Mode",
       "R32 Green Gas with 100% Copper Heat Exchanger"
     ],
-    image: "/lovable-uploads/bluestar/518TNURS/1.jpg",
+    image: "/lovable-uploads/bluestar/518TNURS/1.webp",
     images: [
-      "/lovable-uploads/bluestar/518TNURS/1.jpg",
-      "/lovable-uploads/bluestar/518TNURS/2.jpg"
+      "/lovable-uploads/bluestar/518TNURS/1.webp",
+      "/lovable-uploads/bluestar/518TNURS/2.webp"
     ],
     description: "BLUE STAR 1.5T INVERTER 5 STAR SPLIT AC R32 GAS - IA518PXU"
   },
@@ -9790,10 +9587,10 @@ export const acProducts: ACProduct[] = [
       "Turbo Cool & Hidden Display",
       "100% Copper Condenser"
     ],
-    image: "/lovable-uploads/bluestar/518TNURS/2.jpg",
+    image: "/lovable-uploads/bluestar/518TNURS/2.webp",
     images: [
-      "/lovable-uploads/bluestar/518TNURS/2.jpg",
-      "/lovable-uploads/bluestar/518TNURS/3.jpg"
+      "/lovable-uploads/bluestar/518TNURS/2.webp",
+      "/lovable-uploads/bluestar/518TNURS/3.webp"
     ],
     description: "BLUE STAR 1.5T INVERTER 5 STAR SPLIT AC R32 GAS - IA518TXU"
   },

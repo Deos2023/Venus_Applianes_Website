@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { visualizer } from "rollup-plugin-visualizer";
-import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -12,7 +11,9 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   build: {
+    target: "es2020",
     cssCodeSplit: true,
+    assetsInlineLimit: 4096,
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
@@ -24,18 +25,21 @@ export default defineConfig(({ mode }) => ({
           ) {
             return "vendor-react";
           }
-          if (id.includes("node_modules/@tanstack/react-query")) {
-            return "vendor-query";
-          }
           if (
             id.includes("src/lib/ac-selection-data") ||
-            id.includes("src/lib/ac-data") ||
-            id.includes("src/data/geysers-data")
+            id.includes("src/lib/ac-data")
           ) {
             return "products-data";
           }
-          if (id.includes("node_modules/framer-motion")) {
-            return "framer-motion";
+          if (id.includes("src/data/geysers-data")) {
+            return "geysers-data";
+          }
+          if (
+            id.includes("node_modules/zod") ||
+            id.includes("node_modules/react-hook-form") ||
+            id.includes("node_modules/@hookform/resolvers")
+          ) {
+            return "forms-vendor";
           }
           if (id.includes("node_modules/lucide-react")) {
             return "lucide-icons";
@@ -49,20 +53,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    ViteImageOptimizer({
-      png: { quality: 80 },
-      jpeg: { quality: 75 },
-      jpg: { quality: 75 },
-      webp: { quality: 75 },
-      avif: { quality: 70 },
-      svg: {
-        plugins: [
-          {
-            name: "preset-default",
-          },
-        ],
-      },
-    }),
     process.env.ANALYZE === "true" &&
       visualizer({
         open: false,

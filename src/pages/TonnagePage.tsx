@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import SelectionLayout from "@/components/SelectionLayout";
 import SelectionCard from "@/components/SelectionCard";
-import { tonnageOptions, acTypes, brands, inverterTypes, ACType, Brand, InverterType } from "@/lib/ac-selection-data";
-import { getAvailableTonnages } from "@/lib/utils";
+import { tonnageOptions, acTypes, brands, inverterTypes, ACType, Brand, InverterType } from "@/lib/ac-metadata";
+import { getAvailableTonnages } from "@/lib/ac-filters";
 
 const TonnageSelectionPage = () => {
   const { type, brand, inverter } = useParams<{ type: string; brand: string; inverter: string }>();

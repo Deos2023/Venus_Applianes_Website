@@ -53,7 +53,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "3000W Fast-Acting Heating Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-instapod-3l.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-instapod-3l.webp",
     officialUrl: "https://www.aosmithindia.com/product/instapod-3kw-5l/",
     description: "Compact 3L instant water heater with heavy gauge SS304 tank, 3000W rapid heating element, shock-proof ABS body, and complimentary installation & hose in Kolkata.",
     features: [
@@ -86,7 +86,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "3000W Instant Thermal Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-faston-black.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-faston-black.webp",
     officialUrl: "https://www.aosmithindia.com/product/faston-3kw/",
     description: "Sleek aerodynamic 3L instant geyser with dual Black & White styling, robust 3000W heating, 5-year stainless steel tank warranty, and free professional installation.",
     features: [
@@ -119,7 +119,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "3000W High Speed Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-minibot-3l.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-minibot-3l.webp",
     officialUrl: "https://www.aosmithindia.com/product/minibot-3kw/",
     description: "Futuristic robot-inspired 3L instant geyser featuring high-grade stainless steel tank, dual neon indicators, 3000W fast heating, and complimentary installation in Kolkata.",
     features: [
@@ -153,7 +153,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Long-Life Heating Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.webp",
     officialUrl: "https://www.aosmithindia.com/product/urbane/",
     description: "BEE 5-Star rated 6L designer vertical geyser with Blue Diamond® glass-lined tank, 7-year tank warranty, 3-year element warranty, and free installation in Kolkata.",
     features: [
@@ -186,7 +186,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Extended-Life Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.webp",
     officialUrl: "https://www.aosmithindia.com/product/finesse/",
     description: "Premium 6L 5-Star geyser with bespoke metallic center panel, 4-year heating element warranty, 7-year glass-lined tank warranty, and complimentary installation kit.",
     features: [
@@ -220,7 +220,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Energy-Optimized Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-neo-vertical.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-neo-vertical.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime-neo-vertical/",
     description: "10L 5-Star BEE certified vertical storage geyser from AO Smith Elegance Series with Blue Diamond® glass-lined tank, 7-year warranty, and free Kolkata installation.",
     features: [
@@ -253,7 +253,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Heavy-Duty Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.webp",
     officialUrl: "https://www.aosmithindia.com/product/urbane/",
     description: "Sleek square-curved 10L 5-Star storage geyser with Blue Diamond® tank protection, 7-year warranty, shock-proof ABS body, and complimentary installation across Kolkata.",
     features: [
@@ -286,7 +286,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Incoloy Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.webp",
     officialUrl: "https://www.aosmithindia.com/product/finesse/",
     description: "Flagship 10L 5-Star geyser with luxury metallic front finish, temperature selector knob, 4-year element warranty, 7-year tank warranty, and free standard installation.",
     features: [
@@ -319,7 +319,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime-neo-vertical/",
     description: "Space-saving horizontal 10L 5-Star geyser engineered for bathrooms with low height or false ceilings, featuring Blue Diamond® tank and free installation.",
     features: [
@@ -353,7 +353,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Energy-Optimized Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-prime-vertical.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-prime-vertical.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime/?srsltid=AYCX9vI6G7XOXrjSLE4GmgzrKYjrqHuNpDZpWS7Gmm-BlBSvBP61sSts",
     description: "Family-size 15L 5-Star storage geyser with built-in analog temperature gauge, 7-year Blue Diamond® tank warranty, and complimentary installation & hose in Kolkata.",
     features: [
@@ -386,7 +386,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W High Efficiency Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.webp",
     officialUrl: "https://www.aosmithindia.com/product/urbane/",
     description: "Contemporary 15L 5-Star geyser featuring compact square architecture, 7 years tank warranty, 3 years element warranty, and free standard installation.",
     features: [
@@ -419,7 +419,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Extended-Life Incoloy Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.webp",
     officialUrl: "https://www.aosmithindia.com/product/finesse/",
     description: "Luxury 15L 5-Star geyser with custom thermostat dial, 4-year element warranty, 7-year Blue Diamond® tank warranty, and complimentary installation & hose.",
     features: [
@@ -452,7 +452,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime-neo-vertical/",
     description: "15L 5-Star horizontal storage geyser with slim 12.2\" height for false ceilings, 2+2 years element warranty, 7 years tank warranty, and free installation.",
     features: [
@@ -486,7 +486,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Heavy-Duty Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-prime-vertical.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-prime-vertical.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime/",
     description: "High-capacity 25L 5-Star vertical geyser designed for large households and long hot baths, with 7 years tank warranty and free Kolkata installation.",
     features: [
@@ -519,7 +519,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Long-Life Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-urbane.webp",
     officialUrl: "https://www.aosmithindia.com/product/urbane/",
     description: "Large 25L 5-Star vertical geyser in modern square design with Ivory/White aesthetics, 7-year Blue Diamond® tank warranty, and complimentary installation kit.",
     features: [
@@ -552,7 +552,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE FREE",
     heatingElement: "2000W Heavy-Duty Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-finesse.webp",
     officialUrl: "https://www.aosmithindia.com/product/finesse/",
     description: "Flagship 25L 5-Star luxury geyser with 4-year heating element warranty, 7-year Blue Diamond® tank warranty, temperature dial, and free installation.",
     features: [
@@ -585,7 +585,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "Hose & Standard Installation Support Available",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Blue Diamond® Glass Lined Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.png",
+    image: "/lovable-uploads/geysers/aosmith/ao-smith-elegance-horizontal.webp",
     officialUrl: "https://www.aosmithindia.com/product/elegance-prime-neo-vertical/",
     description: "High volume 25L horizontal geyser with 4-Star BEE rating, designed for ceiling mount in luxury master bathrooms, featuring 7-year tank & 4-year element warranty.",
     features: [
@@ -1316,7 +1316,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "3000W High Performance Copper Heating Element",
     tankType: "100% Pure Copper Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-3l.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-3l.webp",
     officialUrl: "https://www.crompton.co.in/products/crompton-solarium-neo-3-l-3000w-instant-water-heater-geyser-with-advanced-4-level-safety-and-rust-free-bodyivory",
     description: "Crompton 3L instant geyser with 100% pure copper tank, 3000W heating element, rust-free ABS body, and 4-level advanced safety system in elegant Ivory finish.",
     features: [
@@ -1348,7 +1348,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "3000W Rapid Heating Element",
     tankType: "100% Pure Copper Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-5l.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-neo-5l.webp",
     officialUrl: "https://www.crompton.co.in/products/crompton-solarium-neo-5-litre-3000w-instant-water-heater",
     description: "5L high-capacity instant geyser with heavy copper inner tank, 3000W rapid heating element, twin LED indicator lights, and high pressure capability for high-rise buildings.",
     features: [
@@ -1382,7 +1382,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Copper Heating Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Energy efficient 5-Star 6L storage water heater with food-grade SS304 stainless steel tank, 2000W long-life heating element, and durable rust-free ABS outer body.",
     features: [
@@ -1416,7 +1416,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heavy Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "BEE 5-Star rated 10L vertical water heater featuring durable stainless steel inner tank, high precision thermostat, 7-year tank warranty, and rust-proof body.",
     features: [
@@ -1448,7 +1448,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heavy Duty Element",
     tankType: "Superior Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Premium 10L 5-Star vertical geyser with 8-year extended tank warranty, 4-year element warranty, modern cylindrical profile, and superior grade stainless steel tank.",
     features: [
@@ -1480,7 +1480,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heating Element",
     tankType: "Superior Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Sleek 10L 5-Star Solarium CLX with distinct purple accent fascia, 8-year tank warranty, high thermal insulation, and advanced multi-level protection.",
     features: [
@@ -1512,7 +1512,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Space saving 10L horizontal storage water heater ideal for low ceiling heights and false ceilings, equipped with SS304 tank and RHS plumbing connections.",
     features: [
@@ -1546,7 +1546,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heating Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "5-Star 15L vertical storage geyser with high pressure handling up to 8 bar, stainless steel tank with 7-year warranty, and temperature control knob.",
     features: [
@@ -1578,7 +1578,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heavy Duty Element",
     tankType: "Superior Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-versa-dlx-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "High performance 15L 5-Star storage geyser featuring sleek tall cylindrical chassis, 8-year warranty on stainless steel tank, and 4-year warranty on heating element.",
     features: [
@@ -1610,7 +1610,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heating Element",
     tankType: "Superior Stainless Steel Tank",
-    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-solarium-clx-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Crompton 15L 5-Star Solarium CLX water heater with premium purple metallic fascia, 8-year tank warranty, smart temperature indicators, and rust-proof body.",
     features: [
@@ -1642,7 +1642,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Medium capacity 15L horizontal water heater engineered for ceiling concealed installations with RHS inlet/outlet, heavy stainless steel tank, and 7-year tank warranty.",
     features: [
@@ -1676,7 +1676,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Heating Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-classic-vertical.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Family-size 25L 5-Star vertical geyser with high-grade stainless steel tank, 7-year tank warranty, 2000W heating element, and heavy PUF insulation.",
     features: [
@@ -1708,7 +1708,7 @@ export const GEYSERS_DATA: GeyserProduct[] = [
     installationTerms: "INSTALLATION & HOSE CHARGEABLE",
     heatingElement: "2000W Horizontal Mount Element",
     tankType: "Stainless Steel Tank (SS304)",
-    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.png",
+    image: "/lovable-uploads/geysers/crompton/crompton-regera-horizontal.webp",
     officialUrl: "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/Crompton_Catalogue-Water_Heater_East_South.pdf?v=175196954700",
     description: "Heavy-duty 25L horizontal storage geyser with elongated 26-inch profile for horizontal ceiling or beam mounting, 7-year SS tank warranty, and 8-bar pressure support.",
     features: [

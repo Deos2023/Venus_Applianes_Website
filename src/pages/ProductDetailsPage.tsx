@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { Star, ChevronRight, Check, Shield, Truck, Zap } from "lucide-react";
-import { ACProduct, brands, acTypes, acProducts } from "@/lib/ac-selection-data";
+import { brands, acTypes } from "@/lib/ac-metadata";
+import { acProducts } from "@/lib/ac-selection-data";
 import { formatCoolingCapacity } from "@/lib/utils";
 import SEO from "@/components/SEO";
 
@@ -23,7 +25,7 @@ const ProductDetailsPage = () => {
 
   // Robust image path handling
   function fixImagePath(img?: string) {
-    if (!img) return "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+    if (!img) return "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
     return img.startsWith("public/")
       ? img.replace(/^public/, "")
       : img;
@@ -34,11 +36,11 @@ const ProductDetailsPage = () => {
     ? product.images.map(img => fixImagePath(img))
     : product?.image 
       ? [fixImagePath(product.image)] 
-      : ["/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png"];
+      : ["/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp"];
       
   // Ensure we have at least one image
   if (productImages.length === 0) {
-    productImages.push("/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png");
+    productImages.push("/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp");
   }
   const handleGoback = ()=>{ 
   if (window.history.length > 1) {
@@ -51,13 +53,16 @@ const ProductDetailsPage = () => {
   
   if (!product) {
     return (
-      <div className="container mx-auto px-4 py-12">
-        <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-          <h2 className="text-2xl font-bold mb-4">Product Not Found</h2>
-          <p className="mb-4 text-gray-500">Sorry, we couldn't find details for this product.</p>
-          <Button onClick={() => handleGoback()}>Go Back</Button>
+      <Layout>
+        <SEO title="Product Not Found" canonical={`/product/${id || ""}`} />
+        <div className="container mx-auto px-4 py-12">
+          <div className="bg-white p-8 rounded-xl shadow-lg text-center">
+            <h2 className="text-2xl font-bold mb-4">Product Not Found</h2>
+            <p className="mb-4 text-gray-500">Sorry, we couldn&apos;t find details for this product.</p>
+            <Button onClick={() => handleGoback()}>Go Back</Button>
+          </div>
         </div>
-      </div>
+      </Layout>
     );
   }
 
@@ -66,8 +71,33 @@ const ProductDetailsPage = () => {
   const acType = acTypes.find(t => t.id === product.type)?.name || product.type;
   const brandLogo = brands.find(b => b.id === product.brand)?.logo;
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${brand} ${product.tonnage} ${product.starRating} ${acType} (${product.modelNumber})`,
+    description: product.description,
+    sku: product.modelNumber,
+    brand: { "@type": "Brand", name: brand },
+    image: `https://www.venusappliances.com${productImages[0]}`,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      seller: { "@type": "Organization", name: "Venus Appliances Kolkata" },
+    },
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <Layout>
+      <SEO
+        title={`${brand} ${product.tonnage} ${product.starRating} ${product.modelNumber} Price in Kolkata`}
+        description={product.description}
+        canonical={`/product/${product.id}`}
+        ogImage={productImages[0]}
+        schema={productSchema}
+      />
+      <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto max-w-7xl">
         {/* Back button and Breadcrumb */}
         <div className="flex justify-between items-center mb-6">
@@ -111,7 +141,7 @@ const ProductDetailsPage = () => {
                     loading="eager"
 
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+                      (e.target as HTMLImageElement).src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
                     }}
                   />
                 </div>
@@ -133,7 +163,7 @@ const ProductDetailsPage = () => {
                         width="64"
                         height="64"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.png";
+                          (e.target as HTMLImageElement).src = "/lovable-uploads/e804a384-717d-4b21-8f27-3926969ddc06.webp";
                         }}
                       />
                     </button>
@@ -252,9 +282,17 @@ const ProductDetailsPage = () => {
                   className="w-full"
                 />
                 
-                <Button variant="outline" className="w-full gap-2">
-                  <Zap className="h-4 w-4" />
-                  Request Installation Quote
+                <Button asChild variant="outline" className="w-full gap-2">
+                  <a
+                    href={`https://wa.me/919331962120?text=${encodeURIComponent(
+                      `Hi Venus Appliances Kolkata, I would like an installation quote for ${brand} ${product.tonnage} ${acType} (Model: ${product.modelNumber}).`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Zap className="h-4 w-4" />
+                    Request Installation Quote
+                  </a>
                 </Button>
               </div>
             </div>
@@ -343,6 +381,7 @@ const ProductDetailsPage = () => {
         </div>
       </div>
     </div>
+    </Layout>
   );
 };
 
